@@ -72,7 +72,7 @@ iframe{width:100%;flex:1;border:0;display:block;background:#000}
 </div>
 
 <script>
-const CATEGORIES = ["All","Arcade","Puzzle","Action","Casual","Board"];
+const CATEGORIES = ["All","Brain","Memory","Logic","Reflex","Math","Arcade","Puzzle","Action","Casual","Board"];
 let allGames = [], activeCategory = "All";
 const grid = document.getElementById("gamesGrid");
 const searchInput = document.getElementById("searchInput");
@@ -107,7 +107,7 @@ function renderGames(){
       <div class="card-body">
         <div class="card-cat">${esc(g.category||"Game")}</div>
         <div class="card-title">${esc(g.title)}</div>
-        <div class="card-desc">${esc(g.description||"")}</div>
+        <div class="card-desc">${esc(g.description||"")}${g.plays>0?`<br>▶ ${Number(g.plays).toLocaleString()} plays`:""}</div>
         <button class="play" data-url="${esc(g.url)}" data-title="${esc(g.title)}">▶ PLAY NOW</button>
       </div>
     </article>`).join("");
