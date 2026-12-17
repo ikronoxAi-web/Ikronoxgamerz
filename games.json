@@ -1,10 +1,12 @@
 [
   {
-    "id": "neon-dodge",
-    "title": "Neon Dodge",
-    "category": "Arcade",
-    "tag": "NEW",
     "accent": "#7A00FF",
+    "category": "Arcade",
+    "description": "Dodge the falling neon blocks. How long can you survive?",
+    "icon": "⚡",
+    "id": "neon-dodge",
+    "tag": "NEW",
+    "title": "Neon Dodge",
     "url": "games/neon-dodge/index.html"
   }
 ]

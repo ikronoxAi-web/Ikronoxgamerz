@@ -1,190 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Ikronox Gaming — Play Free Instant Online Browser Games (No Download)</title>
-  <meta name="description" content="Play free instant HTML5 browser games on Ikronox Gaming. Enjoy smooth casual, arcade, and puzzle games directly on mobile or desktop with new games added regularly." />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0A0A0A; color: #FFFFFF; min-height: 100dvh; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(10, 10, 10, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid #222; padding: 14px 20px;
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-    }
-    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; }
-    .brand span { color: #FFD500; }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    input, select {
-      background: #161616; color: #fff; border: 1px solid #333;
-      padding: 8px 12px; border-radius: 10px; font-size: 0.95rem; outline: none;
-    }
-    input:focus, select:focus { border-color: #7A00FF; }
-    main { max-width: 1200px; margin: 24px auto; padding: 0 18px 40px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: #151515; border: 1px solid #262626; border-radius: 16px;
-      overflow: hidden; cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .card:hover { transform: translateY(-4px); border-color: #FF477E; }
-    .thumb {
-      height: 135px; display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 1.15rem; padding: 12px; text-align: center;
-      position: relative;
-    }
-    .badge {
-      position: absolute; top: 10px; right: 10px;
-      background: #FFD500; color: #0A0A0A; font-size: 0.7rem; font-weight: 800;
-      padding: 3px 8px; border-radius: 999px;
-    }
-    .card-body { padding: 12px; }
-    .card-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
-    .card-cat { font-size: 0.8rem; color: #B8B8B8; }
-
-    .modal {
-      display: none; position: fixed; inset: 0; z-index: 50;
-      background: rgba(0, 0, 0, 0.92); padding: 16px;
-      align-items: center; justify-content: center;
-    }
-    .modal.open { display: flex; }
-    .player-box {
-      width: 100%; max-width: 920px; background: #141414;
-      border: 1px solid #2c2c2c; border-radius: 16px; overflow: hidden;
-      display: flex; flex-direction: column;
-    }
-    .player-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px; background: #1c1c1c; border-bottom: 1px solid #2c2c2c;
-      flex-shrink: 0;
-    }
-    .btn {
-      background: #FF477E; color: #fff; border: none; padding: 7px 12px;
-      border-radius: 8px; font-weight: 700; cursor: pointer; margin-left: 8px;
-    }
-    .btn.secondary { background: #2c2c2c; }
-    iframe { width: 100%; height: 520px; border: 0; display: block; background: #000; flex: 1; }
-
-    @media (max-width: 640px) {
-      .modal { padding: 0; }
-      .player-box {
-        width: 100vw; max-width: none; height: 100dvh; max-height: 100dvh;
-        border-radius: 0; border: none;
-      }
-      .player-bar { padding: 10px 14px; }
-      iframe { width: 100%; height: 100%; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Ikronox Games — Play Free Instant Online Browser Games (No Download)</title>
+<meta name="description" content="Play free instant HTML5 browser games on Ikronox Games. Arcade, puzzle, action and casual games on mobile or PC, no downloads required." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:#0a0a12;color:#fff;min-height:100dvh}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,18,.94);backdrop-filter:blur(10px);border-bottom:1px solid #23233a;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-size:1.4rem;font-weight:900;letter-spacing:.5px}
+.brand span{color:#ffd500}
+#searchInput{background:#16162a;color:#fff;border:1px solid #33335a;padding:10px 14px;border-radius:999px;font-size:.95rem;outline:none;min-width:min(280px,80vw)}
+#searchInput:focus{border-color:#7a00ff}
+main{max-width:1200px;margin:0 auto;padding:28px 18px 48px}
+.hero{text-align:center;padding:18px 0 26px}
+.hero h1{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:900}
+.hero h1 span{color:#ff477e}
+.hero p{color:#b8b8d0;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 26px}
+.chip{background:#16162a;color:#ddd;border:1px solid #33335a;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.9rem}
+.chip.active{background:#7a00ff;border-color:#7a00ff;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.card{background:#15152a;border:1px solid #26264a;border-radius:18px;overflow:hidden;transition:transform .16s,border-color .16s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:#ff477e}
+.thumb{height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:1.05rem;padding:12px;text-align:center;position:relative}
+.thumb .icon{font-size:2.4rem;line-height:1}
+.badge{position:absolute;top:10px;right:10px;background:#ffd500;color:#0a0a12;font-size:.7rem;font-weight:900;padding:3px 8px;border-radius:999px}
+.card-body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card-title{font-weight:800}
+.card-cat{font-size:.78rem;color:#ffd500;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.card-desc{font-size:.85rem;color:#b8b8d0;flex:1}
+.play{margin-top:10px;background:#ff477e;color:#fff;border:none;padding:11px;border-radius:12px;font-weight:900;cursor:pointer;font-size:.95rem;width:100%}
+.play:active{transform:scale(.98)}
+.empty{grid-column:1/-1;text-align:center;color:#b8b8d0;padding:40px 0}
+footer{text-align:center;color:#77779a;font-size:.85rem;padding:24px}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);padding:16px;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.player-box{width:100%;max-width:920px;height:min(92dvh,760px);background:#14142a;border:1px solid #2c2c52;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.player-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:#1c1c38;border-bottom:1px solid #2c2c52;flex-shrink:0;flex-wrap:wrap}
+.btn{background:#ff477e;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+.btn.secondary{background:#2c2c52}
+iframe{width:100%;flex:1;border:0;display:block;background:#000}
+@media(max-width:640px){.modal{padding:0}.player-box{width:100vw;max-width:none;height:100dvh;border-radius:0;border:none}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">IKRONOX <span>GAMES</span></div>
-    <div class="controls">
-      <input id="searchInput" type="search" placeholder="Search games..." />
-      <select id="categoryFilter">
-        <option value="ALL">All Categories</option>
-        <option value="Arcade">Arcade</option>
-      </select>
-    </div>
-  </header>
+<header>
+  <div class="brand">IKRONOX <span>GAMES</span></div>
+  <input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games" />
+</header>
+<main>
+  <section class="hero">
+    <h1>Play Free Games <span>Instantly</span></h1>
+    <p>No download. No install. Just tap Play — on mobile or PC.</p>
+  </section>
+  <nav class="chips" id="categoryChips" aria-label="Game categories"></nav>
+  <div id="gamesGrid" class="grid"><p class="empty">Loading games...</p></div>
+</main>
+<footer>Ikronox Games — new games added regularly.</footer>
 
-  <main>
-    <div id="gamesGrid" class="grid"></div>
-  </main>
-
-  <div id="gameModal" class="modal">
-    <div class="player-box" id="playerBox">
-      <div class="player-bar">
-        <strong id="modalTitle">Game</strong>
-        <div>
-          <button class="btn secondary" id="fullscreenBtn">Fullscreen</button>
-          <button class="btn" id="closeBtn">Close</button>
-        </div>
-      </div>
-      <iframe id="gameFrame" allow="autoplay; fullscreen"></iframe>
+<div id="gameModal" class="modal" role="dialog" aria-modal="true">
+  <div class="player-box" id="playerBox">
+    <div class="player-bar">
+      <button class="btn secondary" id="backBtn">&#8592; Back to Home</button>
+      <strong id="modalTitle">Game</strong>
+      <button class="btn" id="fullscreenBtn">Fullscreen</button>
     </div>
+    <iframe id="gameFrame" allow="autoplay; fullscreen" title="Game player"></iframe>
   </div>
+</div>
 
-  <script>
-    let allGames = [];
-    const grid = document.getElementById("gamesGrid");
-    const searchInput = document.getElementById("searchInput");
-    const categoryFilter = document.getElementById("categoryFilter");
-    const modal = document.getElementById("gameModal");
-    const playerBox = document.getElementById("playerBox");
-    const gameFrame = document.getElementById("gameFrame");
-    const modalTitle = document.getElementById("modalTitle");
+<script>
+const CATEGORIES = ["All","Arcade","Puzzle","Action","Casual","Board"];
+let allGames = [], activeCategory = "All";
+const grid = document.getElementById("gamesGrid");
+const searchInput = document.getElementById("searchInput");
+const chipsBox = document.getElementById("categoryChips");
+const modal = document.getElementById("gameModal");
+const playerBox = document.getElementById("playerBox");
+const gameFrame = document.getElementById("gameFrame");
+const modalTitle = document.getElementById("modalTitle");
 
-    function renderGames() {
-      const q = searchInput.value.trim().toLowerCase();
-      const cat = categoryFilter.value;
-      const filtered = allGames.filter(g =>
-        (cat === "ALL" || g.category === cat) &&
-        g.title.toLowerCase().includes(q)
-      );
+function esc(s){const d=document.createElement("div");d.textContent=String(s??"");return d.innerHTML;}
 
-      grid.innerHTML = filtered.map(g => `
-        <div class="card" onclick="openGame('${g.url}', '${g.title.replace(/'/g, "\\'")}')">
-          <div class="thumb" style="background: linear-gradient(135deg, ${g.accent || '#7A00FF'}, #1f1f1f);">
-            ${g.tag ? `<span class="badge">${g.tag}</span>` : ""}
-            <div>${g.title}</div>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${g.title}</div>
-            <div class="card-cat">${g.category}</div>
-          </div>
-        </div>
-      `).join("") || `<p>No games found.</p>`;
-    }
+function renderChips(){
+  const present = new Set(allGames.map(g=>g.category));
+  const cats = CATEGORIES.filter(c=>c==="All"||present.has(c));
+  chipsBox.innerHTML = cats.map(c=>
+    `<button class="chip${c===activeCategory?" active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  chipsBox.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;renderChips();renderGames();});
+}
 
-    function openGame(url, title) {
-      modalTitle.textContent = title;
-      gameFrame.src = url;
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
+function renderGames(){
+  const q = searchInput.value.trim().toLowerCase();
+  const filtered = allGames.filter(g =>
+    (activeCategory==="All" || g.category===activeCategory) &&
+    (g.title+" "+(g.description||"")).toLowerCase().includes(q));
+  if(!filtered.length){grid.innerHTML='<p class="empty">No games found. Try another search.</p>';return;}
+  grid.innerHTML = filtered.map(g=>`
+    <article class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,${esc(g.accent||"#7a00ff")},#1a1a33)">
+        ${g.tag?`<span class="badge">${esc(g.tag)}</span>`:""}
+        <div class="icon">${esc(g.icon||"🎮")}</div><div>${esc(g.title)}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${esc(g.category||"Game")}</div>
+        <div class="card-title">${esc(g.title)}</div>
+        <div class="card-desc">${esc(g.description||"")}</div>
+        <button class="play" data-url="${esc(g.url)}" data-title="${esc(g.title)}">▶ PLAY NOW</button>
+      </div>
+    </article>`).join("");
+  grid.querySelectorAll(".play").forEach(b=>b.onclick=()=>openGame(b.dataset.url,b.dataset.title));
+}
 
-    async function closeModal() {
-      if (document.fullscreenElement) {
-        try { await document.exitFullscreen(); } catch (_) {}
-      }
-      modal.classList.remove("open");
-      gameFrame.src = "";
-      document.body.style.overflow = "";
-    }
+function openGame(url,title){
+  modalTitle.textContent = title;
+  gameFrame.src = url;
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+async function closeModal(){
+  if(document.fullscreenElement){try{await document.exitFullscreen();}catch(_){}}
+  modal.classList.remove("open");
+  gameFrame.src = "about:blank";
+  document.body.style.overflow = "";
+}
+document.getElementById("backBtn").onclick = closeModal;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeModal();});
+document.getElementById("fullscreenBtn").onclick = async()=>{
+  try{
+    if(!document.fullscreenElement) await playerBox.requestFullscreen();
+    else await document.exitFullscreen();
+  }catch(_){}
+};
+searchInput.oninput = renderGames;
 
-    document.getElementById("closeBtn").onclick = closeModal;
-
-    document.getElementById("fullscreenBtn").onclick = async () => {
-      try {
-        if (!document.fullscreenElement && playerBox.requestFullscreen) {
-          await playerBox.requestFullscreen();
-        } else if (document.fullscreenElement && document.exitFullscreen) {
-          await document.exitFullscreen();
-        }
-      } catch (_) {}
-    };
-
-    searchInput.oninput = renderGames;
-    categoryFilter.onchange = renderGames;
-
-    fetch("./games.json")
-      .then(r => r.json())
-      .then(data => {
-        allGames = data;
-        const cats = [...new Set(data.map(x => x.category))];
-        categoryFilter.innerHTML = `<option value="ALL">All Categories</option>` +
-          cats.map(c => `<option value="${c}">${c}</option>`).join("");
-        renderGames();
-      })
-      .catch(() => {
-        grid.innerHTML = "<p>Could not load games.json</p>";
-      });
-  </script>
+fetch("./games.json",{cache:"no-cache"})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(data=>{allGames=Array.isArray(data)?data:[];renderChips();renderGames();})
+  .catch(()=>{grid.innerHTML='<p class="empty">Could not load games list. Please refresh.</p>';});
+</script>
 </body>
 </html>
