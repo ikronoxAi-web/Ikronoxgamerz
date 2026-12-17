@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Target Jodo — Ikronox Games</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2306382a%27%2F%3E%3Cstop%20offset%3D%270.6%27%20stop-color%3D%27%23071a14%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230a0a12%27%2F%3E%0A%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2742%27%20fill%3D%27url%28%23bg%29%27%20stroke%3D%27%2300e5a0%27%20stroke-width%3D%274%27%2F%3E%0A%3Ccircle%20cx%3D%27100%27%20cy%3D%2786%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2300e5a0%27%20stroke-width%3D%2710%27%2F%3E%0A%3Ccircle%20cx%3D%27100%27%20cy%3D%2786%27%20r%3D%2738%27%20fill%3D%27none%27%20stroke%3D%27%23ffd500%27%20stroke-width%3D%2710%27%2F%3E%0A%3Ccircle%20cx%3D%27100%27%20cy%3D%2786%27%20r%3D%2719%27%20fill%3D%27%23ff477e%27%2F%3E%0A%3Cpolygon%20points%3D%27100%2C86%20168%2C18%20150%2C52%20118%2C60%27%20fill%3D%27%234dd0ff%27%20opacity%3D%270.95%27%2F%3E%0A%3Cg%20font-family%3D%27Arial%2Csans-serif%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%3E%0A%3Crect%20x%3D%2738%27%20y%3D%27152%27%20width%3D%27124%27%20height%3D%2734%27%20rx%3D%2717%27%20fill%3D%27%2315152a%27%20stroke%3D%27%2333335a%27%2F%3E%0A%3Ctext%20x%3D%27100%27%20y%3D%27176%27%20font-size%3D%2721%27%20fill%3D%27%23fff%27%3E7%3Ctspan%20fill%3D%27%2300e5a0%27%3E%2B%3C%2Ftspan%3E5%3Ctspan%20fill%3D%27%23ffd500%27%3E%3D%3C%2Ftspan%3E12%3C%2Ftext%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E" />
+<meta name="description" content="Tap the number tiles that add up exactly to the target. Train mental math and focus!">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--bg:#0b0618;--card:#1a1033;--accent:#00e5a0;--accent2:#ff477e;--gold:#ffd166;--text:#f4f1ff;--muted:#a79fd1}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 600px at 50% -10%,#2a1660,var(--bg));color:var(--text);min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+  .topbar{display:flex;align-items:center;gap:10px;padding:12px 14px;max-width:560px;width:100%;margin:0 auto}
+  .topbar a{color:var(--text);text-decoration:none;background:var(--card);border:1px solid #35256b;padding:9px 13px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+  .scores{margin-left:auto;text-align:right;font-size:13px;color:var(--muted);line-height:1.35}
+  .scores b{color:var(--text);font-size:17px}
+  .iconbtn{background:var(--card);border:1px solid #35256b;color:var(--text);width:40px;height:40px;border-radius:50%;font-size:17px;cursor:pointer;flex:none}
+  main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:6px 16px 28px;display:flex;flex-direction:column;align-items:center}
+  .gamelogo{display:block;margin:0 auto 8px;width:84px;height:84px;border-radius:20px;box-shadow:0 0 26px rgba(0,229,160,.5)}
+h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-align:center}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);text-align:center;margin:6px 0 14px;font-size:15px}
+  .hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+  .pill{background:var(--card);border:1px solid #35256b;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
+  .pill.hot{border-color:var(--accent2);color:#ffb3c9}
+  .target-wrap{text-align:center;margin:4px 0 8px}
+  .target-label{color:var(--muted);font-size:13px;font-weight:800;letter-spacing:2px}
+  .target{font-size:clamp(58px,16vw,84px);font-weight:900;line-height:1;color:var(--gold);text-shadow:0 0 34px rgba(255,209,102,.35)}
+  .sumline{font-size:16px;color:var(--muted);min-height:24px;font-weight:700}
+  .sumline b{color:var(--accent);font-size:20px}
+  .timerbar{width:100%;height:10px;background:#241650;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+  .timerfill{height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .1s linear}
+  .timerfill.low{background:linear-gradient(90deg,var(--accent2),#ff8a5c)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+  .tile{aspect-ratio:1/.82;border:2px solid #3a2a75;background:linear-gradient(160deg,#221452,#150b33);color:var(--text);border-radius:20px;font-size:clamp(28px,9vw,42px);font-weight:900;cursor:pointer;transition:transform .12s,border-color .12s,background .12s;position:relative}
+  .tile small{position:absolute;top:7px;left:10px;font-size:11px;color:var(--muted);font-weight:700}
+  .tile:active{transform:scale(.95)}
+  .tile.sel{border-color:var(--accent);background:linear-gradient(160deg,#065f46,#0b3d2e);transform:scale(1.04);box-shadow:0 0 24px rgba(0,229,160,.35)}
+  .tile.bad{border-color:var(--accent2);animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .msg{min-height:28px;margin:14px 0 4px;font-weight:800;font-size:17px;text-align:center}
+  .btn{background:linear-gradient(90deg,var(--accent),#00b8ff);color:#04150e;border:0;border-radius:999px;padding:15px 38px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(0,229,160,.3)}
+  .btn:active{transform:scale(.97)}
+  .hidden{display:none!important}
+  .panel{background:var(--card);border:1px solid #35256b;border-radius:22px;padding:22px;text-align:center;width:100%;margin-top:10px}
+  .panel .big{font-size:34px;font-weight:900;margin:6px 0}
+  .record{color:var(--gold);font-weight:900;font-size:20px;animation:pop .6s}
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+  canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 18px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<header class="topbar">
+  <a href="../../index.html">← Back to Home</a>
+  <div class="scores">Score <b id="score">0</b><br>Best <b id="best">0</b></div>
+  <button class="iconbtn" id="muteBtn" aria-label="Mute or unmute">🔊</button>
+  <button class="iconbtn" id="fsBtn" aria-label="Fullscreen">⛶</button>
+</header>
+
+<main>
+  <svg class="gamelogo" role="img" aria-label="Target Jodo logo" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
+<defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+<stop offset='0' stop-color='#06382a'/><stop offset='0.6' stop-color='#071a14'/><stop offset='1' stop-color='#0a0a12'/>
+</linearGradient></defs>
+<rect x='4' y='4' width='192' height='192' rx='42' fill='url(#bg)' stroke='#00e5a0' stroke-width='4'/>
+<circle cx='100' cy='86' r='58' fill='none' stroke='#00e5a0' stroke-width='10'/>
+<circle cx='100' cy='86' r='38' fill='none' stroke='#ffd500' stroke-width='10'/>
+<circle cx='100' cy='86' r='19' fill='#ff477e'/>
+<polygon points='100,86 168,18 150,52 118,60' fill='#4dd0ff' opacity='0.95'/>
+<g font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle'>
+<rect x='38' y='152' width='124' height='34' rx='17' fill='#15152a' stroke='#33335a'/>
+<text x='100' y='176' font-size='21' fill='#fff'>7<tspan fill='#00e5a0'>+</tspan>5<tspan fill='#ffd500'>=</tspan>12</text>
+</g></svg>
+  <h1>🎯 Target <span>Jodo</span></h1>
+  <p class="sub">Tiles tap karo jinka total <b>exactly target</b> ho. Mental math + focus!</p>
+
+  <div class="hud">
+    <div class="pill" id="roundPill">Round 1</div>
+    <div class="pill" id="livesPill">❤️❤️❤️</div>
+    <div class="pill" id="streakPill">🔥 Streak x1</div>
+    <div class="pill" id="rankPill">🌱 Novice</div>
+    <div class="pill" id="xpPill">⭐ Daily XP 0</div>
+  </div>
+
+  <div id="gameArea" class="hidden" style="width:100%">
+    <div class="target-wrap">
+      <div class="target-label">TARGET</div>
+      <div class="target" id="target">0</div>
+      <div class="sumline" id="sumline">Tap tiles to add up…</div>
+    </div>
+    <div class="timerbar"><div class="timerfill" id="timerfill"></div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="msg" id="msg">5 second mein seekho: 12 + 8 = 20? Bas wahi karna hai, timer ke against!</div>
+  <button class="btn" id="startBtn">▶ PLAY</button>
+
+  <div class="panel hidden" id="overPanel">
+    <div id="recordLine" class="record hidden">🎉 NEW RECORD!</div>
+    <div class="big" id="finalScore">0</div>
+    <p id="nearMiss" style="color:var(--muted)"></p>
+    <p id="finalRank" style="margin:8px 0 16px;font-weight:800"></p>
+    <button class="btn" id="againBtn">↻ Ek Aur Try!</button>
+  </div>
+</main>
+<footer>Keyboard: 1–9 se tiles tap karo · Galat total par selection clear ho jayega, time khatm = ek life gayi</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
+};
+let best = store.get("targetJodoBest",0);
+let muted = store.get("targetJodoMuted",false);
+const today = new Date().toISOString().slice(0,10);
+let xp = store.get("targetJodoXP",{date:today,points:0});
+if(xp.date!==today) xp={date:today,points:0};
+
+let score=0, round=1, lives=3, streak=0, target=0, tiles=[], selected=new Set();
+let timeLeft=0, timeTotal=1, timerId=null, playing=false, lock=false;
+
+function rankFor(s){ return s>=2500?"🏆 Mastermind":s>=1400?"🧠 Genius":s>=650?"⚡ Sharp":"🌱 Novice"; }
+function refreshHud(){
+  $("score").textContent=score; $("best").textContent=best;
+  $("roundPill").textContent="Round "+round;
+  $("livesPill").textContent="❤️".repeat(Math.max(lives,0))||"💔";
+  const mult=Math.min(1+Math.floor(streak/3),5);
+  $("streakPill").textContent="🔥 Streak x"+mult+(streak>1?" ("+streak+")":"");
+  $("streakPill").classList.toggle("hot",streak>=3);
+  $("rankPill").textContent=rankFor(Math.max(score,best));
+  $("xpPill").textContent="⭐ Daily XP "+xp.points;
+  $("muteBtn").textContent=muted?"🔇":"🔊";
+}
+function addXP(n){ xp.points+=n; store.set("targetJodoXP",xp); }
+
+/* --- procedural sound --- */
+let actx=null;
+function tone(freq,dur=0.12,type="sine",gain=0.16,when=0){
+  if(muted) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime+when, o=actx.createOscillator(), g=actx.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+const sndTap=n=>tone(380+n*28,.09,"triangle");
+const sndGood=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.14,"sine",.16,i*.07));};
+const sndBad=()=>tone(160,.25,"sawtooth",.1);
+const sndOver=()=>{[392,330,262].forEach((f,i)=>tone(f,.22,"sine",.15,i*.16));};
+
+/* --- particles --- */
+const cv=$("fx"), cx=cv.getContext("2d"); let parts=[];
+function sizeFx(){cv.width=innerWidth;cv.height=innerHeight;} sizeFx(); addEventListener("resize",sizeFx);
+function burst(x,y,n=26){
+  const colors=["#00e5a0","#ffd166","#ff477e","#00b8ff","#ffffff"];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*5;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:1,c:colors[i%colors.length],r:2+Math.random()*4});}
+}
+(function loop(){ cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.16;p.life-=.02;
+    cx.globalAlpha=Math.max(p.life,0);cx.fillStyle=p.c;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();}
+  cx.globalAlpha=1; requestAnimationFrame(loop); })();
+
+/* --- round generation: always solvable --- */
+function newRound(){
+  lock=false; selected.clear();
+  const tileCount = round>=6 ? 9 : 6;
+  const solSize = round<=3 ? 2 : 3;
+  const maxNum = Math.min(9 + round*4, 49);
+  const rand=()=>2+Math.floor(Math.random()*(maxNum-1));
+  tiles=Array.from({length:tileCount},rand);
+  const idx=[...tiles.keys()].sort(()=>Math.random()-.5).slice(0,solSize);
+  target=idx.reduce((s,i)=>s+tiles[i],0);
+  timeTotal=Math.max(5.5, 13-round*0.7); timeLeft=timeTotal;
+  $("target").textContent=target;
+  const grid=$("grid"); grid.innerHTML="";
+  tiles.forEach((n,i)=>{
+    const b=document.createElement("button");
+    b.className="tile"; b.innerHTML="<small>"+(i+1)+"</small>"+n;
+    b.setAttribute("aria-label","Tile "+n);
+    b.onclick=()=>tap(i,b);
+    grid.appendChild(b);
+  });
+  $("timerfill").style.width="100%"; $("timerfill").classList.remove("low");
+  updateSum(); refreshHud(); startTimer();
+}
+function currentSum(){ return [...selected].reduce((s,i)=>s+tiles[i],0); }
+function updateSum(){
+  const s=currentSum();
+  $("sumline").innerHTML = selected.size
+    ? [...selected].map(i=>tiles[i]).join(" + ")+" = <b>"+s+"</b> / "+target
+    : "Tap tiles to add up…";
+}
+function tap(i,btn){
+  if(!playing||lock) return;
+  if(selected.has(i)){selected.delete(i);btn.classList.remove("sel");tone(300,.07,"triangle");}
+  else{selected.add(i);btn.classList.add("sel");sndTap(tiles[i]);}
+  updateSum();
+  const s=currentSum();
+  if(s===target) winRound(btn);
+  else if(s>target){
+    lock=true; streak=0; sndBad();
+    document.querySelectorAll(".tile.sel").forEach(t=>t.classList.add("bad"));
+    $("msg").textContent="❌ "+s+" target se zyada! Selection clear — phir try karo.";
+    timeLeft=Math.max(0.5,timeLeft-1.5);
+    setTimeout(()=>{selected.clear();
+      document.querySelectorAll(".tile").forEach(t=>t.classList.remove("sel","bad"));
+      updateSum(); lock=false; refreshHud();},450);
+  }
+}
+function winRound(btn){
+  lock=true; stopTimer(); streak++;
+  const mult=Math.min(1+Math.floor((streak-1)/3),5);
+  const gained=Math.round((100+Math.ceil(timeLeft)*15)*mult);
+  score+=gained; addXP(10+mult*2);
+  sndGood();
+  const r=btn.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,30);
+  $("msg").textContent="✅ Perfect! +"+gained+" points"+(mult>1?" (x"+mult+" combo!)":"");
+  refreshHud();
+  setTimeout(()=>{ if(playing){round++; newRound();} },750);
+}
+function startTimer(){
+  stopTimer();
+  timerId=setInterval(()=>{
+    timeLeft-=0.1;
+    const pct=Math.max(timeLeft/timeTotal*100,0);
+    const fill=$("timerfill"); fill.style.width=pct+"%";
+    fill.classList.toggle("low",pct<30);
+    if(timeLeft<=3.05&&timeLeft>2.95) tone(880,.08,"square",.06);
+    if(timeLeft<=0){ stopTimer(); timeUp(); }
+  },100);
+}
+function stopTimer(){ if(timerId){clearInterval(timerId);timerId=null;} }
+function timeUp(){
+  if(!playing) return;
+  lives--; streak=0; sndBad(); refreshHud();
+  if(lives<=0) return gameOver();
+  $("msg").textContent="⏰ Time khatm! Ek life gayi — "+lives+" bachi. Agla target!";
+  lock=true; setTimeout(()=>{ if(playing){round++; newRound();} },900);
+}
+function gameOver(){
+  playing=false; stopTimer(); sndOver();
+  const isRecord=score>best;
+  if(isRecord){best=score;store.set("targetJodoBest",best);burst(innerWidth/2,innerHeight/3,90);}
+  $("recordLine").classList.toggle("hidden",!isRecord);
+  $("finalScore").textContent=score+" points";
+  $("nearMiss").textContent = isRecord ? "Apna hi record toda hai, Bhai! 🔥"
+    : best>0 ? "You reached "+Math.round(score/best*100)+"% of your best ("+best+"). Bas ek aur try!"
+    : "Pehla score set ho gaya!";
+  $("finalRank").textContent="Rank: "+rankFor(Math.max(score,best))+" · Round "+round+" tak pahunche";
+  $("gameArea").classList.add("hidden");
+  $("overPanel").classList.remove("hidden");
+  $("msg").textContent="";
+  refreshHud();
+}
+function startGame(){
+  if(document.activeElement) document.activeElement.blur();
+  score=0; round=1; lives=3; streak=0; playing=true;
+  $("startBtn").classList.add("hidden");
+  $("overPanel").classList.add("hidden");
+  $("gameArea").classList.remove("hidden");
+  $("msg").textContent="🎯 Target ke barabar total banao — jaldi!";
+  tone(523,.12); tone(784,.12,"sine",.16,.1);
+  newRound();
+}
+$("startBtn").onclick=startGame;
+$("againBtn").onclick=startGame;
+$("muteBtn").onclick=()=>{muted=!muted;store.set("targetJodoMuted",muted);refreshHud();};
+$("fsBtn").onclick=()=>{
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+};
+addEventListener("keydown",e=>{
+  const n=parseInt(e.key,10);
+  if(playing&&n>=1&&n<=tiles.length){
+    const btn=document.querySelectorAll(".tile")[n-1];
+    if(btn) tap(n-1,btn);
+  }
+  if(!playing&&(e.key===" "||e.key==="Enter")) startGame();
+});
+refreshHud();
+</script>
+</body>
+</html>
