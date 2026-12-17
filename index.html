@@ -24,8 +24,9 @@ main{max-width:1200px;margin:0 auto;padding:28px 18px 48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
 .card{background:#15152a;border:1px solid #26264a;border-radius:18px;overflow:hidden;transition:transform .16s,border-color .16s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);border-color:#ff477e}
-.thumb{height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:1.05rem;padding:12px;text-align:center;position:relative}
+.thumb{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:1.05rem;padding:12px;text-align:center;position:relative}
 .thumb .icon{font-size:2.4rem;line-height:1}
+.thumb img.logo{width:86px;height:86px;border-radius:20px;box-shadow:0 0 24px rgba(122,0,255,.65)}
 .badge{position:absolute;top:10px;right:10px;background:#ffd500;color:#0a0a12;font-size:.7rem;font-weight:900;padding:3px 8px;border-radius:999px}
 .card-body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card-title{font-weight:800}
@@ -102,7 +103,7 @@ function renderGames(){
     <article class="card">
       <div class="thumb" style="background:linear-gradient(135deg,${esc(g.accent||"#7a00ff")},#1a1a33)">
         ${g.tag?`<span class="badge">${esc(g.tag)}</span>`:""}
-        <div class="icon">${esc(g.icon||"🎮")}</div><div>${esc(g.title)}</div>
+        ${g.thumbnail?`<img class="logo" src="${esc(g.thumbnail)}" alt="${esc(g.title)} logo">`:`<div class="icon">${esc(g.icon||"🎮")}</div>`}<div>${esc(g.title)}</div>
       </div>
       <div class="card-body">
         <div class="card-cat">${esc(g.category||"Game")}</div>
