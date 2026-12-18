@@ -32,6 +32,7 @@ body>*{position:relative;z-index:1}
 .ik-corner.tr{top:10px;right:10px;border-top-color:var(--ik-accent2);border-right-color:var(--ik-accent2);border-top-right-radius:16px;animation-delay:.8s}
 .ik-corner.bl{bottom:10px;left:10px;border-bottom-color:#22d3ee;border-left-color:#22d3ee;border-bottom-left-radius:16px;animation-delay:1.6s}
 .ik-corner.br{bottom:10px;right:10px;border-bottom-color:#f59e0b;border-right-color:#f59e0b;border-bottom-right-radius:16px;animation-delay:2.4s}
+body.ik-game .ik-corner{display:none}
 @keyframes ikPulse{0%,100%{opacity:.45;filter:drop-shadow(0 0 2px currentColor)}50%{opacity:1;filter:drop-shadow(0 0 9px var(--ik-accent))}}
 .ik-badge{position:absolute;font:900 .62rem "Poppins",system-ui,sans-serif;letter-spacing:1.5px;color:#fff;
   padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,var(--ik-accent),var(--ik-accent2));

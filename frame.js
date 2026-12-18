@@ -27,8 +27,9 @@
   amb.setAttribute("aria-hidden", "true");
   amb.innerHTML =
     '<canvas id="ikDust"></canvas>' +
-    '<div class="ik-corner tl"></div><div class="ik-corner tr"></div>' +
-    '<div class="ik-corner bl"></div><div class="ik-corner br"></div>' +
+    (isGame ? '' :
+      '<div class="ik-corner tl"></div><div class="ik-corner tr"></div>' +
+      '<div class="ik-corner bl"></div><div class="ik-corner br"></div>') +
     '<div class="ik-badge live"><span class="dot"></span>LIVE</div>' +
     '<div class="ik-badge brain">🧠 BRAIN</div>';
   document.body.appendChild(amb);
