@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bijli Roko — IKRONOX GAMES</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a1402%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%231c0a18%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230b0e17%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22%20stroke%3D%22%23ff9f1c%22%20stroke-width%3D%224%22/%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%2284%22%20r%3D%2254%22%20fill%3D%22none%22%20stroke%3D%22%232b3554%22%20stroke-width%3D%2213%22/%3E%0A%3Cpath%20d%3D%22M100%2030%20A54%2054%200%200%201%20147%20111%22%20fill%3D%22none%22%20stroke%3D%22%23ffd700%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cline%20x1%3D%22100%22%20y1%3D%2284%22%20x2%3D%22138%22%20y2%3D%2248%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%2284%22%20r%3D%2210%22%20fill%3D%22%23ff477e%22/%3E%0A%3Cpolygon%20points%3D%22104%2C52%2082%2C90%2099%2C90%2092%2C118%20120%2C78%20102%2C78%22%20fill%3D%22%23ffe600%22%20stroke%3D%22%23ff9f1c%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%0A%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3E%0A%3Crect%20x%3D%2238%22%20y%3D%22150%22%20width%3D%22124%22%20height%3D%2234%22%20rx%3D%2217%22%20fill%3D%22%2315152a%22%20stroke%3D%22%23ff9f1c%22/%3E%0A%3Ctext%20x%3D%22100%22%20y%3D%22174%22%20font-size%3D%2220%22%20fill%3D%22%23ffffff%22%3EBIJLI%20%3Ctspan%20fill%3D%22%23ffd700%22%3EROKO%21%3C/tspan%3E%3C/text%3E%0A%3C/g%3E%0A%3C/svg%3E%0A">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top,#3a1402 0%,#0b0e17 65%);color:#fff;min-height:100vh;padding:12px 14px 28px;max-width:520px;margin:0 auto;overflow-x:hidden;text-align:center}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.topbar a,.iconbtn{background:#1b2236;border:1px solid #2f3a57;color:#fff;padding:8px 13px;border-radius:999px;font-weight:800;font-size:.82rem;text-decoration:none;cursor:pointer}
+.logo{width:74px;height:74px;border-radius:18px}
+h1{font-size:2rem;font-weight:900;letter-spacing:.5px;line-height:1.05}
+h1 span{color:#ffd700;text-shadow:0 0 14px rgba(255,215,0,.55)}
+.sub{color:#cbd5e1;font-weight:700;font-size:.92rem;margin:6px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#141929;border:1px solid #232c47;border-radius:14px;padding:7px 4px}
+.stat span{display:block;font-size:.62rem;color:#94a3b8;font-weight:800;letter-spacing:.5px}
+.stat strong{font-size:1.05rem;font-weight:900;color:#ffd700}
+#dialWrap{position:relative;width:min(82vw,340px);aspect-ratio:1;margin:0 auto}
+canvas{width:100%;height:100%;display:block;cursor:pointer}
+#feedback{min-height:34px;font-size:1.15rem;font-weight:900;margin:10px 0 4px}
+#hint{color:#94a3b8;font-weight:700;font-size:.85rem;min-height:22px;margin-bottom:12px}
+#rokoBtn{background:linear-gradient(135deg,#ff9f1c,#ff477e);color:#fff;border:none;font-size:1.5rem;font-weight:900;padding:16px 54px;border-radius:999px;cursor:pointer;box-shadow:0 8px 26px rgba(255,71,126,.45);transition:transform .08s}
+#rokoBtn:active{transform:scale(.94)}
+#overlay{position:fixed;inset:0;background:rgba(5,6,14,.92);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+#overlay.hide{display:none}
+.card{background:#15152a;border:1px solid #33335a;border-radius:24px;padding:26px 22px;max-width:400px;width:100%}
+.card h2{font-size:1.7rem;font-weight:900;margin-bottom:8px}
+.card p{color:#cbd5e1;font-weight:700;margin-bottom:16px;line-height:1.5}
+.card button{background:linear-gradient(135deg,#ff9f1c,#ff477e);color:#fff;border:none;font-size:1.15rem;font-weight:900;padding:14px 40px;border-radius:999px;cursor:pointer}
+.particle{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:pop .65s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../../index.html">← Back to Home</a>
+  <div>
+    <button class="iconbtn" id="muteBtn" aria-label="Mute">🔊</button>
+    <button class="iconbtn" id="fsBtn" aria-label="Fullscreen">⛶</button>
+  </div>
+</div>
+<img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a1402%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%231c0a18%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230b0e17%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22%20stroke%3D%22%23ff9f1c%22%20stroke-width%3D%224%22/%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%2284%22%20r%3D%2254%22%20fill%3D%22none%22%20stroke%3D%22%232b3554%22%20stroke-width%3D%2213%22/%3E%0A%3Cpath%20d%3D%22M100%2030%20A54%2054%200%200%201%20147%20111%22%20fill%3D%22none%22%20stroke%3D%22%23ffd700%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cline%20x1%3D%22100%22%20y1%3D%2284%22%20x2%3D%22138%22%20y2%3D%2248%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%2284%22%20r%3D%2210%22%20fill%3D%22%23ff477e%22/%3E%0A%3Cpolygon%20points%3D%22104%2C52%2082%2C90%2099%2C90%2092%2C118%20120%2C78%20102%2C78%22%20fill%3D%22%23ffe600%22%20stroke%3D%22%23ff9f1c%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%0A%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3E%0A%3Crect%20x%3D%2238%22%20y%3D%22150%22%20width%3D%22124%22%20height%3D%2234%22%20rx%3D%2217%22%20fill%3D%22%2315152a%22%20stroke%3D%22%23ff9f1c%22/%3E%0A%3Ctext%20x%3D%22100%22%20y%3D%22174%22%20font-size%3D%2220%22%20fill%3D%22%23ffffff%22%3EBIJLI%20%3Ctspan%20fill%3D%22%23ffd700%22%3EROKO%21%3C/tspan%3E%3C/text%3E%0A%3C/g%3E%0A%3C/svg%3E%0A" alt="Bijli Roko logo">
+<h1>BIJLI <span>ROKO!</span></h1>
+<p class="sub">Sui golden zone mein aaye, tabhi ROKO dabao!</p>
+<div class="stats">
+  <div class="stat"><span>SCORE</span><strong id="score">0</strong></div>
+  <div class="stat"><span>BEST</span><strong id="best">0</strong></div>
+  <div class="stat"><span>LIVES</span><strong id="lives">❤️❤️❤️</strong></div>
+  <div class="stat"><span>STREAK</span><strong id="streak">🔥 0</strong></div>
+</div>
+<div id="dialWrap"><canvas id="dial" width="680" height="680"></canvas></div>
+<div id="feedback">Taiyaar ho?</div>
+<div id="hint">Space dabao ya dial / button tap karo</div>
+<button id="rokoBtn">⚡ ROKO!</button>
+
+<div id="overlay">
+  <div class="card">
+    <h2 id="ovTitle">⚡ Bijli Roko</h2>
+    <p id="ovText">Sui tezi se ghoomegi. Golden zone ke andar aate hi <b>ROKO</b> dabao.<br>Center ke jitna paas, utne zyada points!<br>Har 5 sahi par sui <b>ULTA</b> ghoomne lagegi. 3 galti = game over.</p>
+    <button id="startBtn">▶ Khelo</button>
+  </div>
+</div>
+
+<script src="../../sounds.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const canvas=$("dial"),ctx=canvas.getContext("2d");
+let muted=false;
+function sfx(name){if(muted)return;try{SoundFX[name]();}catch(_){}}
+$("muteBtn").onclick=()=>{muted=!muted;$("muteBtn").textContent=muted?"🔇":"🔊";if(!muted)sfx("tap");};
+$("fsBtn").onclick=async()=>{sfx("tap");try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(_){}};
+
+let score=0,streak=0,lives=3,hits=0,playing=false,waiting=false;
+let best=Number(localStorage.getItem("bijliRokoBest")||0);
+let angle=-90,traveled=0,dir=1,speed=140,zoneCenter=180,zoneWidth=54,lastTs=null,raf=null;
+const START=-90;
+function rank(s){return s>=2500?"🏆 Mastermind":s>=1500?"🧠 Genius":s>=800?"⚡ Sharp":"🌱 Novice";}
+function dailyXP(add){
+  const key="bijliRokoXP",today=new Date().toISOString().slice(0,10);
+  let d={date:today,xp:0};
+  try{const old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.date===today)d=old;}catch(_){}
+  d.xp+=add;localStorage.setItem(key,JSON.stringify(d));return d.xp;
+}
+function render(){
+  $("score").textContent=score;$("best").textContent=best;
+  $("lives").textContent="❤️".repeat(Math.max(0,lives))||"💀";
+  $("streak").textContent="🔥 "+streak;
+}
+function draw(){
+  const W=680,C=W/2,R=272;
+  ctx.clearRect(0,0,W,W);
+  ctx.beginPath();ctx.arc(C,C,R+34,0,Math.PI*2);ctx.fillStyle="#12172a";ctx.fill();
+  ctx.lineWidth=5;ctx.strokeStyle="#2b3554";ctx.stroke();
+  // track
+  ctx.beginPath();ctx.arc(C,C,R,0,Math.PI*2);ctx.lineWidth=54;ctx.strokeStyle="#232c47";ctx.stroke();
+  // golden zone
+  const a0=(zoneCenter-zoneWidth/2)*Math.PI/180,a1=(zoneCenter+zoneWidth/2)*Math.PI/180;
+  ctx.beginPath();ctx.arc(C,C,R,a0,a1);ctx.lineWidth=54;ctx.strokeStyle="#ffd700";
+  ctx.shadowColor="#ffd700";ctx.shadowBlur=34;ctx.stroke();ctx.shadowBlur=0;
+  // perfect center tick
+  const ac=zoneCenter*Math.PI/180;
+  ctx.beginPath();
+  ctx.moveTo(C+Math.cos(ac)*(R-34),C+Math.sin(ac)*(R-34));
+  ctx.lineTo(C+Math.cos(ac)*(R+34),C+Math.sin(ac)*(R+34));
+  ctx.lineWidth=8;ctx.strokeStyle="#fff";ctx.stroke();
+  // ticks
+  ctx.fillStyle="#475569";
+  for(let i=0;i<12;i++){const t=i*Math.PI/6;ctx.beginPath();ctx.arc(C+Math.cos(t)*(R-62),C+Math.sin(t)*(R-62),6,0,Math.PI*2);ctx.fill();}
+  // needle
+  const na=angle*Math.PI/180;
+  ctx.beginPath();ctx.moveTo(C,C);
+  ctx.lineTo(C+Math.cos(na)*(R+8),C+Math.sin(na)*(R+8));
+  ctx.lineWidth=15;ctx.lineCap="round";ctx.strokeStyle="#fff";
+  ctx.shadowColor="#ff477e";ctx.shadowBlur=22;ctx.stroke();ctx.shadowBlur=0;
+  ctx.beginPath();ctx.arc(C+Math.cos(na)*(R+8),C+Math.sin(na)*(R+8),19,0,Math.PI*2);
+  ctx.fillStyle="#ff477e";ctx.fill();
+  ctx.beginPath();ctx.arc(C,C,34,0,Math.PI*2);ctx.fillStyle="#1b2236";ctx.fill();
+  ctx.lineWidth=5;ctx.strokeStyle="#ff9f1c";ctx.stroke();
+  ctx.font="900 40px Poppins,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("⚡",C,C+2);
+}
+function particles(){
+  const wrap=$("dialWrap"),colors=["#ffd700","#ff477e","#00e5a0","#4dd0ff","#fff"];
+  for(let i=0;i<18;i++){
+    const p=document.createElement("span");p.className="particle";
+    const a=Math.random()*Math.PI*2,d=70+Math.random()*110;
+    p.style.left="50%";p.style.top="50%";p.style.background=colors[i%colors.length];
+    p.style.setProperty("--dx",Math.cos(a)*d+"px");
+    p.style.setProperty("--dy",Math.sin(a)*d+"px");
+    wrap.appendChild(p);setTimeout(()=>p.remove(),700);
+  }
+}
+function newRound(){
+  angle=START;traveled=0;lastTs=null;
+  dir=(Math.floor(hits/5)%2===1)?-1:1;
+  speed=Math.min(140+hits*13,430);
+  zoneWidth=Math.max(54-hits*2.2,17);
+  const travelToCenter=125+Math.random()*185; // degrees needle must travel
+  zoneCenter=((START+dir*travelToCenter)%360+360)%360;
+  if(zoneCenter>180)zoneCenter-=360;
+  $("hint").textContent=(dir<0?"🔄 ULTA round! Sui ulti ghoom rahi hai":"Speed: "+Math.round(speed)+"°/sec • Zone: "+Math.round(zoneWidth)+"°");
+  draw();
+}
+function loop(ts){
+  if(!playing||waiting)return;
+  if(lastTs===null)lastTs=ts;
+  const dt=Math.min((ts-lastTs)/1000,0.05);lastTs=ts;
+  const step=speed*dt;
+  angle+=dir*step;traveled+=step;
+  draw();
+  if(traveled>=360){miss("⏰ Sui poora ghoom gayi!");return;}
+  raf=requestAnimationFrame(loop);
+}
+function startLoop(){cancelAnimationFrame(raf);lastTs=null;raf=requestAnimationFrame(loop);}
+function angDiff(a,b){let d=Math.abs(((a-b)%360+360)%360);return d>180?360-d:d;}
+function press(){
+  if(!playing||waiting)return;
+  const diff=angDiff(angle,zoneCenter),half=zoneWidth/2;
+  if(diff<=half){
+    hits++;streak++;
+    const mult=Math.min(1+Math.floor(streak/3),5);
+    let base,label;
+    if(diff<=half*0.28){base=100;label="🎯 PERFECT! Center par roka!";}
+    else if(diff<=half*0.65){base=60;label="✅ Sahi roka!";}
+    else{base=30;label="😅 Kinare par bache!";}
+    const pts=base*mult;score+=pts;
+    $("feedback").textContent=label+" +"+pts+(mult>1?" (x"+mult+" combo)":"");
+    sfx(streak>=3?"combo":"correct");particles();
+    waiting=true;render();
+    setTimeout(()=>{waiting=false;newRound();startLoop();},650);
+  }else{
+    miss("❌ Sirf "+Math.round(diff-half)+"° door the!");
+  }
+}
+function miss(msg){
+  lives--;streak=0;waiting=true;
+  $("feedback").textContent=msg+" Ek life gayi.";
+  sfx("wrong");
+  document.body.classList.remove("shake");void document.body.offsetWidth;
+  document.body.classList.add("shake");
+  render();
+  if(lives<=0){setTimeout(gameOver,750);return;}
+  setTimeout(()=>{waiting=false;newRound();startLoop();},900);
+}
+function gameOver(){
+  playing=false;cancelAnimationFrame(raf);sfx("gameOver");
+  const isRecord=score>best;
+  if(isRecord){best=score;localStorage.setItem("bijliRokoBest",String(best));}
+  const xp=dailyXP(Math.floor(score/50));
+  const near=best>0&&!isRecord?"<br>Apne best ka "+Math.round(score/best*100)+"% banaya — bas ek aur try!":"";
+  $("ovTitle").textContent=isRecord?"🎉 New Record!":"⚡ Game Over";
+  $("ovText").innerHTML="Score: <b>"+score+"</b> • Best: <b>"+best+"</b><br>Rank: "+rank(score)+" • Aaj ka XP: "+xp+near;
+  $("startBtn").textContent="↻ Ek Aur Try";
+  $("overlay").classList.remove("hide");render();
+}
+function startGame(){
+  score=0;streak=0;lives=3;hits=0;playing=true;waiting=false;
+  $("overlay").classList.add("hide");
+  $("feedback").textContent="Golden zone par ROKO dabao!";
+  sfx("tap");render();newRound();startLoop();
+}
+$("startBtn").onclick=startGame;
+$("rokoBtn").addEventListener("pointerdown",e=>{e.preventDefault();press();});
+canvas.addEventListener("pointerdown",e=>{e.preventDefault();press();});
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space"){e.preventDefault();if(playing)press();else startGame();}
+});
+render();newRound();
+</script>
+</body>
+</html>
