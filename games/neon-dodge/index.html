@@ -42,7 +42,8 @@
     </div>
     <div class="hint">Drag or tap left/right to move (Arrow / A-D on PC)</div>
   </div>
-  <script>
+  <script src="../../sounds.js"></script>
+<script>
     const canvas = document.getElementById("c");
     const ctx = canvas.getContext("2d");
     const stage = document.querySelector(".stage");
@@ -145,6 +146,7 @@
                       player.y < b.y + b.h && player.y + player.h > b.y;
           if (hit) {
             gameOver = true;
+            try { SoundFX.wrong(); setTimeout(() => SoundFX.gameOver(), 260); } catch (_) {}
             if (score > best) {
               best = score;
               localStorage.setItem("neonDodgeBest", best);
@@ -154,6 +156,7 @@
             blocks.splice(i, 1);
             score++;
             scoreEl.textContent = score;
+            try { if (score % 5 === 0) SoundFX.combo(); else SoundFX.tick(); } catch (_) {}
           }
         }
       } else {
@@ -167,7 +170,7 @@
       requestAnimationFrame(loop);
     }
 
-    canvas.addEventListener("click", () => { if (gameOver) reset(); });
+    canvas.addEventListener("click", () => { try { SoundFX.tap(); } catch (_) {} if (gameOver) reset(); });
 
     reset();
     loop();

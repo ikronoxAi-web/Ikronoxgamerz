@@ -120,6 +120,7 @@ h1 span{color:#ff477e}
 </main>
 <canvas id="fx"></canvas>
 
+<script src="../../sounds.js"></script>
 <script>
 "use strict";
 const PADS = [
@@ -167,10 +168,11 @@ function beep(freq,dur,type,vol){
     o.start(); o.stop(audioCtx.currentTime+(dur||0.22));
   }catch(_){}
 }
-function flash(i,ms){
+SoundFX.setMuted(muted);
+function flash(i,ms,silent){
   const el=padEls[i];
   el.classList.add("flash");
-  beep(PADS[i].freq,0.24,"sine",0.18);
+  if(!silent) beep(PADS[i].freq,0.24,"sine",0.18);
   setTimeout(()=>el.classList.remove("flash"),ms||340);
 }
 function setStatus(text,cls){statusEl.textContent=text;statusEl.className=cls||"";}
@@ -228,7 +230,7 @@ function tapPad(i,el){
   if(phase!=="input") return;
   const expected=sequence[sequence.length-1-inputPos];
   if(i===expected){
-    flash(i,220);
+    flash(i,220,true); SoundFX.setMuted(muted); SoundFX.tap();
     burst(el);
     streak++; inputPos++;
     const mult=1+Math.min(4,Math.floor(streak/4));
@@ -248,8 +250,7 @@ function roundWon(){
   padEls.forEach(el=>el.classList.add("locked"));
   const timeBonus=Math.round(Math.max(0,deadline-performance.now())/100);
   score+=50+timeBonus;
-  beep(1318.5,0.18,"triangle",0.18);
-  setTimeout(()=>beep(1567.98,0.26,"triangle",0.18),130);
+  SoundFX.setMuted(muted); if(streak>=4) SoundFX.combo(); else SoundFX.correct();
   setStatus("✅ Perfect reverse! +"+(50+timeBonus)+" bonus","go");
   renderHud();
   round++;
@@ -260,7 +261,7 @@ function fail(msg){
   phase="watch";
   cancelAnimationFrame(timerId);
   lives--; streak=0;
-  beep(160,0.35,"sawtooth",0.12);
+  SoundFX.setMuted(muted); SoundFX.wrong();
   padEls.forEach(el=>el.classList.add("locked"));
   renderHud();
   if(lives<=0){gameOver();return;}
@@ -278,6 +279,7 @@ function rankFor(s){
 }
 function gameOver(){
   phase="over";
+  SoundFX.setMuted(muted); setTimeout(()=>SoundFX.gameOver(),280);
   $("timerWrap").style.visibility="hidden";
   const prevBest=best;
   if(score>best){best=score;localStorage.setItem("echoUltaBest",best);newRecord=prevBest>0;}
@@ -307,7 +309,8 @@ $("muteBtn").onclick=()=>{
   muted=!muted;
   localStorage.setItem("echoUltaMuted",muted?"1":"0");
   $("muteBtn").innerHTML=muted?"&#128263;":"&#128266;";
-  if(!muted) beep(880,0.15);
+  SoundFX.setMuted(muted);
+  if(!muted) SoundFX.tap();
 };
 $("fsBtn").onclick=async()=>{
   try{

@@ -107,6 +107,7 @@ h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-align:center}
 </main>
 <footer>Keyboard: 1–9 se tiles tap karo · Galat total par selection clear ho jayega, time khatm = ek life gayi</footer>
 
+<script src="../../sounds.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -149,10 +150,10 @@ function tone(freq,dur=0.12,type="sine",gain=0.16,when=0){
     o.connect(g).connect(actx.destination); o.start(t); o.stop(t+dur);
   }catch(e){}
 }
-const sndTap=n=>tone(380+n*28,.09,"triangle");
-const sndGood=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.14,"sine",.16,i*.07));};
-const sndBad=()=>tone(160,.25,"sawtooth",.1);
-const sndOver=()=>{[392,330,262].forEach((f,i)=>tone(f,.22,"sine",.15,i*.16));};
+const sndTap=n=>{SoundFX.setMuted(muted);SoundFX.tap();};
+const sndGood=()=>{SoundFX.setMuted(muted);if(streak>=3)SoundFX.combo();else SoundFX.correct();};
+const sndBad=()=>{SoundFX.setMuted(muted);SoundFX.wrong();};
+const sndOver=()=>{SoundFX.setMuted(muted);SoundFX.gameOver();};
 
 /* --- particles --- */
 const cv=$("fx"), cx=cv.getContext("2d"); let parts=[];
@@ -201,7 +202,7 @@ function updateSum(){
 }
 function tap(i,btn){
   if(!playing||lock) return;
-  if(selected.has(i)){selected.delete(i);btn.classList.remove("sel");tone(300,.07,"triangle");}
+  if(selected.has(i)){selected.delete(i);btn.classList.remove("sel");sndTap(0);}
   else{selected.add(i);btn.classList.add("sel");sndTap(tiles[i]);}
   updateSum();
   const s=currentSum();
@@ -234,7 +235,7 @@ function startTimer(){
     const pct=Math.max(timeLeft/timeTotal*100,0);
     const fill=$("timerfill"); fill.style.width=pct+"%";
     fill.classList.toggle("low",pct<30);
-    if(timeLeft<=3.05&&timeLeft>2.95) tone(880,.08,"square",.06);
+    if(timeLeft<=3.05&&timeLeft>0.05&&Math.abs(timeLeft-Math.round(timeLeft))<0.05){SoundFX.setMuted(muted);SoundFX.tick();}
     if(timeLeft<=0){ stopTimer(); timeUp(); }
   },100);
 }
@@ -268,12 +269,12 @@ function startGame(){
   $("overPanel").classList.add("hidden");
   $("gameArea").classList.remove("hidden");
   $("msg").textContent="🎯 Target ke barabar total banao — jaldi!";
-  tone(523,.12); tone(784,.12,"sine",.16,.1);
+  SoundFX.setMuted(muted); SoundFX.combo();
   newRound();
 }
 $("startBtn").onclick=startGame;
 $("againBtn").onclick=startGame;
-$("muteBtn").onclick=()=>{muted=!muted;store.set("targetJodoMuted",muted);refreshHud();};
+$("muteBtn").onclick=()=>{muted=!muted;store.set("targetJodoMuted",muted);SoundFX.setMuted(muted);refreshHud();if(!muted)SoundFX.tap();};
 $("fsBtn").onclick=()=>{
   if(document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();

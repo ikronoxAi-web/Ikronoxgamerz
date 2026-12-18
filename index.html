@@ -4,67 +4,126 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Ikronox Games — Play Free Instant Online Browser Games (No Download)</title>
-<meta name="description" content="Play free instant HTML5 browser games on Ikronox Games. Arcade, puzzle, action and casual games on mobile or PC, no downloads required." />
+<meta name="description" content="Play free instant HTML5 browser games on Ikronox Games. Brain, math, arcade and puzzle games on mobile or PC, no downloads required." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body{background:#0a0a12;color:#fff;min-height:100dvh}
-header{position:sticky;top:0;z-index:20;background:rgba(10,10,18,.94);backdrop-filter:blur(10px);border-bottom:1px solid #23233a;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.brand{font-size:1.4rem;font-weight:900;letter-spacing:.5px}
-.brand span{color:#ffd500}
-#searchInput{background:#16162a;color:#fff;border:1px solid #33335a;padding:10px 14px;border-radius:999px;font-size:.95rem;outline:none;min-width:min(280px,80vw)}
-#searchInput:focus{border-color:#7a00ff}
-main{max-width:1200px;margin:0 auto;padding:28px 18px 48px}
-.hero{text-align:center;padding:18px 0 26px}
-.hero h1{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:900}
-.hero h1 span{color:#ff477e}
-.hero p{color:#b8b8d0;margin-top:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 26px}
-.chip{background:#16162a;color:#ddd;border:1px solid #33335a;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.9rem}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:#0a0a12;color:#fff;min-height:100dvh;padding-bottom:92px}
+h1,h2,.brand,.banner,.tile-title,.btn,.play,.chip,.navitem,.hero-title{font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+header{position:sticky;top:0;z-index:40;background:#0d0d1c;border-bottom:1px solid #26264a;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-size:clamp(1.05rem,5vw,1.45rem);font-weight:900;letter-spacing:.4px;white-space:nowrap;margin-right:auto}
+.brand span{color:#ffd700}
+.iconbtn{background:#1c1c38;color:#fff;border:1px solid #33335a;width:42px;height:42px;border-radius:50%;font-size:1.05rem;cursor:pointer;flex-shrink:0}
+.loginbtn{background:linear-gradient(135deg,#7a00ff,#b388ff);color:#fff;border:none;padding:10px 20px;border-radius:999px;font-weight:900;font-size:.95rem;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 4px 16px rgba(122,0,255,.5)}
+.searchbar{display:none;padding:10px 16px;background:#0d0d1c;border-bottom:1px solid #26264a}
+.searchbar.open{display:block}
+.searchbar input{width:100%;background:#16162a;color:#fff;border:1px solid #33335a;padding:12px 16px;border-radius:999px;font-size:1rem;font-weight:700;outline:none}
+.searchbar input:focus{border-color:#7a00ff}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 30px}
+.banners{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.banners::-webkit-scrollbar{display:none}
+.banner{flex:0 0 auto;border:none;color:#fff;border-radius:18px;padding:18px 22px;font-size:1.05rem;font-weight:900;cursor:pointer;text-align:left;min-width:190px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.banner small{display:block;font-size:.78rem;font-weight:700;opacity:.9;margin-top:3px}
+.banner.blue{background:linear-gradient(135deg,#1565ff,#00b8ff)}
+.banner.pink{background:linear-gradient(135deg,#ff2e7e,#ff7a3d)}
+.banner.green{background:linear-gradient(135deg,#00a86b,#00e5a0)}
+.banner.purple{background:linear-gradient(135deg,#7a00ff,#c724ff)}
+.section-title{font-size:1.35rem;font-weight:900;margin:18px 0 14px}
+.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#06382a,#0a2e22 55%,#123);border:1px solid #00e5a055;padding:26px 22px;display:flex;align-items:center;gap:20px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.hero img{width:118px;height:118px;border-radius:24px;box-shadow:0 0 30px rgba(0,229,160,.55);flex-shrink:0}
+.hero-kicker{color:#ffd700;font-weight:900;font-size:.85rem;letter-spacing:1px;text-transform:uppercase}
+.hero-title{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:900;line-height:1.05;margin:4px 0}
+.hero-sub{color:#cfe8dd;font-weight:700;margin-bottom:16px}
+.play{background:#00c853;color:#fff;border:none;padding:13px 34px;border-radius:999px;font-size:1.1rem;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,200,83,.45)}
+.play:active,.banner:active,.tile:active{transform:scale(.97)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{background:#16162a;color:#ddd;border:1px solid #33335a;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:800;font-size:.88rem}
 .chip.active{background:#7a00ff;border-color:#7a00ff;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
-.card{background:#15152a;border:1px solid #26264a;border-radius:18px;overflow:hidden;transition:transform .16s,border-color .16s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-4px);border-color:#ff477e}
-.thumb{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:1.05rem;padding:12px;text-align:center;position:relative}
-.thumb .icon{font-size:2.4rem;line-height:1}
-.thumb img.logo{width:86px;height:86px;border-radius:20px;box-shadow:0 0 24px rgba(122,0,255,.65)}
-.badge{position:absolute;top:10px;right:10px;background:#ffd500;color:#0a0a12;font-size:.7rem;font-weight:900;padding:3px 8px;border-radius:999px}
-.card-body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card-title{font-weight:800}
-.card-cat{font-size:.78rem;color:#ffd500;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
-.card-desc{font-size:.85rem;color:#b8b8d0;flex:1}
-.play{margin-top:10px;background:#ff477e;color:#fff;border:none;padding:11px;border-radius:12px;font-weight:900;cursor:pointer;font-size:.95rem;width:100%}
-.play:active{transform:scale(.98)}
-.empty{grid-column:1/-1;text-align:center;color:#b8b8d0;padding:40px 0}
-footer{text-align:center;color:#77779a;font-size:.85rem;padding:24px}
-.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);padding:16px;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;border:1px solid #26264a;cursor:pointer;background:#15152a;padding:0;text-align:left;color:#fff;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-4px);border-color:#ff477e}
+.tile .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px 18px 64px}
+.tile .art img{width:100%;height:100%;object-fit:contain;border-radius:18px}
+.tile .art .emoji{font-size:5rem;line-height:1}
+.tile .overlay{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
+.tile-title{font-size:1.08rem;font-weight:900;line-height:1.15}
+.tile-cat{font-size:.8rem;font-weight:700;color:#cfcfe8}
+.badge{position:absolute;top:10px;left:10px;z-index:2;font-size:.68rem;font-weight:900;letter-spacing:.6px;padding:4px 10px;border-radius:999px;color:#0a0a12;background:#ffd700}
+.badge.brain{background:#b388ff;color:#fff}
+.badge.arcade{background:#00b8ff;color:#fff}
+.badge.math{background:#00e5a0}
+.tile .playpill{position:absolute;right:10px;bottom:12px;background:#ff477e;color:#fff;font-weight:900;font-size:.8rem;padding:7px 14px;border-radius:999px}
+.empty{grid-column:1/-1;text-align:center;color:#b8b8d0;font-weight:700;padding:40px 0}
+footer{text-align:center;color:#77779a;font-size:.85rem;font-weight:700;padding:26px 16px 8px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(13,13,28,.97);border-top:1px solid #26264a;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.navitem{flex:1;background:none;border:none;color:#9a9ac0;font-size:.78rem;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px}
+.navitem .nic{font-size:1.25rem;line-height:1}
+.navitem.active{color:#ffd700;background:#1c1c38}
+.modal{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);padding:16px;align-items:center;justify-content:center}
 .modal.open{display:flex}
 .player-box{width:100%;max-width:920px;height:min(92dvh,760px);background:#14142a;border:1px solid #2c2c52;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .player-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:#1c1c38;border-bottom:1px solid #2c2c52;flex-shrink:0;flex-wrap:wrap}
-.btn{background:#ff477e;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+.btn{background:#ff477e;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:900;cursor:pointer}
 .btn.secondary{background:#2c2c52}
 iframe{width:100%;flex:1;border:0;display:block;background:#000}
-@media(max-width:640px){.modal{padding:0}.player-box{width:100vw;max-width:none;height:100dvh;border-radius:0;border:none}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.sheet{background:#15152a;border:1px solid #2c2c52;border-radius:22px;padding:26px 22px;width:100%;max-width:420px;text-align:center}
+.sheet h2{font-size:1.5rem;font-weight:900;margin-bottom:8px}
+.sheet p{color:#b8b8d0;font-weight:700;margin-bottom:16px}
+.sheet input{width:100%;background:#0d0d1c;color:#fff;border:1px solid #33335a;border-radius:14px;padding:13px 16px;font-size:1rem;font-weight:700;outline:none;margin-bottom:14px}
+.myrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d0d1c;border:1px solid #26264a;border-radius:14px;padding:12px 14px;margin-bottom:10px;text-align:left}
+.myrow b{font-weight:900}.myrow span{color:#ffd700;font-weight:800;font-size:.88rem}
+@media(max-width:640px){.modal{padding:0}.player-box{width:100vw;max-width:none;height:100dvh;border-radius:0;border:none}.hero{padding:20px 16px;gap:14px}.hero img{width:92px;height:92px}.loginbtn{padding:9px 16px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">IKRONOX <span>GAMES</span></div>
-  <input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games" />
+  <button class="iconbtn" id="searchToggle" aria-label="Search games">🔍</button>
+  <button class="loginbtn" id="loginBtn">Login</button>
 </header>
+<div class="searchbar" id="searchBar">
+  <input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games" />
+</div>
+
 <main>
-  <section class="hero">
-    <h1>Play Free Games <span>Instantly</span></h1>
-    <p>No download. No install. Just tap Play — on mobile or PC.</p>
+  <nav class="banners" aria-label="Game categories">
+    <button class="banner blue" data-cat="Brain">🧠 Train Your Brain<small>Memory &amp; focus games</small></button>
+    <button class="banner pink" data-cat="Arcade">⚡ Adrenaline Rush<small>Fast reflex action</small></button>
+    <button class="banner green" data-cat="Math">➗ Math Blitz<small>Mental math challenge</small></button>
+    <button class="banner purple" data-cat="Arcade">🕹️ Arcade<small>Classic instant fun</small></button>
+  </nav>
+
+  <h2 class="section-title">🔥 Top Game Today</h2>
+  <section class="hero" id="heroCard">
+    <img id="heroImg" alt="Target Jodo logo" />
+    <div>
+      <div class="hero-kicker">Featured</div>
+      <div class="hero-title">Target Jodo</div>
+      <div class="hero-sub">Mental Math Challenge</div>
+      <button class="play" id="heroPlay">▶ Play</button>
+    </div>
   </section>
-  <nav class="chips" id="categoryChips" aria-label="Game categories"></nav>
+
+  <h2 class="section-title" id="allGamesTitle">🎮 All Games</h2>
+  <nav class="chips" id="categoryChips" aria-label="Filter games"></nav>
   <div id="gamesGrid" class="grid"><p class="empty">Loading games...</p></div>
+  <footer>Ikronox Games — new original brain games added regularly.</footer>
 </main>
-<footer>Ikronox Games — new games added regularly.</footer>
+
+<nav class="bottomnav" aria-label="Main navigation">
+  <button class="navitem active" id="navHome"><span class="nic">🏠</span>Home</button>
+  <button class="navitem" id="navSearch"><span class="nic">🔍</span>Search</button>
+  <button class="navitem" id="navMy"><span class="nic">🎮</span>My Games</button>
+  <button class="navitem" id="navLogin"><span class="nic">👤</span><span id="navLoginLabel">Login</span></button>
+</nav>
 
 <div id="gameModal" class="modal" role="dialog" aria-modal="true">
   <div class="player-box" id="playerBox">
     <div class="player-bar">
-      <button class="btn secondary" id="backBtn">&#8592; Back to Home</button>
+      <button class="btn secondary" id="backBtn">← Back to Home</button>
       <strong id="modalTitle">Game</strong>
       <button class="btn" id="fullscreenBtn">Fullscreen</button>
     </div>
@@ -72,74 +131,132 @@ iframe{width:100%;flex:1;border:0;display:block;background:#000}
   </div>
 </div>
 
+<div id="sheetModal" class="modal" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheetBox"></div>
+</div>
+
+<script src="sounds.js"></script>
 <script>
-const CATEGORIES = ["All","Brain","Memory","Logic","Reflex","Math","Arcade","Puzzle","Action","Casual","Board"];
-let allGames = [], activeCategory = "All";
-const grid = document.getElementById("gamesGrid");
-const searchInput = document.getElementById("searchInput");
-const chipsBox = document.getElementById("categoryChips");
-const modal = document.getElementById("gameModal");
-const playerBox = document.getElementById("playerBox");
-const gameFrame = document.getElementById("gameFrame");
-const modalTitle = document.getElementById("modalTitle");
-
+const CATEGORIES=["All","Brain","Memory","Logic","Reflex","Math","Arcade","Puzzle","Action","Casual","Board"];
+const BEST_KEYS={"target-jodo":"targetJodoBest","echo-ulta":"echoUltaBest","neon-dodge":"neonDodgeBest"};
+let allGames=[],activeCategory="All";
+const $=id=>document.getElementById(id);
+const grid=$("gamesGrid"),searchInput=$("searchInput"),chipsBox=$("categoryChips");
+const modal=$("gameModal"),playerBox=$("playerBox"),gameFrame=$("gameFrame"),modalTitle=$("modalTitle");
 function esc(s){const d=document.createElement("div");d.textContent=String(s??"");return d.innerHTML;}
+function tapSound(){try{SoundFX.tap();}catch(_){}}
 
+function badgeFor(g){
+  if(g.tag) return {text:g.tag,cls:""};
+  const cat=(g.category||"Game").toUpperCase();
+  return {text:cat,cls:cat.toLowerCase()};
+}
 function renderChips(){
-  const present = new Set(allGames.map(g=>g.category));
-  const cats = CATEGORIES.filter(c=>c==="All"||present.has(c));
-  chipsBox.innerHTML = cats.map(c=>
-    `<button class="chip${c===activeCategory?" active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  chipsBox.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;renderChips();renderGames();});
+  const present=new Set(allGames.map(g=>g.category));
+  const cats=CATEGORIES.filter(c=>c==="All"||present.has(c));
+  chipsBox.innerHTML=cats.map(c=>`<button class="chip${c===activeCategory?" active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  chipsBox.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{tapSound();activeCategory=b.dataset.cat;renderChips();renderGames();});
 }
-
 function renderGames(){
-  const q = searchInput.value.trim().toLowerCase();
-  const filtered = allGames.filter(g =>
-    (activeCategory==="All" || g.category===activeCategory) &&
-    (g.title+" "+(g.description||"")).toLowerCase().includes(q));
+  const q=searchInput.value.trim().toLowerCase();
+  const filtered=allGames.filter(g=>(activeCategory==="All"||g.category===activeCategory)&&(g.title+" "+(g.description||"")).toLowerCase().includes(q));
   if(!filtered.length){grid.innerHTML='<p class="empty">No games found. Try another search.</p>';return;}
-  grid.innerHTML = filtered.map(g=>`
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,${esc(g.accent||"#7a00ff")},#1a1a33)">
-        ${g.tag?`<span class="badge">${esc(g.tag)}</span>`:""}
-        ${g.thumbnail?`<img class="logo" src="${esc(g.thumbnail)}" alt="${esc(g.title)} logo">`:`<div class="icon">${esc(g.icon||"🎮")}</div>`}<div>${esc(g.title)}</div>
-      </div>
-      <div class="card-body">
-        <div class="card-cat">${esc(g.category||"Game")}</div>
-        <div class="card-title">${esc(g.title)}</div>
-        <div class="card-desc">${esc(g.description||"")}${g.plays>0?`<br>▶ ${Number(g.plays).toLocaleString()} plays`:""}</div>
-        <button class="play" data-url="${esc(g.url)}" data-title="${esc(g.title)}">▶ PLAY NOW</button>
-      </div>
-    </article>`).join("");
-  grid.querySelectorAll(".play").forEach(b=>b.onclick=()=>openGame(b.dataset.url,b.dataset.title));
+  grid.innerHTML=filtered.map(g=>{
+    const b=badgeFor(g);
+    const art=g.thumbnail?`<img src="${esc(g.thumbnail)}" alt="${esc(g.title)} logo">`:`<div class="emoji">${esc(g.icon||"🎮")}</div>`;
+    return `<button class="tile" data-url="${esc(g.url)}" data-title="${esc(g.title)}" style="background:linear-gradient(150deg,${esc(g.accent||"#7a00ff")}33,#15152a 70%)">
+      <span class="badge ${esc(b.cls)}">${esc(b.text)}</span>
+      <span class="art">${art}</span>
+      <span class="overlay"><span class="tile-title">${esc(g.title)}</span><br><span class="tile-cat">${esc(g.category||"Game")}${g.plays>0?" • ▶ "+Number(g.plays).toLocaleString()+" plays":""}</span></span>
+      <span class="playpill">▶ Play</span>
+    </button>`;
+  }).join("");
+  grid.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{tapSound();openGame(t.dataset.url,t.dataset.title);});
 }
-
 function openGame(url,title){
-  modalTitle.textContent = title;
-  gameFrame.src = url;
-  modal.classList.add("open");
-  document.body.style.overflow = "hidden";
+  modalTitle.textContent=title;gameFrame.src=url;modal.classList.add("open");
+  document.body.style.overflow="hidden";
 }
 async function closeModal(){
+  tapSound();
   if(document.fullscreenElement){try{await document.exitFullscreen();}catch(_){}}
-  modal.classList.remove("open");
-  gameFrame.src = "about:blank";
-  document.body.style.overflow = "";
+  modal.classList.remove("open");gameFrame.src="about:blank";document.body.style.overflow="";
 }
-document.getElementById("backBtn").onclick = closeModal;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeModal();});
-document.getElementById("fullscreenBtn").onclick = async()=>{
-  try{
-    if(!document.fullscreenElement) await playerBox.requestFullscreen();
-    else await document.exitFullscreen();
-  }catch(_){}
+$("backBtn").onclick=closeModal;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(modal.classList.contains("open"))closeModal();$("sheetModal").classList.remove("open");}});
+$("fullscreenBtn").onclick=async()=>{tapSound();try{if(!document.fullscreenElement)await playerBox.requestFullscreen();else await document.exitFullscreen();}catch(_){}};
+searchInput.oninput=renderGames;
+
+function toggleSearch(focus){
+  const bar=$("searchBar");bar.classList.toggle("open");
+  if(bar.classList.contains("open")&&focus!==false)searchInput.focus();
+}
+$("searchToggle").onclick=()=>{tapSound();toggleSearch();};
+document.querySelectorAll(".banner").forEach(b=>b.onclick=()=>{
+  tapSound();activeCategory=b.dataset.cat;renderChips();renderGames();
+  $("allGamesTitle").scrollIntoView({behavior:"smooth"});
+});
+$("heroPlay").onclick=()=>{
+  tapSound();
+  const g=allGames.find(x=>x.id==="target-jodo")||allGames[0];
+  if(g)openGame(g.url,g.title);
 };
-searchInput.oninput = renderGames;
+
+/* local player profile (no account server — name + scores stay on this device) */
+function playerName(){return localStorage.getItem("ikronoxPlayerName")||"";}
+function refreshLogin(){
+  const n=playerName();
+  $("loginBtn").textContent=n?("👤 "+n):"Login";
+  $("navLoginLabel").textContent=n||"Login";
+}
+function showSheet(html){$("sheetBox").innerHTML=html;$("sheetModal").classList.add("open");}
+function closeSheet(){$("sheetModal").classList.remove("open");}
+$("sheetModal").addEventListener("click",e=>{if(e.target.id==="sheetModal")closeSheet();});
+function openLogin(){
+  tapSound();
+  const n=playerName();
+  showSheet(`<h2>${n?"👤 "+esc(n):"👤 Player Login"}</h2>
+    <p>${n?"You are playing as "+esc(n)+". Your best scores are saved on this device.":"Pick a player name. No password — your name and best scores stay saved on this device."}</p>
+    <input id="nameInput" maxlength="16" placeholder="Your player name" value="${esc(n)}" />
+    <button class="play" id="saveName" style="width:100%">Save &amp; Play</button>
+    ${n?'<button class="btn secondary" id="logoutBtn" style="width:100%;margin-top:10px">Logout</button>':""}`);
+  $("saveName").onclick=()=>{
+    const v=$("nameInput").value.trim();
+    if(v)localStorage.setItem("ikronoxPlayerName",v);
+    refreshLogin();closeSheet();try{SoundFX.correct();}catch(_){}
+  };
+  const lo=$("logoutBtn");
+  if(lo)lo.onclick=()=>{localStorage.removeItem("ikronoxPlayerName");refreshLogin();closeSheet();tapSound();};
+}
+function openMyGames(){
+  tapSound();
+  const rows=allGames.map(g=>{
+    const best=Number(localStorage.getItem(BEST_KEYS[g.id]||"")||0);
+    return `<div class="myrow"><b>${esc(g.title)}</b><span>${best>0?"Best: "+best:"Not played yet"}</span></div>`;
+  }).join("");
+  showSheet(`<h2>🎮 My Games</h2><p>${playerName()?esc(playerName())+", your":"Your"} best scores on this device:</p>${rows}
+    <button class="play" id="myClose" style="width:100%;margin-top:8px">Keep Playing</button>`);
+  $("myClose").onclick=()=>{tapSound();closeSheet();};
+}
+$("loginBtn").onclick=openLogin;
+$("navLogin").onclick=openLogin;
+$("navMy").onclick=openMyGames;
+$("navSearch").onclick=()=>{tapSound();if(!$("searchBar").classList.contains("open"))toggleSearch();else searchInput.focus();window.scrollTo({top:0,behavior:"smooth"});};
+$("navHome").onclick=()=>{tapSound();activeCategory="All";searchInput.value="";renderChips();renderGames();window.scrollTo({top:0,behavior:"smooth"});};
+document.querySelectorAll(".navitem").forEach(n=>n.addEventListener("click",()=>{
+  document.querySelectorAll(".navitem").forEach(x=>x.classList.remove("active"));
+  n.classList.add("active");
+}));
+refreshLogin();
 
 fetch("./games.json",{cache:"no-cache"})
   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
-  .then(data=>{allGames=Array.isArray(data)?data:[];renderChips();renderGames();})
+  .then(data=>{
+    allGames=Array.isArray(data)?data:[];
+    const hero=allGames.find(x=>x.id==="target-jodo");
+    if(hero&&hero.thumbnail)$("heroImg").src=hero.thumbnail;
+    renderChips();renderGames();
+  })
   .catch(()=>{grid.innerHTML='<p class="empty">Could not load games list. Please refresh.</p>';});
 </script>
 </body>
