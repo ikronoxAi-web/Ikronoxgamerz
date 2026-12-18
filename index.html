@@ -45,18 +45,18 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 30px}
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
 .tile{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;border:1px solid #26264a;cursor:pointer;background:#15152a;padding:0;text-align:left;color:#fff;transition:transform .15s,border-color .15s}
 .tile:hover{transform:translateY(-4px);border-color:#ff477e}
-.tile .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px 18px 64px}
+.tile .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px 26px 122px}
 .tile .art img{width:100%;height:100%;object-fit:contain;border-radius:18px}
 .tile .art .emoji{font-size:5rem;line-height:1}
 .tile .overlay{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
 .tile-title{font-size:1.08rem;font-weight:900;line-height:1.15}
-.tile-cat{font-size:.8rem;font-weight:700;color:#cfcfe8}
+.tile-cat{display:block;font-size:.8rem;font-weight:700;color:#cfcfe8;line-height:1.3;overflow-wrap:break-word}
 .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:.68rem;font-weight:900;letter-spacing:.6px;padding:4px 10px;border-radius:999px;color:#0a0a12;background:#ffd700}
 .badge.brain{background:#b388ff;color:#fff}
 .badge.arcade{background:#00b8ff;color:#fff}
 .badge.math{background:#00e5a0}
 .badge.learn{background:#25d366;color:#041b0c}
-.tile .playpill{position:absolute;right:10px;bottom:12px;background:#ff477e;color:#fff;font-weight:900;font-size:.8rem;padding:7px 14px;border-radius:999px}
+.tile .playpill{display:inline-block;margin-top:8px;background:#ff477e;color:#fff;font-weight:900;font-size:.78rem;padding:7px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .empty{grid-column:1/-1;text-align:center;color:#b8b8d0;font-weight:700;padding:40px 0}
 footer{text-align:center;color:#77779a;font-size:.85rem;font-weight:700;padding:26px 16px 8px}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(13,13,28,.97);border-top:1px solid #26264a;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
@@ -168,8 +168,7 @@ function renderGames(){
     return `<button class="tile" data-url="${esc(g.url)}" data-title="${esc(g.title)}" style="background:linear-gradient(150deg,${esc(g.accent||"#7a00ff")}33,#15152a 70%)">
       <span class="badge ${esc(b.cls)}">${esc(b.text)}</span>
       <span class="art">${art}</span>
-      <span class="overlay"><span class="tile-title">${esc(g.title)}</span><br><span class="tile-cat">${esc(g.subtitle||g.category||"Game")}${g.plays>0?" • ▶ "+Number(g.plays).toLocaleString()+" plays":""}</span></span>
-      <span class="playpill">▶ Play</span>
+      <span class="overlay"><span class="tile-title">${esc(g.title)}</span><span class="tile-cat">${esc(g.subtitle||g.category||"Game")}${g.plays>0?" • ▶ "+Number(g.plays).toLocaleString()+" plays":""}</span><span class="playpill">▶ Play</span></span>
     </button>`;
   }).join("");
   grid.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{tapSound();openGame(t.dataset.url,t.dataset.title);});
