@@ -55,6 +55,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 30px}
 .badge.brain{background:#b388ff;color:#fff}
 .badge.arcade{background:#00b8ff;color:#fff}
 .badge.math{background:#00e5a0}
+.badge.learn{background:#25d366;color:#041b0c}
 .tile .playpill{position:absolute;right:10px;bottom:12px;background:#ff477e;color:#fff;font-weight:900;font-size:.8rem;padding:7px 14px;border-radius:999px}
 .empty{grid-column:1/-1;text-align:center;color:#b8b8d0;font-weight:700;padding:40px 0}
 footer{text-align:center;color:#77779a;font-size:.85rem;font-weight:700;padding:26px 16px 8px}
@@ -137,8 +138,8 @@ iframe{width:100%;flex:1;border:0;display:block;background:#000}
 
 <script src="sounds.js"></script>
 <script>
-const CATEGORIES=["All","Brain","Memory","Logic","Reflex","Math","Arcade","Puzzle","Action","Casual","Board"];
-const BEST_KEYS={"not-pakdo":"notPakdoBest","target-jodo":"targetJodoBest","echo-ulta":"echoUltaBest","neon-dodge":"neonDodgeBest"};
+const CATEGORIES=["All","Learn","Brain","Memory","Logic","Reflex","Math","Arcade","Puzzle","Action","Casual","Board"];
+const BEST_KEYS={"hinglish-padho":"hinglishPadhoBest","not-pakdo":"notPakdoBest","target-jodo":"targetJodoBest","echo-ulta":"echoUltaBest","neon-dodge":"neonDodgeBest"};
 let allGames=[],activeCategory="All";
 const $=id=>document.getElementById(id);
 const grid=$("gamesGrid"),searchInput=$("searchInput"),chipsBox=$("categoryChips");
@@ -147,7 +148,7 @@ function esc(s){const d=document.createElement("div");d.textContent=String(s??""
 function tapSound(){try{SoundFX.tap();}catch(_){}}
 
 function badgeFor(g){
-  if(g.tag) return {text:g.tag,cls:""};
+  if(g.tag) return {text:g.tag,cls:g.tag.includes("LEARN")?"learn":""};
   const cat=(g.category||"Game").toUpperCase();
   return {text:cat,cls:cat.toLowerCase()};
 }
@@ -167,7 +168,7 @@ function renderGames(){
     return `<button class="tile" data-url="${esc(g.url)}" data-title="${esc(g.title)}" style="background:linear-gradient(150deg,${esc(g.accent||"#7a00ff")}33,#15152a 70%)">
       <span class="badge ${esc(b.cls)}">${esc(b.text)}</span>
       <span class="art">${art}</span>
-      <span class="overlay"><span class="tile-title">${esc(g.title)}</span><br><span class="tile-cat">${esc(g.category||"Game")}${g.plays>0?" • ▶ "+Number(g.plays).toLocaleString()+" plays":""}</span></span>
+      <span class="overlay"><span class="tile-title">${esc(g.title)}</span><br><span class="tile-cat">${esc(g.subtitle||g.category||"Game")}${g.plays>0?" • ▶ "+Number(g.plays).toLocaleString()+" plays":""}</span></span>
       <span class="playpill">▶ Play</span>
     </button>`;
   }).join("");

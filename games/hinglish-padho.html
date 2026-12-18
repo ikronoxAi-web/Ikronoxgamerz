@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hinglish Padho - IKRONOX GAMES</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230d3b2a%27%2F%3E%3Cstop%20offset%3D%270.6%27%20stop-color%3D%27%23081f16%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230b0e17%27%2F%3E%0A%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2742%27%20fill%3D%27url%28%23bg%29%27%20stroke%3D%27%2325d366%27%20stroke-width%3D%274%27%2F%3E%0A%3Cpath%20d%3D%27M38%2044%20h124%20a14%2014%200%200%201%2014%2014%20v62%20a14%2014%200%200%201%20-14%2014%20h-82%20l-34%2030%20v-30%20h-8%20a14%2014%200%200%201%20-14%20-14%20v-62%20a14%2014%200%200%201%2014%20-14z%27%20fill%3D%27%23075e54%27%20stroke%3D%27%2325d366%27%20stroke-width%3D%273%27%2F%3E%0A%3Cg%20font-family%3D%27Arial%2Csans-serif%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%3E%0A%3Ctext%20x%3D%27100%27%20y%3D%2796%27%20font-size%3D%2744%27%20fill%3D%27%23ffffff%27%3EAa%3C%2Ftext%3E%0A%3Ctext%20x%3D%27100%27%20y%3D%27126%27%20font-size%3D%2724%27%20fill%3D%27%23ffd700%27%3E%E0%A4%85%20%E0%A4%86%20%E0%A4%87%3C%2Ftext%3E%0A%3Crect%20x%3D%2752%27%20y%3D%27152%27%20width%3D%2796%27%20height%3D%2730%27%20rx%3D%2715%27%20fill%3D%27%2325d366%27%2F%3E%0A%3Ctext%20x%3D%27100%27%20y%3D%27173%27%20font-size%3D%2717%27%20fill%3D%27%23041b0c%27%3EPADHO%3C%2Ftext%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Noto+Sans+Devanagari:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: radial-gradient(circle at top, #12241c 0%, #0b0e17 65%); color: #fff; min-height: 100vh; padding: 10px 12px 90px; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; overflow-x: hidden; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .back-btn { background: #1b2236; border: 1px solid #2f3a57; color: #fff; padding: 7px 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+    .title-badge { font-weight: 900; font-size: 1rem; color: #25D366; text-shadow: 0 0 10px rgba(37,211,102,0.45); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+    .stat-box { background: #141929; border: 1px solid #232c47; border-radius: 12px; padding: 6px 8px; text-align: center; }
+    .stat-box span { display: block; font-size: 0.65rem; color: #94a3b8; font-weight: 700; }
+    .stat-box strong { font-size: 1rem; font-weight: 900; color: #ffd700; }
+    .stages { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
+    .stages::-webkit-scrollbar { display: none; }
+    .stage-pill { background: #182033; border: 1px solid #2b3554; color: #cbd5e1; padding: 6px 11px; border-radius: 999px; font-weight: 800; font-size: 0.73rem; white-space: nowrap; cursor: pointer; }
+    .stage-pill.active { background: #25D366; color: #041b0c; border-color: #25D366; box-shadow: 0 0 12px rgba(37,211,102,0.45); }
+    .progress-wrap { width: 100%; height: 8px; background: #1b2236; border-radius: 999px; overflow: hidden; margin-bottom: 10px; border: 1px solid #27314d; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #25D366, #ffd700); transition: width 0.3s ease; }
+    .blend-panel { background: linear-gradient(135deg, #1a243b, #111827); border: 1px solid #334266; border-radius: 18px; padding: 10px 12px; margin-bottom: 10px; }
+    .blend-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+    .blend-part { background: #23304f; border: 2px solid #3b4d7a; border-radius: 12px; padding: 6px 12px; font-weight: 900; font-size: 1.15rem; min-width: 44px; text-align: center; transition: transform 0.2s, background 0.2s, border-color 0.2s; }
+    .blend-part.highlight { background: #25D366; color: #041b0c; border-color: #ffd700; transform: scale(1.12); }
+    .blend-op { font-weight: 900; color: #ffd700; font-size: 1.2rem; }
+    .blend-actions { display: flex; gap: 8px; justify-content: center; }
+    .mini-btn { background: #25D366; color: #041b0c; font-weight: 900; border: none; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; }
+    .mini-btn.dark { background: #263252; color: #fff; }
+    .prompt-card { background: linear-gradient(145deg, #172136, #111827); border: 1px solid #2a3756; border-radius: 20px; padding: 14px 12px; text-align: center; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+    .prompt-tag { display: inline-block; background: rgba(37,211,102,0.16); color: #25D366; font-weight: 800; font-size: 0.72rem; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .prompt-main { font-size: 2rem; font-weight: 900; letter-spacing: 0.8px; margin-bottom: 4px; }
+    .prompt-hindi { font-size: 1.05rem; font-weight: 800; color: #ffd700; margin-bottom: 10px; min-height: 24px; }
+    .speak-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .speak-btn { background: linear-gradient(135deg, #25D366, #128C7E); color: #041b0c; font-weight: 900; border: none; padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; }
+    .speak-btn.slow { background: #1f293d; color: #fff; border: 1px solid #374469; }
+    .wa-bubble { background: #075E54; color: #fff; border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-weight: 800; font-size: 1.05rem; display: inline-block; margin-bottom: 8px; border-left: 4px solid #25D366; }
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 8px; }
+    .option-tile { background: #192238; border: 2px solid #2d3b5e; border-radius: 16px; padding: 14px 8px; text-align: center; cursor: pointer; min-height: 82px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .option-tile .opt-text { font-size: 1.25rem; font-weight: 900; }
+    .option-tile .opt-hint { font-size: 0.8rem; color: #facc15; font-weight: 700; margin-top: 3px; }
+    .option-tile.correct { background: rgba(37,211,102,0.22); border-color: #25D366; box-shadow: 0 0 16px rgba(37,211,102,0.45); }
+    .option-tile.wrong { background: rgba(239,68,68,0.22); border-color: #ef4444; animation: shake 0.25s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+    .feedback { text-align: center; font-weight: 900; font-size: 0.98rem; min-height: 24px; }
+    .feedback.good { color: #25D366; }
+    .feedback.bad { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <button class="back-btn" onclick="SoundFX.tap(); location.href='../index.html'">← Home</button>
+    <div class="title-badge">📱 Hinglish Padho</div>
+    <button class="back-btn" onclick="SoundFX.tap(); toggleHint()">💡 Hint</button>
+  </div>
+  <div class="stats">
+    <div class="stat-box"><span>SCORE</span><strong id="scoreVal">0</strong></div>
+    <div class="stat-box"><span>STREAK 🔥</span><strong id="streakVal">0</strong></div>
+    <div class="stat-box"><span>LEVEL</span><strong id="stageVal">1/7</strong></div>
+  </div>
+  <div class="stages" id="stagePills"></div>
+  <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="blend-panel">
+    <div class="blend-row">
+      <div class="blend-part" id="part1">K</div><div class="blend-op">+</div>
+      <div class="blend-part" id="part2">A</div><div class="blend-op">=</div>
+      <div class="blend-part" id="part3">KA</div>
+    </div>
+    <div class="blend-actions">
+      <button class="mini-btn" onclick="playBlendSequence()">🔊 Jodo &amp; Suno</button>
+      <button class="mini-btn dark" onclick="nextBlendExample()">🔄 Naya Jod</button>
+    </div>
+  </div>
+  <div class="prompt-card">
+    <div class="prompt-tag" id="promptTag">SUNO AUR SAHI JAWAB CHUNO</div>
+    <div id="waBubbleWrap"></div>
+    <div class="prompt-main" id="promptMain">A</div>
+    <div class="prompt-hindi" id="promptHindi">अ (A)</div>
+    <div class="speak-row">
+      <button class="speak-btn" onclick="speakCurrent(0.85)">🔊 Suno</button>
+      <button class="speak-btn slow" onclick="speakCurrent(0.55)">🐢 Dheere</button>
+      <button class="speak-btn slow" onclick="speakSpelling()">🔤 ABC Spelling</button>
+    </div>
+  </div>
+  <div class="options-grid" id="optionsGrid"></div>
+  <div class="feedback" id="feedback"></div>
+  <script>
+    const SoundFX = (() => {
+      let ctx = null;
+      function init() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); }
+      function tone(freq, type, dur, delay = 0, gainVal = 0.9, slideTo = null) {
+        init(); const osc = ctx.createOscillator(); const g = ctx.createGain(); osc.type = type;
+        const t = ctx.currentTime + delay; osc.frequency.setValueAtTime(freq, t);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+        g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(gainVal, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + dur + 0.02);
+      }
+      return {
+        tap() { tone(880, 'triangle', 0.05, 0, 0.9, 440); },
+        letterPop(letter) { const map = { A: 330, E: 392, I: 440, O: 523, U: 587, K: 349, M: 293, N: 311 }; const f = map[letter?.toUpperCase()] || 420; tone(f, 'triangle', 0.09, 0, 0.95, f * 1.4); },
+        blendSweep() { tone(300, 'sine', 0.22, 0, 0.95, 900); tone(600, 'triangle', 0.18, 0.08, 0.8, 1100); },
+        correct() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i === 3 ? 'triangle' : 'square', 0.13, i * 0.055, 0.9)); },
+        wrong() { tone(220, 'sawtooth', 0.15, 0, 0.95, 110); tone(150, 'square', 0.2, 0.07, 0.9, 75); },
+        combo() { [600, 750, 900, 1100, 1350].forEach((f, i) => tone(f, 'square', 0.07, i * 0.045, 0.9)); },
+        levelUp() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 'triangle', 0.15, i * 0.07, 0.95)); }
+      };
+    })();
+    let voices = [];
+    function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+    if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+    function speakHindi(text, rate = 0.85) {
+      if (!window.speechSynthesis) return;
+      speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'hi-IN'; u.rate = rate; u.pitch = 1.0;
+      const v = voices.find(v => v.lang === 'hi-IN') || voices.find(v => v.lang === 'en-IN') || voices[0];
+      if (v) u.voice = v; speechSynthesis.speak(u);
+    }
+    function speakEnglishSpelling(text, rate = 0.75) {
+      if (!window.speechSynthesis) return;
+      speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.split('').join(' '));
+      u.lang = 'en-IN'; u.rate = rate;
+      const v = voices.find(v => v.lang === 'en-IN') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+      if (v) u.voice = v; speechSynthesis.speak(u);
+    }
+    const BLEND_EXAMPLES = [
+      { p1: "K", p2: "A", res: "KA", soundP1: "के", soundP2: "ए", soundRes: "का" },
+      { p1: "K", p2: "I", res: "KI", soundP1: "के", soundP2: "आई", soundRes: "की" },
+      { p1: "K", p2: "U", res: "KU", soundP1: "के", soundP2: "यू", soundRes: "कु" },
+      { p1: "K", p2: "E", res: "KE", soundP1: "के", soundP2: "ई", soundRes: "के" },
+      { p1: "K", p2: "AI", res: "KAI", soundP1: "के", soundP2: "आई", soundRes: "कई" },
+      { p1: "KAN", p2: "KA", res: "KANKA", soundP1: "कन", soundP2: "का", soundRes: "कनका" },
+      { p1: "KA", p2: "AM", res: "KAAM", soundP1: "का", soundP2: "अम", soundRes: "काम" }
+    ];
+    const STAGES = [
+      { name: "1. Vowels", tag: "A E I O U KI AAWAZ SUNO", items: [
+        { text: "A", hindi: "ए (A - अ)", say: "अ" }, { text: "E", hindi: "ई (E - इ)", say: "इ" },
+        { text: "I", hindi: "आई (I - आइ)", say: "आई" }, { text: "O", hindi: "ओ (O - ओ)", say: "ओ" },
+        { text: "U", hindi: "यू (U - उ)", say: "उ" } ]},
+      { name: "2. Consonants", tag: "BASIC LETTERS PEHCHANO", items: [
+        { text: "K", hindi: "के (क)", say: "क" }, { text: "M", hindi: "एम (म)", say: "म" },
+        { text: "N", hindi: "एन (न)", say: "न" }, { text: "R", hindi: "आर (र)", say: "र" },
+        { text: "S", hindi: "एस (स)", say: "स" }, { text: "T", hindi: "टी (त)", say: "त" },
+        { text: "B", hindi: "बी (ब)", say: "ब" }, { text: "P", hindi: "पी (प)", say: "प" },
+        { text: "L", hindi: "एल (ल)", say: "ल" }, { text: "H", hindi: "एच (ह)", say: "ह" } ]},
+      { name: "3. KA KI KU KE", tag: "MATRA FAMILY: KA, KI, KU, KE, KO, KAI", items: [
+        { text: "KA", hindi: "का", say: "का" }, { text: "KI", hindi: "की", say: "की" },
+        { text: "KU", hindi: "कु", say: "कु" }, { text: "KE", hindi: "के", say: "के" },
+        { text: "KO", hindi: "को", say: "को" }, { text: "KAI", hindi: "कई", say: "कई" },
+        { text: "MA", hindi: "मा", say: "मा" }, { text: "MI", hindi: "मी", say: "मी" },
+        { text: "NA", hindi: "ना", say: "ना" }, { text: "NI", hindi: "नी", say: "नी" },
+        { text: "RA", hindi: "रा", say: "रा" }, { text: "RI", hindi: "री", say: "री" } ]},
+      { name: "4. Half & Nasal", tag: "KAN, KAM, AA, EE, KANKA", items: [
+        { text: "KAN", hindi: "कन / कं", say: "कन" }, { text: "KAM", hindi: "कम", say: "कम" },
+        { text: "KANKA", hindi: "कनका", say: "कनका" }, { text: "KAAM", hindi: "काम", say: "काम" },
+        { text: "NAAM", hindi: "नाम", say: "नाम" }, { text: "THEEK", hindi: "ठीक", say: "ठीक" },
+        { text: "HAAN", hindi: "हाँ", say: "हाँ" }, { text: "BAND", hindi: "बंद", say: "बंद" } ]},
+      { name: "5. Blends", tag: "KYA, CHAI, ACHHA, BHAI", items: [
+        { text: "KYA", hindi: "क्या", say: "क्या" }, { text: "KYUN", hindi: "क्यों", say: "क्यों" },
+        { text: "CHAI", hindi: "चाय", say: "चाय" }, { text: "ACHHA", hindi: "अच्छा", say: "अच्छा" },
+        { text: "THODA", hindi: "थोड़ा", say: "थोड़ा" }, { text: "PHOTO", hindi: "फोटो", say: "फोटो" },
+        { text: "BHAI", hindi: "भाई", say: "भाई" }, { text: "SHAM", hindi: "शाम", say: "शाम" } ]},
+      { name: "6. Jodo Words", tag: "DO SHABD JODKAR PADHO", isBlendQuiz: true, items: [
+        { text: "PANI", parts: ["PA", "NI"], hindi: "पानी", say: "पानी" },
+        { text: "NAHI", parts: ["NA", "HI"], hindi: "नहीं", say: "नहीं" },
+        { text: "RAHA", parts: ["RA", "HA"], hindi: "रहा", say: "रहा" },
+        { text: "KARA", parts: ["KA", "RA"], hindi: "करा", say: "करा" },
+        { text: "MERA", parts: ["ME", "RA"], hindi: "मेरा", say: "मेरा" },
+        { text: "TERA", parts: ["TE", "RA"], hindi: "तेरा", say: "तेरा" } ]},
+      { name: "7. WhatsApp", tag: "CHAT PADHO AUR JAWAB DO", isChat: true, items: [
+        { bubble: "Kya haal hai?", sayBubble: "क्या हाल है?", answer: "Main theek hoon", hindi: "मैं ठीक हूँ", sayAns: "मैं ठीक हूँ" },
+        { bubble: "Photo bhej do", sayBubble: "फोटो भेज दो", answer: "Theek hai bhai", hindi: "ठीक है भाई", sayAns: "ठीक है भाई" },
+        { bubble: "Call kar lena", sayBubble: "कॉल कर लेना", answer: "Haan bhai", hindi: "हाँ भाई", sayAns: "हाँ भाई" },
+        { bubble: "Kaam khatam?", sayBubble: "काम खतम?", answer: "Abhi thoda baaki", hindi: "अभी थोड़ा बाकी", sayAns: "अभी थोड़ा बाकी" },
+        { bubble: "Milte hain sham ko", sayBubble: "मिलते हैं शाम को", answer: "Achha theek hai", hindi: "अच्छा ठीक है", sayAns: "अच्छा ठीक है" } ]}
+    ];
+    let stageIdx = 0, itemQueue = [], currentItem = null, score = 0, streak = 0, showHint = true, locked = false, blendIdx = 0;
+    let bestScore = Number(localStorage.getItem('hinglishPadhoBest') || 0);
+    const stagePillsEl = document.getElementById('stagePills');
+    const promptTagEl = document.getElementById('promptTag');
+    const waBubbleWrapEl = document.getElementById('waBubbleWrap');
+    const promptMainEl = document.getElementById('promptMain');
+    const promptHindiEl = document.getElementById('promptHindi');
+    const optionsGridEl = document.getElementById('optionsGrid');
+    const feedbackEl = document.getElementById('feedback');
+    const progressFillEl = document.getElementById('progressFill');
+    const scoreValEl = document.getElementById('scoreVal');
+    const streakValEl = document.getElementById('streakVal');
+    const stageValEl = document.getElementById('stageVal');
+    function toggleHint() { showHint = !showHint; promptHindiEl.style.visibility = showHint ? 'visible' : 'hidden'; document.querySelectorAll('.opt-hint').forEach(e => { e.style.visibility = showHint ? 'visible' : 'hidden'; }); }
+    function renderStagePills() {
+      stagePillsEl.innerHTML = '';
+      STAGES.forEach((st, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'stage-pill' + (idx === stageIdx ? ' active' : '');
+        btn.textContent = st.name;
+        btn.onclick = () => { SoundFX.tap(); stageIdx = idx; startStage(); };
+        stagePillsEl.appendChild(btn);
+      });
+    }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function renderBlendExample() { const ex = BLEND_EXAMPLES[blendIdx]; document.getElementById('part1').textContent = ex.p1; document.getElementById('part2').textContent = ex.p2; document.getElementById('part3').textContent = ex.res; }
+    function nextBlendExample() { SoundFX.tap(); blendIdx = (blendIdx + 1) % BLEND_EXAMPLES.length; renderBlendExample(); playBlendSequence(); }
+    function playBlendSequence() {
+      const ex = BLEND_EXAMPLES[blendIdx]; const p1El = document.getElementById('part1'); const p2El = document.getElementById('part2'); const p3El = document.getElementById('part3');
+      [p1El, p2El, p3El].forEach(e => e.classList.remove('highlight'));
+      setTimeout(() => { p1El.classList.add('highlight'); SoundFX.letterPop(ex.p1[0]); speakHindi(ex.soundP1, 0.8); }, 50);
+      setTimeout(() => { p1El.classList.remove('highlight'); p2El.classList.add('highlight'); SoundFX.letterPop(ex.p2[0]); speakHindi(ex.soundP2, 0.8); }, 850);
+      setTimeout(() => { p2El.classList.remove('highlight'); p3El.classList.add('highlight'); SoundFX.blendSweep(); speakHindi(ex.soundRes, 0.8); }, 1650);
+    }
+    function startStage() {
+      const stage = STAGES[stageIdx]; stageValEl.textContent = `${stageIdx + 1}/7`; promptTagEl.textContent = stage.tag; renderStagePills();
+      const base = shuffle(stage.items); itemQueue = []; while (itemQueue.length < 8) itemQueue.push(...shuffle(base));
+      itemQueue = itemQueue.slice(0, 8);
+      updateProgress(); nextRound();
+    }
+    function updateProgress() { const total = 8, done = total - itemQueue.length; progressFillEl.style.width = `${Math.min(100, (done / total) * 100)}%`; }
+    function speakCurrent(rate = 0.85) { if (!currentItem) return; SoundFX.tap(); speakHindi(currentItem.isChat ? currentItem.sayBubble : currentItem.say, rate); }
+    function speakSpelling() { if (!currentItem) return; SoundFX.letterPop(); speakEnglishSpelling(currentItem.isChat ? currentItem.answer : currentItem.text, 0.75); }
+    function nextRound() {
+      locked = false; feedbackEl.textContent = ''; const stage = STAGES[stageIdx];
+      if (itemQueue.length === 0) {
+        SoundFX.levelUp(); feedbackEl.className = 'feedback good'; feedbackEl.textContent = '🎉 Level Complete!';
+        if (stageIdx < STAGES.length - 1) setTimeout(() => { stageIdx++; startStage(); }, 1300);
+        else { promptTagEl.textContent = '🏆 SHAABASH! POORA COURSE COMPLETE!'; setTimeout(() => startStage(), 2000); }
+        return;
+      }
+      currentItem = itemQueue.shift(); updateProgress();
+      if (stage.isChat) {
+        currentItem.isChat = true; waBubbleWrapEl.innerHTML = `<div class="wa-bubble">💬 "${currentItem.bubble}"</div>`;
+        promptMainEl.textContent = "Sahi Reply Chuno"; promptHindiEl.textContent = currentItem.hindi;
+        const pool = stage.items.filter(x => x.answer !== currentItem.answer).map(x => x.answer);
+        const opts = shuffle([currentItem.answer, ...shuffle(pool).slice(0, 3)]);
+        renderOptions(opts, true); setTimeout(() => speakHindi(currentItem.sayBubble, 0.85), 300);
+      } else if (stage.isBlendQuiz) {
+        waBubbleWrapEl.innerHTML = `<div class="wa-bubble">🧩 ${currentItem.parts.join(' + ')} = ?</div>`;
+        promptMainEl.textContent = currentItem.parts.join(" + "); promptHindiEl.textContent = currentItem.hindi;
+        const pool = stage.items.filter(x => x.text !== currentItem.text).map(x => x.text);
+        const opts = shuffle([currentItem.text, ...shuffle(pool).slice(0, 3)]);
+        renderOptions(opts, false); SoundFX.blendSweep(); setTimeout(() => speakHindi(currentItem.parts.join(' '), 0.75), 300);
+      } else {
+        waBubbleWrapEl.innerHTML = ''; promptMainEl.textContent = currentItem.text; promptHindiEl.textContent = currentItem.hindi;
+        const pool = stage.items.filter(x => x.text !== currentItem.text).map(x => x.text);
+        const opts = shuffle([currentItem.text, ...shuffle(pool).slice(0, 3)]);
+        renderOptions(opts, false); setTimeout(() => speakHindi(currentItem.say, 0.85), 300);
+      }
+    }
+    function renderOptions(opts, isChat) {
+      optionsGridEl.innerHTML = '';
+      opts.forEach(opt => {
+        const tile = document.createElement('div'); tile.className = 'option-tile';
+        const matched = STAGES[stageIdx].items.find(x => (isChat ? x.answer : x.text) === opt);
+        tile.innerHTML = `<div class="opt-text">${opt}</div><div class="opt-hint">${matched ? matched.hindi : ''}</div>`;
+        if (!showHint) tile.querySelector('.opt-hint').style.visibility = 'hidden';
+        tile.onclick = () => handleAnswer(tile, opt, isChat);
+        optionsGridEl.appendChild(tile);
+      });
+    }
+    function handleAnswer(tile, chosen, isChat) {
+      if (locked) return; const correctAns = isChat ? currentItem.answer : currentItem.text;
+      if (chosen === correctAns) {
+        locked = true; tile.classList.add('correct'); streak++; score += 10 + streak * 2;
+        if (score > bestScore) { bestScore = score; localStorage.setItem('hinglishPadhoBest', bestScore); }
+        scoreValEl.textContent = score; streakValEl.textContent = streak;
+        feedbackEl.className = 'feedback good';
+        feedbackEl.textContent = streak >= 3 ? `🔥 Combo x${streak}! Sahi!` : '✅ Bilkul Sahi!';
+        if (streak >= 3) SoundFX.combo(); else SoundFX.correct();
+        speakHindi(isChat ? currentItem.sayAns : currentItem.say, 0.85);
+        setTimeout(nextRound, 1000);
+      } else {
+        streak = 0; streakValEl.textContent = streak; tile.classList.add('wrong');
+        feedbackEl.className = 'feedback bad'; feedbackEl.textContent = '❌ Galat! Sahi aawaz suno';
+        SoundFX.wrong(); speakHindi(isChat ? currentItem.sayBubble : currentItem.say, 0.7);
+        setTimeout(() => tile.classList.remove('wrong'), 450);
+      }
+    }
+    renderBlendExample();
+    startStage();
+  </script>
+</body>
+</html>
