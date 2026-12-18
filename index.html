@@ -59,6 +59,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 30px}
 .badge.reflex{background:#ff9f1c;color:#2a1400}
 .badge.memory{background:#a855f7;color:#fff}
 .badge.puzzle{background:#14b8a6;color:#04201d}
+.badge.focus{background:#ec4899;color:#fff}
 .tile .playpill{display:inline-block;margin-top:8px;background:#ff477e;color:#fff;font-weight:900;font-size:.78rem;padding:7px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .empty{grid-column:1/-1;text-align:center;color:#b8b8d0;font-weight:700;padding:40px 0}
 footer{text-align:center;color:#77779a;font-size:.85rem;font-weight:700;padding:26px 16px 8px}
@@ -68,18 +69,15 @@ footer{text-align:center;color:#77779a;font-size:.85rem;font-weight:700;padding:
 .navitem.active{color:#ffd700;background:#1c1c38}
 .modal{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);padding:16px;align-items:center;justify-content:center}
 .modal.open{display:flex}
-.player-box{width:100%;max-width:920px;height:min(92dvh,760px);background:#14142a;border:1px solid #2c2c52;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.player-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:#1c1c38;border-bottom:1px solid #2c2c52;flex-shrink:0;flex-wrap:wrap}
 .btn{background:#ff477e;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:900;cursor:pointer}
 .btn.secondary{background:#2c2c52}
-iframe{width:100%;flex:1;border:0;display:block;background:#000}
 .sheet{background:#15152a;border:1px solid #2c2c52;border-radius:22px;padding:26px 22px;width:100%;max-width:420px;text-align:center}
 .sheet h2{font-size:1.5rem;font-weight:900;margin-bottom:8px}
 .sheet p{color:#b8b8d0;font-weight:700;margin-bottom:16px}
 .sheet input{width:100%;background:#0d0d1c;color:#fff;border:1px solid #33335a;border-radius:14px;padding:13px 16px;font-size:1rem;font-weight:700;outline:none;margin-bottom:14px}
 .myrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d0d1c;border:1px solid #26264a;border-radius:14px;padding:12px 14px;margin-bottom:10px;text-align:left}
 .myrow b{font-weight:900}.myrow span{color:#ffd700;font-weight:800;font-size:.88rem}
-@media(max-width:640px){.modal{padding:0}.player-box{width:100vw;max-width:none;height:100dvh;border-radius:0;border:none}.hero{padding:20px 16px;gap:14px}.hero img{width:92px;height:92px}.loginbtn{padding:9px 16px}}
+@media(max-width:640px){.hero{padding:20px 16px;gap:14px}.hero img{width:92px;height:92px}.loginbtn{padding:9px 16px}}
 </style>
 </head>
 <body>
@@ -95,7 +93,7 @@ iframe{width:100%;flex:1;border:0;display:block;background:#000}
 <main>
   <nav class="banners" aria-label="Game categories">
     <button class="banner blue" data-cat="Brain">🧠 Train Your Brain<small>Memory &amp; focus games</small></button>
-    <button class="banner pink" data-cat="Reflex">⚡ Adrenaline Rush<small>Fast reflex action</small></button>
+    <button class="banner pink" data-cat="Focus">👀 Alag Kaun?<small>Odd one out focus</small></button>
     <button class="banner green" data-cat="Math">➗ Math Blitz<small>Mental math challenge</small></button>
     <button class="banner purple" data-cat="Arcade">🕹️ Arcade<small>Classic instant fun</small></button>
   </nav>
@@ -124,34 +122,22 @@ iframe{width:100%;flex:1;border:0;display:block;background:#000}
   <button class="navitem" id="navLogin"><span class="nic">👤</span><span id="navLoginLabel">Login</span></button>
 </nav>
 
-<div id="gameModal" class="modal" role="dialog" aria-modal="true">
-  <div class="player-box" id="playerBox">
-    <div class="player-bar">
-      <button class="btn secondary" id="backBtn">← Back to Home</button>
-      <strong id="modalTitle">Game</strong>
-      <button class="btn" id="fullscreenBtn">Fullscreen</button>
-    </div>
-    <iframe id="gameFrame" allow="autoplay; fullscreen" title="Game player"></iframe>
-  </div>
-</div>
-
 <div id="sheetModal" class="modal" role="dialog" aria-modal="true">
   <div class="sheet" id="sheetBox"></div>
 </div>
 
 <script src="sounds.js"></script>
 <script>
-const CATEGORIES=["All","Learn","Brain","Memory","Logic","Reflex","Math","Arcade","Puzzle","Action","Casual","Board"];
-const BEST_KEYS={"rasta-pakdo":"rastaPakdoBest","gayab-kaun":"gayabKaunBest","bijli-roko":"bijliRokoBest","hinglish-padho":"hinglishPadhoBest","not-pakdo":"notPakdoBest","target-jodo":"targetJodoBest","echo-ulta":"echoUltaBest","neon-dodge":"neonDodgeBest"};
+const CATEGORIES=["All","Focus","Memory","Brain","Math","Learn","Arcade"];
+const BEST_KEYS={"alag-kaun":"alagKaunBest","gayab-kaun":"gayabKaunBest","echo-ulta":"echoUltaBest","target-jodo":"targetJodoBest","hinglish-padho":"hinglishPadhoBest","neon-dodge":"neonDodgeBest"};
 let allGames=[],activeCategory="All";
 const $=id=>document.getElementById(id);
 const grid=$("gamesGrid"),searchInput=$("searchInput"),chipsBox=$("categoryChips");
-const modal=$("gameModal"),playerBox=$("playerBox"),gameFrame=$("gameFrame"),modalTitle=$("modalTitle");
 function esc(s){const d=document.createElement("div");d.textContent=String(s??"");return d.innerHTML;}
 function tapSound(){try{SoundFX.tap();}catch(_){}}
 
 function badgeFor(g){
-  if(g.tag) return {text:g.tag,cls:g.tag.includes("LEARN")?"learn":g.tag.includes("REFLEX")?"reflex":g.tag.includes("MEMORY")?"memory":g.tag.includes("PUZZLE")?"puzzle":""};
+  if(g.tag) return {text:g.tag,cls:g.tag.includes("LEARN")?"learn":g.tag.includes("REFLEX")?"reflex":g.tag.includes("MEMORY")?"memory":g.tag.includes("PUZZLE")?"puzzle":g.tag.includes("FOCUS")?"focus":""};
   const cat=(g.category||"Game").toUpperCase();
   return {text:cat,cls:cat.toLowerCase()};
 }
@@ -176,18 +162,8 @@ function renderGames(){
   }).join("");
   grid.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{tapSound();openGame(t.dataset.url,t.dataset.title);});
 }
-function openGame(url,title){
-  modalTitle.textContent=title;gameFrame.src=url;modal.classList.add("open");
-  document.body.style.overflow="hidden";
-}
-async function closeModal(){
-  tapSound();
-  if(document.fullscreenElement){try{await document.exitFullscreen();}catch(_){}}
-  modal.classList.remove("open");gameFrame.src="about:blank";document.body.style.overflow="";
-}
-$("backBtn").onclick=closeModal;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(modal.classList.contains("open"))closeModal();$("sheetModal").classList.remove("open");}});
-$("fullscreenBtn").onclick=async()=>{tapSound();try{if(!document.fullscreenElement)await playerBox.requestFullscreen();else await document.exitFullscreen();}catch(_){}};
+function openGame(url,title){ location.href=url; }
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("sheetModal").classList.remove("open");});
 searchInput.oninput=renderGames;
 
 function toggleSearch(focus){

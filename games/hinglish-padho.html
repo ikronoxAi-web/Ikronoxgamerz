@@ -9,7 +9,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: radial-gradient(circle at top, #12241c 0%, #0b0e17 65%); color: #fff; min-height: 100vh; padding: 10px 12px 90px; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; overflow-x: hidden; }
-    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .top-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .back-btn { background: #1b2236; border: 1px solid #2f3a57; color: #fff; padding: 7px 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
     .title-badge { font-weight: 900; font-size: 1rem; color: #25D366; text-shadow: 0 0 10px rgba(37,211,102,0.45); }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
@@ -48,13 +48,26 @@
     .feedback { text-align: center; font-weight: 900; font-size: 0.98rem; min-height: 24px; }
     .feedback.good { color: #25D366; }
     .feedback.bad { color: #f87171; }
-  </style>
+  
+.settings{position:absolute;top:52px;right:12px;background:#17172e;border:1px solid #3a3a63;border-radius:16px;padding:10px;display:none;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:40}
+.settings.open{display:flex}
+.settings button{background:#23234a;color:#fff;border:1px solid #3a3a63;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;text-align:left;font-size:.95rem}
+
+.top-bar{position:relative}
+body{height:100dvh;overflow-y:auto;padding-bottom:16px}
+@media(max-height:700px){.blend-panel{padding:6px 10px}.prompt-card{padding:8px}.option-tile{min-height:64px;padding:8px 6px}}
+</style>
 </head>
 <body>
   <div class="top-bar">
     <button class="back-btn" onclick="SoundFX.tap(); location.href='../index.html'">← Home</button>
     <div class="title-badge">📱 Hinglish Padho</div>
-    <button class="back-btn" onclick="SoundFX.tap(); toggleHint()">💡 Hint</button>
+    <button class="back-btn" id="gearBtn" aria-label="Settings">⚙️</button>
+    <div class="settings" id="settingsMenu">
+      <button id="muteBtn">Sound: ON</button>
+      <button onclick="SoundFX.tap(); toggleHint()">💡 Hint ON/OFF</button>
+      <button id="fsBtn">⛶ Fullscreen</button>
+    </div>
   </div>
   <div class="stats">
     <div class="stat-box"><span>SCORE</span><strong id="scoreVal">0</strong></div>
@@ -70,7 +83,7 @@
       <div class="blend-part" id="part3">KA</div>
     </div>
     <div class="blend-actions">
-      <button class="mini-btn" onclick="playBlendSequence()">🔊 Jodo &amp; Suno</button>
+      <button class="mini-btn" onclick="playBlendSequence()">▶ Jodo &amp; Suno</button>
       <button class="mini-btn dark" onclick="nextBlendExample()">🔄 Naya Jod</button>
     </div>
   </div>
@@ -80,7 +93,7 @@
     <div class="prompt-main" id="promptMain">A</div>
     <div class="prompt-hindi" id="promptHindi">अ (A)</div>
     <div class="speak-row">
-      <button class="speak-btn" onclick="speakCurrent(0.85)">🔊 Suno</button>
+      <button class="speak-btn" onclick="speakCurrent(0.85)">▶ Suno</button>
       <button class="speak-btn slow" onclick="speakCurrent(0.55)">🐢 Dheere</button>
       <button class="speak-btn slow" onclick="speakSpelling()">🔤 ABC Spelling</button>
     </div>
@@ -91,7 +104,11 @@
     const SoundFX = (() => {
       let ctx = null;
       function init() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); }
+      let fxMuted = localStorage.getItem('hinglishPadhoMuted') === '1';
       function tone(freq, type, dur, delay = 0, gainVal = 0.9, slideTo = null) {
+        if (fxMuted) return;
+        type = (type === 'square' || type === 'sawtooth') ? 'triangle' : type;
+        gainVal = Math.min(gainVal, 0.42);
         init(); const osc = ctx.createOscillator(); const g = ctx.createGain(); osc.type = type;
         const t = ctx.currentTime + delay; osc.frequency.setValueAtTime(freq, t);
         if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
@@ -100,12 +117,13 @@
         osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + dur + 0.02);
       }
       return {
-        tap() { tone(880, 'triangle', 0.05, 0, 0.9, 440); },
+        setMuted(v) { fxMuted = !!v; localStorage.setItem('hinglishPadhoMuted', fxMuted ? '1' : '0'); }, isMuted() { return fxMuted; },
+        tap() { tone(520, 'sine', 0.09, 0, 0.32, 340); tone(190, 'sine', 0.07, 0, 0.22); },
         letterPop(letter) { const map = { A: 330, E: 392, I: 440, O: 523, U: 587, K: 349, M: 293, N: 311 }; const f = map[letter?.toUpperCase()] || 420; tone(f, 'triangle', 0.09, 0, 0.95, f * 1.4); },
         blendSweep() { tone(300, 'sine', 0.22, 0, 0.95, 900); tone(600, 'triangle', 0.18, 0.08, 0.8, 1100); },
-        correct() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i === 3 ? 'triangle' : 'square', 0.13, i * 0.055, 0.9)); },
-        wrong() { tone(220, 'sawtooth', 0.15, 0, 0.95, 110); tone(150, 'square', 0.2, 0.07, 0.9, 75); },
-        combo() { [600, 750, 900, 1100, 1350].forEach((f, i) => tone(f, 'square', 0.07, i * 0.045, 0.9)); },
+        correct() { [523.25, 659.25, 783.99].forEach((f, i) => tone(f, 'sine', 0.34, i * 0.07, 0.34)); tone(1046.5, 'triangle', 0.4, 0.21, 0.2); },
+        wrong() { tone(196, 'sine', 0.22, 0, 0.4, 147); tone(98, 'sine', 0.26, 0.02, 0.3, 82); },
+        combo() { [523.25, 587.33, 659.25, 783.99, 880].forEach((f, i) => tone(f, 'triangle', 0.22, i * 0.055, 0.3)); },
         levelUp() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 'triangle', 0.15, i * 0.07, 0.95)); }
       };
     })();
@@ -279,6 +297,16 @@
     }
     renderBlendExample();
     startStage();
-  </script>
+  
+    (function(){
+      const menu=document.getElementById('settingsMenu'), muteBtn=document.getElementById('muteBtn');
+      const refresh=()=>{ muteBtn.textContent='Sound: '+(SoundFX.isMuted()?'OFF':'ON'); };
+      refresh();
+      document.getElementById('gearBtn').onclick=()=>{ menu.classList.toggle('open'); SoundFX.tap(); };
+      document.addEventListener('click',e=>{ if(!e.target.closest('.top-bar')) menu.classList.remove('open'); });
+      muteBtn.onclick=()=>{ SoundFX.setMuted(!SoundFX.isMuted()); refresh(); if(!SoundFX.isMuted()) SoundFX.tap(); };
+      document.getElementById('fsBtn').onclick=async()=>{ menu.classList.remove('open'); try{ if(!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); }catch(_){} };
+    })();
+</script>
 </body>
 </html>

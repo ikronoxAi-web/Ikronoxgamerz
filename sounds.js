@@ -1,34 +1,47 @@
-// IKRONOX ARCADE SOUND ENGINE (Loud & Punchy) — shared by portal + all games
+// IKRONOX SOFT SOUND ENGINE — natural, professional Web Audio effects
+// Shared by portal + all games. Soft sine/triangle tones through a gentle
+// low-pass filter with smooth envelopes. No harsh beeps, buzzes or square waves.
 const SoundFX = (() => {
   let ctx = null;
+  let master = null;
   let muted = false;
-  const MASTER_VOLUME = 1.0;
+  const MASTER_VOLUME = 0.5; // balanced, pleasant level
 
   function init() {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       ctx = new AC();
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 3200; // softens any harsh edge
+      filter.Q.value = 0.4;
+      const gain = ctx.createGain();
+      gain.gain.value = MASTER_VOLUME;
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      master = filter; // tones connect into the filter chain
     }
     if (ctx.state === "suspended") ctx.resume();
     return true;
   }
 
-  function tone(freq, type, dur, delay = 0, gainVal = 0.85, slideTo = null) {
+  // One soft note: gentle attack, smooth exponential decay, optional glide.
+  function tone(freq, type, dur, delay = 0, gainVal = 0.5, slideTo = null) {
     if (muted || !init()) return;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
-    osc.type = type;
+    osc.type = type === "square" || type === "sawtooth" ? "triangle" : type;
     const t = ctx.currentTime + delay;
     osc.frequency.setValueAtTime(freq, t);
     if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
-    g.gain.setValueAtTime(0.001, t);
-    g.gain.exponentialRampToValueAtTime(gainVal * MASTER_VOLUME, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gainVal), t + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(g);
-    g.connect(ctx.destination);
+    g.connect(master);
     osc.start(t);
-    osc.stop(t + dur + 0.02);
+    osc.stop(t + dur + 0.05);
   }
 
   // Unlock audio on first user touch/click (browser autoplay policy)
@@ -40,31 +53,38 @@ const SoundFX = (() => {
     init,
     setMuted(value) { muted = !!value; },
     isMuted() { return muted; },
+    // Soft fingertip tap: short warm thump + faint click
     tap() {
-      tone(880, "triangle", 0.06, 0, 0.95, 440);
-      tone(180, "sine", 0.08, 0, 0.75);
+      tone(520, "sine", 0.09, 0, 0.32, 340);
+      tone(190, "sine", 0.07, 0, 0.22);
     },
+    // Warm pleasant chime: gentle major arpeggio with a soft harmonic
     correct() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
-        tone(f, i === 3 ? "triangle" : "square", 0.14, i * 0.06, 0.9)
+      [523.25, 659.25, 783.99].forEach((f, i) =>
+        tone(f, "sine", 0.34, i * 0.07, 0.34)
       );
+      tone(1046.5, "triangle", 0.4, 0.21, 0.2);
     },
+    // Gentle low thud: soft descending sine, no buzz
     wrong() {
-      tone(220, "sawtooth", 0.16, 0, 0.95, 110);
-      tone(150, "square", 0.22, 0.08, 0.9, 75);
+      tone(196, "sine", 0.22, 0, 0.4, 147);
+      tone(98, "sine", 0.26, 0.02, 0.3, 82);
     },
+    // Smooth rising combo: soft pentatonic climb
     combo() {
-      [600, 750, 900, 1100, 1350].forEach((f, i) =>
-        tone(f, "square", 0.08, i * 0.05, 0.9)
+      [523.25, 587.33, 659.25, 783.99, 880].forEach((f, i) =>
+        tone(f, "triangle", 0.22, i * 0.055, 0.3)
       );
     },
+    // Calm descending finish, like a soft sigh
     gameOver() {
-      tone(400, "sawtooth", 0.18, 0, 0.9, 300);
-      tone(300, "sawtooth", 0.18, 0.16, 0.9, 200);
-      tone(200, "sawtooth", 0.35, 0.32, 0.95, 90);
+      [392, 329.63, 261.63].forEach((f, i) =>
+        tone(f, "sine", 0.42, i * 0.17, 0.32)
+      );
     },
+    // Very soft countdown tick
     tick() {
-      tone(1000, "sine", 0.04, 0, 0.9);
+      tone(740, "sine", 0.05, 0, 0.14);
     }
   };
 })();

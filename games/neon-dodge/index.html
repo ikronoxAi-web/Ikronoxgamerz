@@ -32,15 +32,23 @@
     .hint {
       font-size: 0.82rem; color: #bbb; text-align: center; flex-shrink: 0;
     }
-  </style>
+  
+.settings{position:absolute;top:52px;right:12px;background:#17172e;border:1px solid #3a3a63;border-radius:16px;padding:10px;display:none;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:40}
+.settings.open{display:flex}
+.settings button{background:#23234a;color:#fff;border:1px solid #3a3a63;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;text-align:left;font-size:.95rem}
+
+.hud{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.hud .homebtn{color:#fff;text-decoration:none;background:#23234a;padding:7px 12px;border-radius:999px;font-size:.88rem}
+.iconbtn{background:#23234a;color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-weight:800;cursor:pointer;font-size:1.05rem}
+</style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hud"><a href="../../" style="color:#fff;text-decoration:none;margin-right:14px;">&#8592; Home</a>Score: <span id="score">0</span> | Best: <span id="best">0</span></div>
+    <div class="hud"><a class="homebtn" href="../../index.html">&#8592; Home</a><span>Score: <span id="score">0</span> | Best: <span id="best">0</span></span><button class="iconbtn" id="gearBtn" aria-label="Settings">⚙️</button><div class="settings" id="settingsMenu"><button id="muteBtn">Sound: ON</button><button id="fsBtn">⛶ Fullscreen</button></div></div>
     <div class="stage">
       <canvas id="c"></canvas>
     </div>
-    <div class="hint">Drag or tap left/right to move (Arrow / A-D on PC)</div>
+    <div class="hint">👆 Ungli ghumao — blocks se bacho!</div>
   </div>
   <script src="../../sounds.js"></script>
 <script>
@@ -51,6 +59,14 @@
     const bestEl = document.getElementById("best");
     let best = Number(localStorage.getItem("neonDodgeBest") || 0);
     bestEl.textContent = best;
+    let neonMuted = localStorage.getItem("neonDodgeMuted") === "1";
+    const muteBtn = document.getElementById("muteBtn");
+    function refreshNeonSound(){ muteBtn.textContent = "Sound: " + (neonMuted ? "OFF" : "ON"); try { SoundFX.setMuted(neonMuted); } catch (_) {} }
+    refreshNeonSound();
+    document.getElementById("gearBtn").onclick = () => document.getElementById("settingsMenu").classList.toggle("open");
+    document.addEventListener("click", e => { if (!e.target.closest(".hud")) document.getElementById("settingsMenu").classList.remove("open"); });
+    muteBtn.onclick = () => { neonMuted = !neonMuted; localStorage.setItem("neonDodgeMuted", neonMuted ? "1" : "0"); refreshNeonSound(); if (!neonMuted) { try { SoundFX.tap(); } catch (_) {} } };
+    document.getElementById("fsBtn").onclick = async () => { document.getElementById("settingsMenu").classList.remove("open"); try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); } catch (_) {} };
 
     let W = 380, H = 560;
     let player = { x: 170, y: 490, w: 46, h: 22 };

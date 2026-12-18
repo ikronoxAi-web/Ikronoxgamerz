@@ -48,15 +48,25 @@ h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-align:center}
   @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
   canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
   footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 18px}
+
+.settings{position:absolute;top:52px;right:12px;background:#17172e;border:1px solid #3a3a63;border-radius:16px;padding:10px;display:none;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:40}
+.settings.open{display:flex}
+.settings button{background:#23234a;color:#fff;border:1px solid #3a3a63;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;text-align:left;font-size:.95rem}
+
+.topbar{position:relative;padding:8px 12px}
+@media(max-height:760px){.gamelogo{display:none}h1{font-size:1.55rem}.sub{margin:2px 0 6px}.target{font-size:52px}.tile{aspect-ratio:1/.68}}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
 <header class="topbar">
-  <a href="../../index.html">← Back to Home</a>
+  <a href="../../index.html">← Home</a>
   <div class="scores">Score <b id="score">0</b><br>Best <b id="best">0</b></div>
-  <button class="iconbtn" id="muteBtn" aria-label="Mute or unmute">🔊</button>
-  <button class="iconbtn" id="fsBtn" aria-label="Fullscreen">⛶</button>
+  <button class="iconbtn" id="gearBtn" aria-label="Settings">⚙️</button>
+  <div class="settings" id="settingsMenu">
+    <button id="muteBtn">Sound: ON</button>
+    <button id="fsBtn">⛶ Fullscreen</button>
+  </div>
 </header>
 
 <main>
@@ -74,7 +84,7 @@ h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-align:center}
 <text x='100' y='176' font-size='21' fill='#fff'>7<tspan fill='#00e5a0'>+</tspan>5<tspan fill='#ffd500'>=</tspan>12</text>
 </g></svg>
   <h1>🎯 Target <span>Jodo</span></h1>
-  <p class="sub">Tiles tap karo jinka total <b>exactly target</b> ho. Mental math + focus!</p>
+  <p class="sub">➕ Number tap karo — total <b>target</b> ke barabar ho!</p>
 
   <div class="hud">
     <div class="pill" id="roundPill">Round 1</div>
@@ -134,7 +144,7 @@ function refreshHud(){
   $("streakPill").classList.toggle("hot",streak>=3);
   $("rankPill").textContent=rankFor(Math.max(score,best));
   $("xpPill").textContent="⭐ Daily XP "+xp.points;
-  $("muteBtn").textContent=muted?"🔇":"🔊";
+  $("muteBtn").textContent="Sound: "+(muted?"OFF":"ON");
 }
 function addXP(n){ xp.points+=n; store.set("targetJodoXP",xp); }
 
@@ -175,12 +185,12 @@ function newRound(){
   lock=false; selected.clear();
   const tileCount = round>=6 ? 9 : 6;
   const solSize = round<=3 ? 2 : 3;
-  const maxNum = Math.min(9 + round*4, 49);
+  const maxNum = round<=3 ? 4+round*2 : Math.min(9 + round*4, 49);
   const rand=()=>2+Math.floor(Math.random()*(maxNum-1));
   tiles=Array.from({length:tileCount},rand);
   const idx=[...tiles.keys()].sort(()=>Math.random()-.5).slice(0,solSize);
   target=idx.reduce((s,i)=>s+tiles[i],0);
-  timeTotal=Math.max(5.5, 13-round*0.7); timeLeft=timeTotal;
+  timeTotal=round<=3 ? 16 : Math.max(5.5, 13-round*0.7); timeLeft=timeTotal;
   $("target").textContent=target;
   const grid=$("grid"); grid.innerHTML="";
   tiles.forEach((n,i)=>{
@@ -288,6 +298,9 @@ addEventListener("keydown",e=>{
   if(!playing&&(e.key===" "||e.key==="Enter")) startGame();
 });
 refreshHud();
+
+$("gearBtn").onclick=()=>{$("settingsMenu").classList.toggle("open");};
+document.addEventListener("click",e=>{if(!e.target.closest(".topbar"))$("settingsMenu").classList.remove("open");});
 </script>
 </body>
 </html>

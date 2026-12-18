@@ -8,8 +8,8 @@
 <meta name="description" content="Watch the sequence, then tap it in REVERSE order. A fast original brain game that trains working memory and focus. Free, no download." />
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(120% 100% at 50% 0%,#1b1035 0%,#0a0a12 60%);color:#fff;min-height:100dvh;overflow-x:hidden;user-select:none;-webkit-user-select:none}
-.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:rgba(10,10,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid #26264a;flex-wrap:wrap}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#1b1035 0%,#0a0a12 60%);color:#fff;min-height:100dvh;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+.topbar{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:rgba(10,10,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid #26264a;flex-wrap:wrap}
 .topbar a{color:#fff;text-decoration:none;font-weight:800;background:#2c2c52;padding:8px 12px;border-radius:10px;font-size:.9rem}
 .scores{font-weight:800;font-size:.92rem;text-align:center}
 .scores span{color:#ffd500}
@@ -50,15 +50,23 @@ h1 span{color:#ff477e}
 .rank{display:inline-block;background:#7a00ff;padding:5px 16px;border-radius:999px;font-weight:900;margin:8px 0}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 .hint{color:#77779a;font-size:.85rem;margin-top:16px}
+
+.settings{position:absolute;top:52px;right:12px;background:#17172e;border:1px solid #3a3a63;border-radius:16px;padding:10px;display:none;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:40}
+.settings.open{display:flex}
+.settings button{background:#23234a;color:#fff;border:1px solid #3a3a63;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;text-align:left;font-size:.95rem}
+
+main{flex:1;min-height:0;overflow:hidden}
+@media(max-height:760px){.gamelogo{display:none}h1{font-size:1.55rem}.tagline{font-size:.92rem;margin:2px 0 8px}main{padding-top:8px}.grid{max-width:330px}.hint{display:none}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <a href="../../index.html">&#8592; Back to Home</a>
+  <a href="../../index.html">&#8592; Home</a>
   <div class="scores">Score <span id="scoreTop">0</span> &nbsp;|&nbsp; Best <span id="bestTop">0</span></div>
-  <div>
-    <button class="iconbtn" id="muteBtn" aria-label="Mute or unmute">&#128266;</button>
-    <button class="iconbtn" id="fsBtn" aria-label="Fullscreen">&#9974;</button>
+  <button class="iconbtn" id="gearBtn" aria-label="Settings">⚙️</button>
+  <div class="settings" id="settingsMenu">
+    <button id="muteBtn">Sound: ON</button>
+    <button id="fsBtn">⛶ Fullscreen</button>
   </div>
 </div>
 
@@ -90,7 +98,7 @@ h1 span{color:#ff477e}
 </g>
 </svg>
   <h1>ECHO <span>ULTA</span></h1>
-  <p class="tagline">Watch the sequence. Then tap it in <b>REVERSE</b> order.<br>Memory + focus, in 30-second rounds.</p>
+  <p class="tagline">👀 Rang dekho, phir <b>ULTA order</b> mein tap karo!</p>
 
   <div class="hud">
     <div class="pill">Round <span id="round">1</span></div>
@@ -141,7 +149,7 @@ let phase="idle"; // idle | watch | input | over
 let timerId=null, deadline=0, roundTimeMs=0, audioCtx=null, newRecord=false;
 
 $("bestTop").textContent = best;
-$("muteBtn").innerHTML = muted ? "&#128263;" : "&#128266;";
+$("muteBtn").textContent = "Sound: " + (muted ? "OFF" : "ON");
 
 const padEls = PADS.map((p,i)=>{
   const b=document.createElement("button");
@@ -187,7 +195,7 @@ function renderHud(){
 function renderDots(done){
   dotsEl.innerHTML=sequence.map((_,i)=>'<div class="dot'+(i<done?" done":"")+'"></div>').join("");
 }
-function seqLength(){return Math.min(10,3+Math.floor((round-1)/2));}
+function seqLength(){return Math.min(10,2+Math.floor((round-1)/2));}
 function flashGap(){return Math.max(300,620-(round-1)*28);} // flow-state speed up
 
 function startGame(){
@@ -308,7 +316,7 @@ $("againBtn").onclick=startGame;
 $("muteBtn").onclick=()=>{
   muted=!muted;
   localStorage.setItem("echoUltaMuted",muted?"1":"0");
-  $("muteBtn").innerHTML=muted?"&#128263;":"&#128266;";
+  $("muteBtn").textContent="Sound: "+(muted?"OFF":"ON");
   SoundFX.setMuted(muted);
   if(!muted) SoundFX.tap();
 };
@@ -360,6 +368,9 @@ function confetti(){
   requestAnimationFrame(fxLoop);
 })();
 renderHud();
+
+$("gearBtn").onclick=()=>{$("settingsMenu").classList.toggle("open");};
+document.addEventListener("click",e=>{if(!e.target.closest(".topbar"))$("settingsMenu").classList.remove("open");});
 </script>
 </body>
 </html>

@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(120% 100% at 50% 0%,#2a0a4a 0%,#0a0a12 62%);color:#fff;min-height:100dvh;user-select:none;-webkit-user-select:none;overflow-x:hidden}
-.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:rgba(10,10,18,.94);border-bottom:1px solid #34265e;flex-wrap:wrap}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#2a0a4a 0%,#0a0a12 62%);color:#fff;min-height:100dvh;user-select:none;-webkit-user-select:none;overflow-x:hidden}
+.topbar{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:rgba(10,10,18,.94);border-bottom:1px solid #34265e;flex-wrap:wrap}
 .topbar a{color:#fff;text-decoration:none;font-weight:800;background:#2c2c52;padding:8px 12px;border-radius:10px;font-size:.9rem}
 .scores{font-weight:800;font-size:.92rem}.scores span{color:#ffd700}
 .iconbtn{background:#2c2c52;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer}
@@ -46,15 +46,24 @@ h1 span{color:#c084fc}
 .rank{display:inline-block;background:#a855f7;padding:5px 16px;border-radius:999px;font-weight:900;margin:8px 0}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 .hint{color:#8b7ab8;font-size:.85rem;font-weight:700;margin-top:16px}
+
+.settings{position:absolute;top:52px;right:12px;background:#17172e;border:1px solid #3a3a63;border-radius:16px;padding:10px;display:none;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:40}
+.settings.open{display:flex}
+.settings button{background:#23234a;color:#fff;border:1px solid #3a3a63;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;text-align:left;font-size:.95rem}
+
+main{flex:1;min-height:0;overflow:hidden;width:100%}
+.grid{width:min(92vw,420px)}
+@media(max-height:760px){.gamelogo{display:none}h1{font-size:1.55rem}.tagline{font-size:.95rem;margin:2px 0 8px}main{padding-top:8px}.grid{width:min(88vw,330px)}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <a href="../../index.html">← Back to Home</a>
+  <a href="../../index.html">← Home</a>
   <div class="scores">Score <span id="scoreTop">0</span> | Best <span id="bestTop">0</span></div>
-  <div>
-    <button class="iconbtn" id="muteBtn" aria-label="Mute or unmute">🔊</button>
-    <button class="iconbtn" id="fsBtn" aria-label="Fullscreen">⛶</button>
+  <button class="iconbtn" id="gearBtn" aria-label="Settings">⚙️</button>
+  <div class="settings" id="settingsMenu">
+    <button id="muteBtn">Sound: ON</button>
+    <button id="fsBtn">⛶ Fullscreen</button>
   </div>
 </div>
 <main>
@@ -74,7 +83,7 @@ h1 span{color:#c084fc}
 <text x='100' y='162' font-size='17' fill='#ffffff'>GAYAB?</text>
 </g></svg>
   <h1>GAYAB <span>KAUN?</span></h1>
-  <p class="tagline">Grid ko yaad karo — phir sab gayab! Batao woh cheez <b>kahan thi?</b></p>
+  <p class="tagline">👀 Emojis yaad karo — phir batao woh <b>kahan tha?</b></p>
 
   <div class="hud">
     <div class="pill">Round <span id="round">1</span></div>
@@ -104,6 +113,7 @@ h1 span{color:#c084fc}
 <script>
 "use strict";
 const ICONS=["🍎","🚗","⭐","🐶","⚽","🎸","🍌","🚀","🐱","🍇","🎈","🐠","🍓","✈️","🐰","🍕","🎩","🦋","🍋","🚲"];
+const NAMES={"🍎":"Apple","🚗":"Car","⭐":"Star","🐶":"Dog","⚽":"Ball","🎸":"Guitar","🍌":"Banana","🚀":"Rocket","🐱":"Cat","🍇":"Grapes","🎈":"Balloon","🐠":"Fish","🍓":"Strawberry","✈️":"Plane","🐰":"Rabbit","🍕":"Pizza","🎩":"Hat","🦋":"Butterfly","🍋":"Lemon","🚲":"Cycle"};
 const $=id=>document.getElementById(id);
 const grid=$("grid");
 let best=Number(localStorage.getItem("gayabKaunBest")||0);
@@ -111,7 +121,7 @@ let muted=localStorage.getItem("gayabKaunMuted")==="1";
 let score=0,round=1,lives=3,streak=0,correctCount=0,playing=false,phase="idle";
 let cells=[],targetIdx=-1,cols=3,deadline=0,phaseMs=0,timerId=null,newRecord=false;
 $("bestTop").textContent=best;
-$("muteBtn").textContent=muted?"🔇":"🔊";
+$("muteBtn").textContent="Sound: "+(muted?"OFF":"ON");
 SoundFX.setMuted(muted);
 function sfx(name){SoundFX.setMuted(muted);SoundFX[name]();}
 const rnd=n=>Math.floor(Math.random()*n);
@@ -161,7 +171,7 @@ function nextRound(){
   });
   $("status").innerHTML="👀 Yaad karo! Level "+lv;
   renderHud();
-  const memorizeMs=Math.max(1600,3400-(lv-1)*350);
+  const memorizeMs=Math.max(2000,4000-(lv-1)*350);
   startTimer(memorizeMs,hideGrid);
 }
 function hideGrid(){
@@ -171,7 +181,7 @@ function hideGrid(){
     el.textContent="?";el.classList.add("hidden-cell");
     el.onclick=()=>tapCell(i,el);
   });
-  $("status").innerHTML='<span class="target">'+cells[targetIdx]+'</span> kahan tha? Tap karo!';
+  $("status").innerHTML='<span class="target">'+cells[targetIdx]+'</span> '+(NAMES[cells[targetIdx]]||"")+' kahan tha? Tap karo!';
   sfx("tick");
   const answerMs=Math.max(3500,7000-(level()-1)*500);
   startTimer(answerMs,()=>fail(-1));
@@ -251,7 +261,7 @@ $("playBtn").onclick=startGame;
 $("againBtn").onclick=startGame;
 $("muteBtn").onclick=()=>{
   muted=!muted;localStorage.setItem("gayabKaunMuted",muted?"1":"0");
-  $("muteBtn").textContent=muted?"🔇":"🔊";
+  $("muteBtn").textContent="Sound: "+(muted?"OFF":"ON");
   SoundFX.setMuted(muted);if(!muted)SoundFX.tap();
 };
 $("fsBtn").onclick=async()=>{
@@ -287,6 +297,9 @@ function confetti(){for(let i=0;i<5;i++)setTimeout(()=>spawn(innerWidth*(0.15+Ma
   fctx.globalAlpha=1;requestAnimationFrame(fxLoop);
 })();
 renderHud();
+
+$("gearBtn").onclick=()=>{$("settingsMenu").classList.toggle("open");};
+document.addEventListener("click",e=>{if(!e.target.closest(".topbar"))$("settingsMenu").classList.remove("open");});
 </script>
 </body>
 </html>
