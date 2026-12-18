@@ -4,8 +4,9 @@
 const SoundFX = (() => {
   let ctx = null;
   let master = null;
+  let masterGain = null;
   let muted = false;
-  const MASTER_VOLUME = 0.5; // balanced, pleasant level
+  let masterVolume = 0.5; // balanced, pleasant level (settings slider scales this)
 
   function init() {
     if (!ctx) {
@@ -17,7 +18,7 @@ const SoundFX = (() => {
       filter.frequency.value = 3200; // softens any harsh edge
       filter.Q.value = 0.4;
       const gain = ctx.createGain();
-      gain.gain.value = MASTER_VOLUME;
+      gain.gain.value = masterVolume; masterGain = gain;
       filter.connect(gain);
       gain.connect(ctx.destination);
       master = filter; // tones connect into the filter chain
@@ -52,6 +53,7 @@ const SoundFX = (() => {
   return {
     init,
     setMuted(value) { muted = !!value; },
+    setVolume(v) { masterVolume = Math.max(0, Math.min(1, Number(v) || 0)) * 0.7; if (masterGain) masterGain.gain.value = masterVolume; },
     isMuted() { return muted; },
     // Soft fingertip tap: short warm thump + faint click
     tap() {

@@ -56,6 +56,7 @@ h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-align:center}
 .topbar{position:relative;padding:8px 12px}
 @media(max-height:760px){.gamelogo{display:none}h1{font-size:1.55rem}.sub{margin:2px 0 6px}.target{font-size:52px}.tile{aspect-ratio:1/.68}}
 </style>
+<link rel="stylesheet" href="../../frame.css" />
 </head>
 <body>
 <canvas id="fx"></canvas>
@@ -160,10 +161,10 @@ function tone(freq,dur=0.12,type="sine",gain=0.16,when=0){
     o.connect(g).connect(actx.destination); o.start(t); o.stop(t+dur);
   }catch(e){}
 }
-const sndTap=n=>{SoundFX.setMuted(muted);SoundFX.tap();};
-const sndGood=()=>{SoundFX.setMuted(muted);if(streak>=3)SoundFX.combo();else SoundFX.correct();};
-const sndBad=()=>{SoundFX.setMuted(muted);SoundFX.wrong();};
-const sndOver=()=>{SoundFX.setMuted(muted);SoundFX.gameOver();};
+const sndTap=n=>{SoundFX.tap();};
+const sndGood=()=>{if(streak>=3)SoundFX.combo();else SoundFX.correct();};
+const sndBad=()=>{SoundFX.wrong();};
+const sndOver=()=>{SoundFX.gameOver();};
 
 /* --- particles --- */
 const cv=$("fx"), cx=cv.getContext("2d"); let parts=[];
@@ -245,7 +246,7 @@ function startTimer(){
     const pct=Math.max(timeLeft/timeTotal*100,0);
     const fill=$("timerfill"); fill.style.width=pct+"%";
     fill.classList.toggle("low",pct<30);
-    if(timeLeft<=3.05&&timeLeft>0.05&&Math.abs(timeLeft-Math.round(timeLeft))<0.05){SoundFX.setMuted(muted);SoundFX.tick();}
+    if(timeLeft<=3.05&&timeLeft>0.05&&Math.abs(timeLeft-Math.round(timeLeft))<0.05){SoundFX.tick();}
     if(timeLeft<=0){ stopTimer(); timeUp(); }
   },100);
 }
@@ -279,12 +280,12 @@ function startGame(){
   $("overPanel").classList.add("hidden");
   $("gameArea").classList.remove("hidden");
   $("msg").textContent="🎯 Target ke barabar total banao — jaldi!";
-  SoundFX.setMuted(muted); SoundFX.combo();
+   SoundFX.combo();
   newRound();
 }
 $("startBtn").onclick=startGame;
 $("againBtn").onclick=startGame;
-$("muteBtn").onclick=()=>{muted=!muted;store.set("targetJodoMuted",muted);SoundFX.setMuted(muted);refreshHud();if(!muted)SoundFX.tap();};
+$("muteBtn").onclick=()=>{muted=!muted;store.set("targetJodoMuted",muted);refreshHud();if(!muted)SoundFX.tap();};
 $("fsBtn").onclick=()=>{
   if(document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
@@ -302,5 +303,6 @@ refreshHud();
 $("gearBtn").onclick=()=>{$("settingsMenu").classList.toggle("open");};
 document.addEventListener("click",e=>{if(!e.target.closest(".topbar"))$("settingsMenu").classList.remove("open");});
 </script>
+<script src="../../frame.js"></script>
 </body>
 </html>

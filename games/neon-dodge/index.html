@@ -41,6 +41,7 @@
 .hud .homebtn{color:#fff;text-decoration:none;background:#23234a;padding:7px 12px;border-radius:999px;font-size:.88rem}
 .iconbtn{background:#23234a;color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-weight:800;cursor:pointer;font-size:1.05rem}
 </style>
+<link rel="stylesheet" href="../../frame.css" />
 </head>
 <body>
   <div class="wrap">
@@ -61,7 +62,7 @@
     bestEl.textContent = best;
     let neonMuted = localStorage.getItem("neonDodgeMuted") === "1";
     const muteBtn = document.getElementById("muteBtn");
-    function refreshNeonSound(){ muteBtn.textContent = "Sound: " + (neonMuted ? "OFF" : "ON"); try { SoundFX.setMuted(neonMuted); } catch (_) {} }
+    function refreshNeonSound(){ muteBtn.textContent = "Sound: " + (neonMuted ? "OFF" : "ON");  }
     refreshNeonSound();
     document.getElementById("gearBtn").onclick = () => document.getElementById("settingsMenu").classList.toggle("open");
     document.addEventListener("click", e => { if (!e.target.closest(".hud")) document.getElementById("settingsMenu").classList.remove("open"); });
@@ -191,5 +192,6 @@
     reset();
     loop();
   </script>
+<script src="../../frame.js"></script>
 </body>
 </html>

@@ -4,7 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Ikronox Games — Play Free Instant Online Browser Games (No Download)</title>
-<meta name="description" content="Play free instant HTML5 browser games on Ikronox Games. Brain, math, arcade and puzzle games on mobile or PC, no downloads required." />
+<meta name="description" content="Play free instant browser games on Ikronox Games — simple brain, memory, focus, math and Hinglish learning games on mobile or PC, no download needed." />
+<meta name="theme-color" content="#0a0a12" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ikronox Games" />
+<meta property="og:title" content="Ikronox Games — Free Brain Games, No Download" />
+<meta property="og:description" content="Alag Kaun?, Gayab Kaun?, Echo Ulta, Target Jodo, Hinglish Padho aur Neon Dodge — mobile par turant khelo, download nahi chahiye." />
+<meta property="og:url" content="https://ikronoxai-web.github.io/Ikronoxgamerz/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Ikronox Games — Free Brain Games, No Download" />
+<meta name="twitter:description" content="Simple brain, memory, focus, math aur Hinglish learning games — mobile par turant khelo, download nahi chahiye." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0a12'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='900' text-anchor='middle' fill='%23ffd700'%3EI%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -79,6 +89,7 @@ footer{text-align:center;color:#77779a;font-size:.85rem;font-weight:700;padding:
 .myrow b{font-weight:900}.myrow span{color:#ffd700;font-weight:800;font-size:.88rem}
 @media(max-width:640px){.hero{padding:20px 16px;gap:14px}.hero img{width:92px;height:92px}.loginbtn{padding:9px 16px}}
 </style>
+<link rel="stylesheet" href="frame.css" />
 </head>
 <body>
 <header>
@@ -238,5 +249,6 @@ fetch("./games.json",{cache:"no-cache"})
   })
   .catch(()=>{grid.innerHTML='<p class="empty">Could not load games list. Please refresh.</p>';});
 </script>
+<script src="frame.js"></script>
 </body>
 </html>

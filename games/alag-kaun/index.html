@@ -45,6 +45,7 @@ h1 span{color:#f472b6}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 @media(max-height:700px){.gamelogo{display:none}h1{font-size:1.6rem}.instruction{font-size:1.08rem;margin:4px 0 8px}.grid{width:min(88vw,330px)}}
 </style>
+<link rel="stylesheet" href="../../frame.css" />
 </head>
 <body>
 <div class="topbar">
@@ -106,8 +107,8 @@ let score=0,round=1,lives=3,streak=0,solved=0,playing=false,lock=false,newRecord
 let oddIdx=-1,deadline=0,phaseMs=0,timerId=null;
 $("bestTop").textContent=best;
 function refreshSoundBtn(){$("muteBtn").textContent="Sound: "+(muted?"OFF":"ON");}
-refreshSoundBtn();SoundFX.setMuted(muted);
-function sfx(name){SoundFX.setMuted(muted);SoundFX[name]();}
+refreshSoundBtn();
+function sfx(name){SoundFX[name]();}
 const rnd=n=>Math.floor(Math.random()*n);
 function renderHud(){
   $("scoreTop").textContent=score;
@@ -221,7 +222,7 @@ document.addEventListener("click",e=>{
 });
 $("muteBtn").onclick=()=>{
   muted=!muted;localStorage.setItem("alagKaunMuted",muted?"1":"0");
-  SoundFX.setMuted(muted);refreshSoundBtn();if(!muted)SoundFX.tap();
+  refreshSoundBtn();if(!muted)SoundFX.tap();
 };
 $("fsBtn").onclick=async()=>{
   sfx("tap");$("settingsMenu").classList.remove("open");
@@ -252,5 +253,6 @@ function confetti(){for(let i=0;i<5;i++)setTimeout(()=>spawn(innerWidth*(0.15+Ma
 })();
 renderHud();
 </script>
+<script src="../../frame.js"></script>
 </body>
 </html>

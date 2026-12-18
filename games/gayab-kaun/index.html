@@ -55,6 +55,7 @@ main{flex:1;min-height:0;overflow:hidden;width:100%}
 .grid{width:min(92vw,420px)}
 @media(max-height:760px){.gamelogo{display:none}h1{font-size:1.55rem}.tagline{font-size:.95rem;margin:2px 0 8px}main{padding-top:8px}.grid{width:min(88vw,330px)}}
 </style>
+<link rel="stylesheet" href="../../frame.css" />
 </head>
 <body>
 <div class="topbar">
@@ -122,8 +123,8 @@ let score=0,round=1,lives=3,streak=0,correctCount=0,playing=false,phase="idle";
 let cells=[],targetIdx=-1,cols=3,deadline=0,phaseMs=0,timerId=null,newRecord=false;
 $("bestTop").textContent=best;
 $("muteBtn").textContent="Sound: "+(muted?"OFF":"ON");
-SoundFX.setMuted(muted);
-function sfx(name){SoundFX.setMuted(muted);SoundFX[name]();}
+
+function sfx(name){SoundFX[name]();}
 const rnd=n=>Math.floor(Math.random()*n);
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
 function level(){return Math.floor(correctCount/4)+1;}
@@ -262,7 +263,7 @@ $("againBtn").onclick=startGame;
 $("muteBtn").onclick=()=>{
   muted=!muted;localStorage.setItem("gayabKaunMuted",muted?"1":"0");
   $("muteBtn").textContent="Sound: "+(muted?"OFF":"ON");
-  SoundFX.setMuted(muted);if(!muted)SoundFX.tap();
+  if(!muted)SoundFX.tap();
 };
 $("fsBtn").onclick=async()=>{
   sfx("tap");
@@ -301,5 +302,6 @@ renderHud();
 $("gearBtn").onclick=()=>{$("settingsMenu").classList.toggle("open");};
 document.addEventListener("click",e=>{if(!e.target.closest(".topbar"))$("settingsMenu").classList.remove("open");});
 </script>
+<script src="../../frame.js"></script>
 </body>
 </html>

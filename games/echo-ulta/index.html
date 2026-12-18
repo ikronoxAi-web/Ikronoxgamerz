@@ -58,6 +58,7 @@ h1 span{color:#ff477e}
 main{flex:1;min-height:0;overflow:hidden}
 @media(max-height:760px){.gamelogo{display:none}h1{font-size:1.55rem}.tagline{font-size:.92rem;margin:2px 0 8px}main{padding-top:8px}.grid{max-width:330px}.hint{display:none}}
 </style>
+<link rel="stylesheet" href="../../frame.css" />
 </head>
 <body>
 <div class="topbar">
@@ -176,7 +177,7 @@ function beep(freq,dur,type,vol){
     o.start(); o.stop(audioCtx.currentTime+(dur||0.22));
   }catch(_){}
 }
-SoundFX.setMuted(muted);
+
 function flash(i,ms,silent){
   const el=padEls[i];
   el.classList.add("flash");
@@ -238,7 +239,7 @@ function tapPad(i,el){
   if(phase!=="input") return;
   const expected=sequence[sequence.length-1-inputPos];
   if(i===expected){
-    flash(i,220,true); SoundFX.setMuted(muted); SoundFX.tap();
+    flash(i,220,true);  SoundFX.tap();
     burst(el);
     streak++; inputPos++;
     const mult=1+Math.min(4,Math.floor(streak/4));
@@ -258,7 +259,7 @@ function roundWon(){
   padEls.forEach(el=>el.classList.add("locked"));
   const timeBonus=Math.round(Math.max(0,deadline-performance.now())/100);
   score+=50+timeBonus;
-  SoundFX.setMuted(muted); if(streak>=4) SoundFX.combo(); else SoundFX.correct();
+   if(streak>=4) SoundFX.combo(); else SoundFX.correct();
   setStatus("✅ Perfect reverse! +"+(50+timeBonus)+" bonus","go");
   renderHud();
   round++;
@@ -269,7 +270,7 @@ function fail(msg){
   phase="watch";
   cancelAnimationFrame(timerId);
   lives--; streak=0;
-  SoundFX.setMuted(muted); SoundFX.wrong();
+   SoundFX.wrong();
   padEls.forEach(el=>el.classList.add("locked"));
   renderHud();
   if(lives<=0){gameOver();return;}
@@ -287,7 +288,7 @@ function rankFor(s){
 }
 function gameOver(){
   phase="over";
-  SoundFX.setMuted(muted); setTimeout(()=>SoundFX.gameOver(),280);
+   setTimeout(()=>SoundFX.gameOver(),280);
   $("timerWrap").style.visibility="hidden";
   const prevBest=best;
   if(score>best){best=score;localStorage.setItem("echoUltaBest",best);newRecord=prevBest>0;}
@@ -317,7 +318,7 @@ $("muteBtn").onclick=()=>{
   muted=!muted;
   localStorage.setItem("echoUltaMuted",muted?"1":"0");
   $("muteBtn").textContent="Sound: "+(muted?"OFF":"ON");
-  SoundFX.setMuted(muted);
+  
   if(!muted) SoundFX.tap();
 };
 $("fsBtn").onclick=async()=>{
@@ -372,5 +373,6 @@ renderHud();
 $("gearBtn").onclick=()=>{$("settingsMenu").classList.toggle("open");};
 document.addEventListener("click",e=>{if(!e.target.closest(".topbar"))$("settingsMenu").classList.remove("open");});
 </script>
+<script src="../../frame.js"></script>
 </body>
 </html>

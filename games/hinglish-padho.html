@@ -57,6 +57,7 @@
 body{height:100dvh;overflow-y:auto;padding-bottom:16px}
 @media(max-height:700px){.blend-panel{padding:6px 10px}.prompt-card{padding:8px}.option-tile{min-height:64px;padding:8px 6px}}
 </style>
+<link rel="stylesheet" href="../frame.css" />
 </head>
 <body>
   <div class="top-bar">
@@ -104,11 +105,12 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
     const SoundFX = (() => {
       let ctx = null;
       function init() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); }
+      let fxVolume = 0.7;
       let fxMuted = localStorage.getItem('hinglishPadhoMuted') === '1';
       function tone(freq, type, dur, delay = 0, gainVal = 0.9, slideTo = null) {
         if (fxMuted) return;
         type = (type === 'square' || type === 'sawtooth') ? 'triangle' : type;
-        gainVal = Math.min(gainVal, 0.42);
+        gainVal = Math.min(gainVal, 0.42) * fxVolume;
         init(); const osc = ctx.createOscillator(); const g = ctx.createGain(); osc.type = type;
         const t = ctx.currentTime + delay; osc.frequency.setValueAtTime(freq, t);
         if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
@@ -117,7 +119,7 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
         osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + dur + 0.02);
       }
       return {
-        setMuted(v) { fxMuted = !!v; localStorage.setItem('hinglishPadhoMuted', fxMuted ? '1' : '0'); }, isMuted() { return fxMuted; },
+        setMuted(v) { fxMuted = !!v; localStorage.setItem('hinglishPadhoMuted', fxMuted ? '1' : '0'); }, isMuted() { return fxMuted; }, setVolume(v) { fxVolume = Math.max(0, Math.min(1, Number(v) || 0)); },
         tap() { tone(520, 'sine', 0.09, 0, 0.32, 340); tone(190, 'sine', 0.07, 0, 0.22); },
         letterPop(letter) { const map = { A: 330, E: 392, I: 440, O: 523, U: 587, K: 349, M: 293, N: 311 }; const f = map[letter?.toUpperCase()] || 420; tone(f, 'triangle', 0.09, 0, 0.95, f * 1.4); },
         blendSweep() { tone(300, 'sine', 0.22, 0, 0.95, 900); tone(600, 'triangle', 0.18, 0.08, 0.8, 1100); },
@@ -308,5 +310,6 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
       document.getElementById('fsBtn').onclick=async()=>{ menu.classList.remove('open'); try{ if(!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); }catch(_){} };
     })();
 </script>
+<script src="../frame.js"></script>
 </body>
 </html>
