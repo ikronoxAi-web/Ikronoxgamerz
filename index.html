@@ -58,6 +58,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 30px}
 .badge.learn{background:#25d366;color:#041b0c}
 .badge.reflex{background:#ff9f1c;color:#2a1400}
 .badge.memory{background:#a855f7;color:#fff}
+.badge.puzzle{background:#14b8a6;color:#04201d}
 .tile .playpill{display:inline-block;margin-top:8px;background:#ff477e;color:#fff;font-weight:900;font-size:.78rem;padding:7px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .empty{grid-column:1/-1;text-align:center;color:#b8b8d0;font-weight:700;padding:40px 0}
 footer{text-align:center;color:#77779a;font-size:.85rem;font-weight:700;padding:26px 16px 8px}
@@ -141,7 +142,7 @@ iframe{width:100%;flex:1;border:0;display:block;background:#000}
 <script src="sounds.js"></script>
 <script>
 const CATEGORIES=["All","Learn","Brain","Memory","Logic","Reflex","Math","Arcade","Puzzle","Action","Casual","Board"];
-const BEST_KEYS={"gayab-kaun":"gayabKaunBest","bijli-roko":"bijliRokoBest","hinglish-padho":"hinglishPadhoBest","not-pakdo":"notPakdoBest","target-jodo":"targetJodoBest","echo-ulta":"echoUltaBest","neon-dodge":"neonDodgeBest"};
+const BEST_KEYS={"rasta-pakdo":"rastaPakdoBest","gayab-kaun":"gayabKaunBest","bijli-roko":"bijliRokoBest","hinglish-padho":"hinglishPadhoBest","not-pakdo":"notPakdoBest","target-jodo":"targetJodoBest","echo-ulta":"echoUltaBest","neon-dodge":"neonDodgeBest"};
 let allGames=[],activeCategory="All";
 const $=id=>document.getElementById(id);
 const grid=$("gamesGrid"),searchInput=$("searchInput"),chipsBox=$("categoryChips");
@@ -150,7 +151,7 @@ function esc(s){const d=document.createElement("div");d.textContent=String(s??""
 function tapSound(){try{SoundFX.tap();}catch(_){}}
 
 function badgeFor(g){
-  if(g.tag) return {text:g.tag,cls:g.tag.includes("LEARN")?"learn":g.tag.includes("REFLEX")?"reflex":g.tag.includes("MEMORY")?"memory":""};
+  if(g.tag) return {text:g.tag,cls:g.tag.includes("LEARN")?"learn":g.tag.includes("REFLEX")?"reflex":g.tag.includes("MEMORY")?"memory":g.tag.includes("PUZZLE")?"puzzle":""};
   const cat=(g.category||"Game").toUpperCase();
   return {text:cat,cls:cat.toLowerCase()};
 }

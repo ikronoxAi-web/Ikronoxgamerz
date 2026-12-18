@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Rasta Pakdo — Puzzle Brain Game | Ikronox Games</title>
+<meta name="description" content="Start se target tak exact steps mein rasta banao, checkpoints sahi order mein paar karo. Original spatial planning puzzle, free no download." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23064e4a%27%2F%3E%3Cstop%20offset%3D%270.6%27%20stop-color%3D%27%230b2b30%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230a0a12%27%2F%3E%0A%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2742%27%20fill%3D%27url%28%23bg%29%27%20stroke%3D%27%2314b8a6%27%20stroke-width%3D%274%27%2F%3E%0A%3Cg%20stroke%3D%27%231f6b72%27%20stroke-width%3D%273%27%3E%0A%3Crect%20x%3D%2734%27%20y%3D%2730%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2711%27%20fill%3D%27%230d343a%27%2F%3E%0A%3Crect%20x%3D%2780%27%20y%3D%2730%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2711%27%20fill%3D%27%230d343a%27%2F%3E%0A%3Crect%20x%3D%27126%27%20y%3D%2730%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2711%27%20fill%3D%27%230d343a%27%2F%3E%0A%3Crect%20x%3D%2734%27%20y%3D%2776%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2711%27%20fill%3D%27%230d343a%27%2F%3E%0A%3Crect%20x%3D%2780%27%20y%3D%2776%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2711%27%20fill%3D%27%230d343a%27%2F%3E%0A%3Crect%20x%3D%27126%27%20y%3D%2776%27%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2711%27%20fill%3D%27%230d343a%27%2F%3E%0A%3C%2Fg%3E%0A%3Cpolyline%20points%3D%2754%2C96%2054%2C50%20100%2C50%20100%2C96%20146%2C96%20146%2C50%27%20fill%3D%27none%27%20stroke%3D%27%232dd4bf%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%0A%3Cg%20font-family%3D%27Arial%2Csans-serif%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%3E%0A%3Ctext%20x%3D%2754%27%20y%3D%27106%27%20font-size%3D%2722%27%3E%F0%9F%8F%81%3C%2Ftext%3E%0A%3Ccircle%20cx%3D%27100%27%20cy%3D%2750%27%20r%3D%2715%27%20fill%3D%27%23ffd700%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%2757%27%20font-size%3D%2716%27%20fill%3D%27%2304201d%27%3E1%3C%2Ftext%3E%0A%3Ctext%20x%3D%27146%27%20y%3D%2760%27%20font-size%3D%2724%27%3E%F0%9F%8E%AF%3C%2Ftext%3E%0A%3Crect%20x%3D%2742%27%20y%3D%27140%27%20width%3D%27116%27%20height%3D%2732%27%20rx%3D%2716%27%20fill%3D%27%2314b8a6%27%2F%3E%0A%3Ctext%20x%3D%27100%27%20y%3D%27162%27%20font-size%3D%2716%27%20fill%3D%27%2304201d%27%3ERASTA%20PAKDO%3C%2Ftext%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 100% at 50% 0%,#04333a 0%,#0a0a12 62%);color:#fff;min-height:100dvh;user-select:none;-webkit-user-select:none;overflow-x:hidden}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:rgba(10,10,18,.94);border-bottom:1px solid #155e63;flex-wrap:wrap}
+.topbar a{color:#fff;text-decoration:none;font-weight:800;background:#123c42;padding:8px 12px;border-radius:10px;font-size:.9rem}
+.scores{font-weight:800;font-size:.92rem}.scores span{color:#ffd700}
+.iconbtn{background:#123c42;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+main{max-width:560px;margin:0 auto;padding:16px 16px 42px;text-align:center}
+.gamelogo{width:82px;height:82px;border-radius:20px;box-shadow:0 0 26px rgba(20,184,166,.6);margin-bottom:6px}
+h1{font-size:clamp(1.9rem,7vw,2.6rem);font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+h1 span{color:#2dd4bf}
+.tagline{color:#a7e8df;font-weight:700;margin:5px 0 14px}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;font-size:.9rem;margin-bottom:10px}
+.pill{background:#0b2b30;border:1px solid #1f6b72;border-radius:999px;padding:6px 13px}
+#combo{color:#ff477e;min-width:86px}
+.timerwrap{height:12px;background:#0b2b30;border:1px solid #1f6b72;border-radius:999px;overflow:hidden;margin-bottom:14px}
+#timerbar{height:100%;width:100%;background:linear-gradient(90deg,#14b8a6,#22c55e,#ffd700);border-radius:999px}
+#status{font-size:1.15rem;font-weight:900;min-height:1.6em;margin-bottom:12px;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.board{display:grid;gap:8px;max-width:420px;margin:0 auto}
+.cell{aspect-ratio:1;border:2px solid #1f6b72;border-radius:15px;background:linear-gradient(160deg,#0d343a,#081e24);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:clamp(1.25rem,6vw,1.8rem);font-weight:900;color:#fff;transition:transform .13s,border-color .15s,background .2s;position:relative}
+.cell:active{transform:scale(.94)}
+.cell.wall{background:repeating-linear-gradient(45deg,#1c1c2c 0 8px,#12121e 8px 16px);border-color:#33334d;cursor:not-allowed}
+.cell.path{background:linear-gradient(160deg,#0f766e,#134e4a);border-color:#2dd4bf}
+.cell.head{border-color:#ffd700;box-shadow:0 0 16px rgba(255,215,0,.65)}
+.cell.start{border-color:#00e5a0}.cell.target{border-color:#ff477e}
+.cell.checkpoint{color:#ffd700}
+.cell.done-cp{background:linear-gradient(160deg,#14532d,#0f3d24);border-color:#00e5a0;color:#fff}
+.cell.hint{animation:hintPulse .45s ease-in-out 3}
+@keyframes hintPulse{50%{border-color:#fff;transform:scale(1.12)}}
+.cell.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ctlbtn{background:#123c42;color:#fff;border:1px solid #1f6b72;padding:11px 20px;border-radius:999px;font-weight:900;cursor:pointer;font-size:.98rem}
+.ctlbtn:active{transform:scale(.96)}
+.bigbtn{margin-top:22px;background:#14b8a6;color:#04201d;border:none;padding:16px 42px;border-radius:999px;font-size:1.12rem;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(20,184,166,.5)}
+.bigbtn:active{transform:scale(.97)}
+.panel{background:#0b2b30;border:1px solid #1f6b72;border-radius:20px;padding:22px 18px;margin-top:18px;display:none}
+.panel.show{display:block;animation:pop .3s}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.panel h2{font-weight:900;margin-bottom:8px}
+.panel p{color:#d3f4ee;font-weight:700;margin:5px 0}
+.record{color:#ffd700;font-weight:900;font-size:1.2rem}
+.rank{display:inline-block;background:#14b8a6;color:#04201d;padding:5px 16px;border-radius:999px;font-weight:900;margin:8px 0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+.hinttext{color:#7fb8b1;font-size:.85rem;font-weight:700;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../../index.html">← Back to Home</a>
+  <div class="scores">Score <span id="scoreTop">0</span> | Best <span id="bestTop">0</span></div>
+  <div>
+    <button class="iconbtn" id="muteBtn" aria-label="Mute or unmute">🔊</button>
+    <button class="iconbtn" id="fsBtn" aria-label="Fullscreen">⛶</button>
+  </div>
+</div>
+<main>
+  <svg class="gamelogo" role="img" aria-label="Rasta Pakdo logo" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
+<defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+<stop offset='0' stop-color='#064e4a'/><stop offset='0.6' stop-color='#0b2b30'/><stop offset='1' stop-color='#0a0a12'/>
+</linearGradient></defs>
+<rect x='4' y='4' width='192' height='192' rx='42' fill='url(#bg)' stroke='#14b8a6' stroke-width='4'/>
+<g stroke='#1f6b72' stroke-width='3'>
+<rect x='34' y='30' width='40' height='40' rx='11' fill='#0d343a'/>
+<rect x='80' y='30' width='40' height='40' rx='11' fill='#0d343a'/>
+<rect x='126' y='30' width='40' height='40' rx='11' fill='#0d343a'/>
+<rect x='34' y='76' width='40' height='40' rx='11' fill='#0d343a'/>
+<rect x='80' y='76' width='40' height='40' rx='11' fill='#0d343a'/>
+<rect x='126' y='76' width='40' height='40' rx='11' fill='#0d343a'/>
+</g>
+<polyline points='54,96 54,50 100,50 100,96 146,96 146,50' fill='none' stroke='#2dd4bf' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/>
+<g font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle'>
+<text x='54' y='106' font-size='22'>🏁</text>
+<circle cx='100' cy='50' r='15' fill='#ffd700'/><text x='100' y='57' font-size='16' fill='#04201d'>1</text>
+<text x='146' y='60' font-size='24'>🎯</text>
+<rect x='42' y='140' width='116' height='32' rx='16' fill='#14b8a6'/>
+<text x='100' y='162' font-size='16' fill='#04201d'>RASTA PAKDO</text>
+</g></svg>
+  <h1>RASTA <span>PAKDO</span></h1>
+  <p class="tagline">🏁 Start se 🎯 target tak <b>exact steps</b> mein jao — ①②③ checkpoints order mein paar karo, ek cell do baar nahi!</p>
+
+  <div class="hud">
+    <div class="pill">Puzzle <span id="round">1</span></div>
+    <div class="pill" id="lives">❤️❤️❤️</div>
+    <div class="pill" id="combo"></div>
+  </div>
+  <div class="timerwrap"><div id="timerbar"></div></div>
+  <div id="status">Play dabao, rasta banana hai!</div>
+  <div class="board" id="board"></div>
+
+  <div class="controls" id="controls" style="display:none">
+    <button class="ctlbtn" id="undoBtn">↩ Undo</button>
+    <button class="ctlbtn" id="resetBtn">↻ Reset</button>
+    <button class="ctlbtn" id="hintBtn">💡 Hint (-30)</button>
+  </div>
+  <button class="bigbtn" id="playBtn">▶ PLAY</button>
+
+  <section class="panel" id="overPanel">
+    <h2>🧩 Game Over</h2>
+    <p class="record" id="recordLine"></p>
+    <p id="finalLine"></p>
+    <p id="nearLine"></p>
+    <div class="rank" id="rankLine"></div>
+    <p id="xpLine"></p>
+    <button class="bigbtn" id="againBtn">↻ ONE MORE TRY</button>
+  </section>
+  <p class="hinttext">Bagal wale cell par tap karke rasta badhao. Galat mod liya? Undo kar lo!</p>
+</main>
+<canvas id="fx"></canvas>
+
+<script src="../../sounds.js"></script>
+<script>
+"use strict";
+const CP_LABELS=["①","②","③","④"];
+const $=id=>document.getElementById(id);
+const board=$("board");
+let best=Number(localStorage.getItem("rastaPakdoBest")||0);
+let muted=localStorage.getItem("rastaPakdoMuted")==="1";
+let score=0,round=1,lives=3,streak=0,solved=0,playing=false,newRecord=false;
+let size=4,solution=[],walls=new Set(),checkpoints=[],playerPath=[],nextCp=0;
+let deadline=0,phaseMs=0,timerId=null,undoCount=0;
+$("bestTop").textContent=best;
+$("muteBtn").textContent=muted?"🔇":"🔊";
+SoundFX.setMuted(muted);
+function sfx(name){SoundFX.setMuted(muted);SoundFX[name]();}
+const rnd=n=>Math.floor(Math.random()*n);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function level(){return Math.floor(solved/3)+1;}
+const xy=i=>[i%size,Math.floor(i/size)];
+function neighbors(i){
+  const [x,y]=xy(i),out=[];
+  if(x>0)out.push(i-1);if(x<size-1)out.push(i+1);
+  if(y>0)out.push(i-size);if(y<size-1)out.push(i+size);
+  return out;
+}
+function genPuzzle(){
+  const lv=level();
+  size=lv>=3?5:4;
+  const targetLen=size===4?Math.min(12,9+lv):Math.min(17,13+lv);
+  for(let attempt=0;attempt<300;attempt++){
+    const start=rnd(size*size);
+    const path=[start],used=new Set([start]);
+    let ok=true;
+    while(path.length<targetLen){
+      const opts=neighbors(path[path.length-1]).filter(i=>!used.has(i));
+      if(!opts.length){ok=false;break;}
+      const nxt=opts[rnd(opts.length)];
+      path.push(nxt);used.add(nxt);
+    }
+    if(!ok)continue;
+    solution=path;
+    const cpCount=size===4?2:3;
+    checkpoints=[];
+    for(let k=1;k<=cpCount;k++)
+      checkpoints.push(path[Math.floor(path.length*k/(cpCount+1))]);
+    walls=new Set();
+    const free=shuffle([...Array(size*size).keys()].filter(i=>!used.has(i)));
+    const wallCount=Math.min(free.length,size===4?2:4);
+    for(let k=0;k<wallCount;k++)walls.add(free[k]);
+    return;
+  }
+}
+function renderHud(){
+  $("scoreTop").textContent=score;
+  $("bestTop").textContent=Math.max(best,score);
+  $("round").textContent=round;
+  $("lives").textContent="❤️".repeat(Math.max(0,lives))+"🖤".repeat(Math.max(0,3-lives));
+  const mult=1+Math.min(4,Math.floor(streak/4));
+  $("combo").textContent=streak>=2?("🔥 x"+mult+" streak "+streak):"";
+}
+function stepsLeft(){return (solution.length-1)-(playerPath.length-1);}
+function renderBoard(){
+  board.style.gridTemplateColumns="repeat("+size+",1fr)";
+  board.innerHTML="";
+  const pathSet=new Set(playerPath);
+  const head=playerPath[playerPath.length-1];
+  for(let i=0;i<size*size;i++){
+    const b=document.createElement("button");
+    b.className="cell";
+    if(walls.has(i)){b.classList.add("wall");b.textContent="🧱";}
+    else if(i===solution[0]){b.classList.add("start");b.textContent="🏁";}
+    else if(i===solution[solution.length-1]){b.classList.add("target");b.textContent="🎯";}
+    else{
+      const cpIdx=checkpoints.indexOf(i);
+      if(cpIdx>=0){b.classList.add("checkpoint");b.textContent=CP_LABELS[cpIdx];}
+    }
+    if(pathSet.has(i)){
+      b.classList.add("path");
+      const cpIdx=checkpoints.indexOf(i);
+      if(cpIdx>=0&&cpIdx<nextCp)b.classList.add("done-cp");
+    }
+    if(i===head)b.classList.add("head");
+    b.onclick=()=>tapCell(i,b);
+    board.appendChild(b);
+  }
+}
+function setStatus(msg){$("status").textContent=msg;}
+function startTimer(ms){
+  cancelAnimationFrame(timerId);
+  phaseMs=ms;deadline=performance.now()+ms;
+  const tick=()=>{
+    const left=deadline-performance.now();
+    $("timerbar").style.width=Math.max(0,left/phaseMs*100)+"%";
+    if(left<=0){failRound("⏰ Time khatm! Rasta adhoora reh gaya.");return;}
+    timerId=requestAnimationFrame(tick);
+  };
+  tick();
+}
+function startGame(){
+  score=0;round=1;lives=3;streak=0;solved=0;playing=true;newRecord=false;
+  $("overPanel").classList.remove("show");
+  $("playBtn").style.display="none";
+  $("controls").style.display="flex";
+  sfx("combo");renderHud();nextPuzzle();
+}
+function nextPuzzle(){
+  if(!playing)return;
+  genPuzzle();
+  playerPath=[solution[0]];nextCp=0;undoCount=0;
+  renderBoard();renderHud();
+  setStatus("🧩 Level "+level()+" — exact "+(solution.length-1)+" steps mein 🎯 pahunchna hai!");
+  startTimer(Math.max(45000,90000-(level()-1)*8000));
+}
+function tapCell(i,el){
+  if(!playing)return;
+  const head=playerPath[playerPath.length-1];
+  if(i===head)return;
+  if(playerPath.length>1&&i===playerPath[playerPath.length-2]){undo();return;}
+  if(playerPath.includes(i)){shake(el,"Ek cell do baar nahi chal sakte!");return;}
+  if(walls.has(i)){shake(el,"🧱 Deewaar hai, idhar se rasta nahi!");return;}
+  if(!neighbors(head).includes(i)){shake(el,"Sirf bagal wale cell par tap karo!");return;}
+  const cpIdx=checkpoints.indexOf(i);
+  if(cpIdx>nextCp){shake(el,"Pehle "+CP_LABELS[nextCp]+" checkpoint paar karo!");return;}
+  const isTarget=i===solution[solution.length-1];
+  if(isTarget&&(nextCp<checkpoints.length||stepsLeft()!==1)){
+    shake(el,nextCp<checkpoints.length
+      ?"Pehle saare checkpoints paar karo!"
+      :"Abhi "+stepsLeft()+" steps baaki hain — exact steps mein pahunchna hai!");
+    return;
+  }
+  if(stepsLeft()<=0){shake(el,"Steps khatm! Undo ya Reset karo.");return;}
+  playerPath.push(i);
+  if(cpIdx===nextCp&&cpIdx>=0){
+    nextCp++;sfx("combo");
+    setStatus("✅ Checkpoint "+CP_LABELS[cpIdx]+" paar! "+stepsLeft()+" steps baaki.");
+  }else{
+    sfx("tap");
+    setStatus(stepsLeft()+" steps baaki"+(nextCp<checkpoints.length?" • agla checkpoint "+CP_LABELS[nextCp]:" • ab 🎯 ki taraf!"));
+  }
+  renderBoard();
+  if(isTarget&&nextCp===checkpoints.length&&stepsLeft()===0)winPuzzle(el);
+}
+function shake(el,msg){
+  sfx("wrong");setStatus(msg);
+  el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");
+}
+function undo(){
+  if(!playing||playerPath.length<=1)return;
+  const removed=playerPath.pop();undoCount++;
+  const cpIdx=checkpoints.indexOf(removed);
+  if(cpIdx>=0&&cpIdx<nextCp)nextCp=cpIdx;
+  sfx("tick");renderBoard();
+  setStatus("↩ Wapas! "+stepsLeft()+" steps baaki.");
+}
+function winPuzzle(el){
+  cancelAnimationFrame(timerId);
+  streak++;solved++;
+  const timeBonus=Math.round(Math.max(0,deadline-performance.now())/500);
+  const cleanBonus=undoCount===0?50:0;
+  const mult=1+Math.min(4,Math.floor(streak/4));
+  const gained=(150+timeBonus+cleanBonus)*mult;
+  score+=gained;
+  if(score>best&&best>0)newRecord=true;
+  sfx(streak>=4?"combo":"correct");
+  burst(board.children[solution[solution.length-1]]);
+  setStatus("🎉 Rasta mil gaya! +"+gained+" points"+(cleanBonus?" (bina undo bonus!)":""));
+  renderHud();round++;
+  setTimeout(nextPuzzle,1500);
+}
+function failRound(msg){
+  if(!playing)return;
+  cancelAnimationFrame(timerId);
+  lives--;streak=0;sfx("wrong");
+  setStatus(msg);renderHud();
+  if(lives<=0){setTimeout(gameOver,1200);return;}
+  round++;setTimeout(nextPuzzle,1600);
+}
+function rankFor(s){
+  if(s>=2500)return"🏆 Mastermind";
+  if(s>=1400)return"🧠 Genius";
+  if(s>=700)return"⚡ Sharp";
+  return"🌱 Novice";
+}
+function gameOver(){
+  playing=false;sfx("gameOver");
+  $("timerbar").style.width="0%";
+  $("controls").style.display="none";
+  const prevBest=best;
+  if(score>best){best=score;localStorage.setItem("rastaPakdoBest",best);newRecord=prevBest>0;}
+  const today=new Date().toDateString();
+  let xp=Number(localStorage.getItem("rastaPakdoXP")||0);
+  if(localStorage.getItem("rastaPakdoXPDate")!==today){xp=0;localStorage.setItem("rastaPakdoXPDate",today);}
+  const gained=Math.max(5,Math.round(score/15));
+  xp+=gained;localStorage.setItem("rastaPakdoXP",xp);
+  $("recordLine").textContent=newRecord?"🎉 NEW RECORD! 🎉":"";
+  $("finalLine").innerHTML="Score <b>"+score+"</b> • Best <b>"+best+"</b> • "+solved+" puzzles solve";
+  $("nearLine").textContent=(!newRecord&&prevBest>0)
+    ?"You reached "+Math.min(99,Math.round(score/prevBest*100))+"% of your best. Bas ek aur try!"
+    :"Raste yaad ho gaye. Agli baar aur tez!";
+  $("rankLine").textContent=rankFor(best);
+  $("xpLine").innerHTML="Daily Brain XP: <b>"+xp+"</b> (+"+gained+" is game se)";
+  $("overPanel").classList.add("show");
+  setStatus("Game over — "+rankFor(best));
+  renderHud();
+  if(newRecord)confetti();
+}
+$("undoBtn").onclick=undo;
+$("resetBtn").onclick=()=>{
+  if(!playing)return;
+  playerPath=[solution[0]];nextCp=0;undoCount++;
+  sfx("tick");renderBoard();
+  setStatus("↻ Shuru se! Exact "+(solution.length-1)+" steps.");
+};
+$("hintBtn").onclick=()=>{
+  if(!playing)return;
+  if(score<30){setStatus("Hint ke liye 30 points chahiye!");return;}
+  let match=0;
+  while(match<playerPath.length&&match<solution.length&&playerPath[match]===solution[match])match++;
+  score-=30;sfx("combo");renderHud();
+  if(match<playerPath.length){
+    setStatus("💡 Rasta step "+(match+1)+" par bhatka tha — wahan tak Undo karo!");
+    board.children[playerPath[match]].classList.add("hint");
+  }else if(match<solution.length){
+    setStatus("💡 Agla sahi cell chamak raha hai!");
+    board.children[solution[match]].classList.add("hint");
+  }
+};
+$("playBtn").onclick=startGame;
+$("againBtn").onclick=startGame;
+$("muteBtn").onclick=()=>{
+  muted=!muted;localStorage.setItem("rastaPakdoMuted",muted?"1":"0");
+  $("muteBtn").textContent=muted?"🔇":"🔊";
+  SoundFX.setMuted(muted);if(!muted)SoundFX.tap();
+};
+$("fsBtn").onclick=async()=>{
+  sfx("tap");
+  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();}catch(_){}
+};
+document.addEventListener("keydown",e=>{
+  if((e.key===" "||e.key==="Enter")&&!playing){e.preventDefault();startGame();}
+  if(e.key==="Backspace"||e.key.toLowerCase()==="u")undo();
+});
+
+/* particles */
+const fx=$("fx"),fctx=fx.getContext("2d");let parts=[];
+function sizeFx(){fx.width=innerWidth;fx.height=innerHeight;}
+addEventListener("resize",sizeFx);sizeFx();
+function spawn(x,y,n,spread){
+  const colors=["#14b8a6","#2dd4bf","#ffd700","#00e5a0","#ffffff"];
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,v=Math.random()*spread+1;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,color:colors[rnd(colors.length)],r:Math.random()*4+2});
+  }
+}
+function burst(el){const r=el.getBoundingClientRect();spawn(r.left+r.width/2,r.top+r.height/2,26,3.8);}
+function confetti(){for(let i=0;i<5;i++)setTimeout(()=>spawn(innerWidth*(0.15+Math.random()*0.7),innerHeight*0.3,42,5),i*160);}
+(function fxLoop(){
+  fctx.clearRect(0,0,fx.width,fx.height);
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.14;p.life-=0.022;
+    fctx.globalAlpha=Math.max(0,p.life);fctx.fillStyle=p.color;
+    fctx.beginPath();fctx.arc(p.x,p.y,p.r,0,Math.PI*2);fctx.fill();
+  }
+  fctx.globalAlpha=1;requestAnimationFrame(fxLoop);
+})();
+renderHud();
+</script>
+</body>
+</html>
