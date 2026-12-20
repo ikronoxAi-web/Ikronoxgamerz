@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Ikronox Games — Play Free Instant Online Browser Games (No Download)</title>
 <meta name="description" content="Play free instant browser games on Ikronox Games — simple brain, memory, focus, math and Hinglish learning games on mobile or PC, no download needed." />
-<meta name="theme-color" content="#0a0a12" />
+<meta name="theme-color" content="#070812" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ikronox Games" />
 <meta property="og:title" content="Ikronox Games — Free Brain Games, No Download" />
@@ -17,126 +17,111 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0a12'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='900' text-anchor='middle' fill='%23ffd700'%3EI%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
+:root{--bg:#070812;--card:#10101f;--card2:#141428;--line:rgba(255,255,255,.09);--muted:#a7a7c4;--grad:linear-gradient(120deg,#7c3aed,#ec4899)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
-body{background:#0a0a12;color:#fff;min-height:100dvh;padding-bottom:92px}
-h1,h2,.brand,.banner,.tile-title,.btn,.play,.chip,.navitem,.hero-title{font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.55)}
-header{position:sticky;top:0;z-index:40;background:#0d0d1c;border-bottom:1px solid #26264a;padding:12px 16px;display:flex;align-items:center;gap:10px}
-.brand{font-size:clamp(1.05rem,5vw,1.45rem);font-weight:900;letter-spacing:.4px;white-space:nowrap;margin-right:auto}
-.brand span{color:#ffd700}
-.iconbtn{background:#1c1c38;color:#fff;border:1px solid #33335a;width:42px;height:42px;border-radius:50%;font-size:1.05rem;cursor:pointer;flex-shrink:0}
-.loginbtn{background:linear-gradient(135deg,#7a00ff,#b388ff);color:#fff;border:none;padding:10px 20px;border-radius:999px;font-weight:900;font-size:.95rem;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 4px 16px rgba(122,0,255,.5)}
-.searchbar{display:none;padding:10px 16px;background:#0d0d1c;border-bottom:1px solid #26264a}
+html{overflow-x:hidden}
+body{background:var(--bg);color:#fff;min-height:100dvh;padding-bottom:118px;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(520px 340px at 8% -60px,rgba(124,58,237,.28),transparent 65%),
+ radial-gradient(520px 340px at 96% -40px,rgba(236,72,153,.20),transparent 65%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+ background-size:auto,auto,44px 44px,44px 44px}
+header{position:sticky;top:0;z-index:40;background:rgba(7,8,18,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-size:clamp(1.02rem,4.6vw,1.35rem);font-weight:800;letter-spacing:.6px;white-space:nowrap;margin-right:auto}
+.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.iconbtn{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--line);width:42px;height:42px;border-radius:50%;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.iconbtn svg,.navitem svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.loginbtn{background:var(--grad);color:#fff;border:none;padding:10px 20px;border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 6px 18px rgba(168,85,247,.35)}
+.searchbar{display:none;padding:10px 16px;background:rgba(7,8,18,.85);border-bottom:1px solid var(--line)}
 .searchbar.open{display:block}
-.searchbar input{width:100%;background:#16162a;color:#fff;border:1px solid #33335a;padding:12px 16px;border-radius:999px;font-size:1rem;font-weight:700;outline:none}
-.searchbar input:focus{border-color:#7a00ff}
-main{max-width:1100px;margin:0 auto;padding:18px 16px 30px}
-.banners{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.banners::-webkit-scrollbar{display:none}
-.banner{flex:0 0 auto;border:none;color:#fff;border-radius:18px;padding:18px 22px;font-size:1.05rem;font-weight:900;cursor:pointer;text-align:left;min-width:190px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
-.banner small{display:block;font-size:.78rem;font-weight:700;opacity:.9;margin-top:3px}
-.banner.blue{background:linear-gradient(135deg,#1565ff,#00b8ff)}
-.banner.pink{background:linear-gradient(135deg,#ff2e7e,#ff7a3d)}
-.banner.green{background:linear-gradient(135deg,#00a86b,#00e5a0)}
-.banner.purple{background:linear-gradient(135deg,#7a00ff,#c724ff)}
-.section-title{font-size:1.35rem;font-weight:900;margin:18px 0 14px}
-.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#06382a,#0a2e22 55%,#123);border:1px solid #00e5a055;padding:26px 22px;display:flex;align-items:center;gap:20px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.hero img{width:118px;height:118px;border-radius:24px;box-shadow:0 0 30px rgba(0,229,160,.55);flex-shrink:0}
-.hero-kicker{color:#ffd700;font-weight:900;font-size:.85rem;letter-spacing:1px;text-transform:uppercase}
-.hero-title{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:900;line-height:1.05;margin:4px 0}
-.hero-sub{color:#cfe8dd;font-weight:700;margin-bottom:16px}
-.play{background:#00c853;color:#fff;border:none;padding:13px 34px;border-radius:999px;font-size:1.1rem;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(0,200,83,.45)}
-.play:active,.banner:active,.tile:active{transform:scale(.97)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.chip{background:#16162a;color:#ddd;border:1px solid #33335a;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:800;font-size:.88rem}
-.chip.active{background:#7a00ff;border-color:#7a00ff;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
-.tile{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;border:1px solid #26264a;cursor:pointer;background:#15152a;padding:0;text-align:left;color:#fff;transition:transform .15s,border-color .15s}
-.tile:hover{transform:translateY(-4px);border-color:#ff477e}
-.tile .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px 26px 122px}
-.tile .art img{width:100%;height:100%;object-fit:contain;border-radius:18px}
-.tile .art .emoji{font-size:5rem;line-height:1}
-.tile .overlay{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
-.tile-title{font-size:1.08rem;font-weight:900;line-height:1.15}
-.tile-cat{display:block;font-size:.8rem;font-weight:700;color:#cfcfe8;line-height:1.3;overflow-wrap:break-word}
-.badge{position:absolute;top:10px;left:10px;z-index:2;font-size:.68rem;font-weight:900;letter-spacing:.6px;padding:4px 10px;border-radius:999px;color:#0a0a12;background:#ffd700}
-.badge.brain{background:#b388ff;color:#fff}
-.badge.arcade{background:#00b8ff;color:#fff}
-.badge.math{background:#00e5a0}
-.badge.learn{background:#25d366;color:#041b0c}
-.badge.reflex{background:#ff9f1c;color:#2a1400}
-.badge.memory{background:#a855f7;color:#fff}
-.badge.puzzle{background:#14b8a6;color:#04201d}
-.badge.focus{background:#ec4899;color:#fff}
-.tile .playpill{display:inline-block;margin-top:8px;background:#ff477e;color:#fff;font-weight:900;font-size:.78rem;padding:7px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
-.empty{grid-column:1/-1;text-align:center;color:#b8b8d0;font-weight:700;padding:40px 0}
-footer{text-align:center;color:#77779a;font-size:.85rem;font-weight:700;padding:26px 16px 8px}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(13,13,28,.97);border-top:1px solid #26264a;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.navitem{flex:1;background:none;border:none;color:#9a9ac0;font-size:.78rem;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px}
-.navitem .nic{font-size:1.25rem;line-height:1}
-.navitem.active{color:#ffd700;background:#1c1c38}
-.modal{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);padding:16px;align-items:center;justify-content:center}
+.searchbar input{width:100%;background:var(--card2);color:#fff;border:1px solid var(--line);padding:12px 16px;border-radius:999px;font-size:1rem;font-weight:500;outline:none}
+.searchbar input:focus{border-color:#a855f7}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 24px}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:13px 16px;color:#fff;cursor:pointer}
+.strip b{font-size:1rem;font-weight:700;display:block}
+.strip small{color:var(--muted);font-weight:500;font-size:.82rem;display:block;margin-top:1px}
+.strip .go{flex:none;background:var(--grad);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.85rem}
+.section-title{font-size:1.28rem;font-weight:800;margin:22px 0 12px}
+.hero{border-radius:22px;background:linear-gradient(130deg,rgba(124,58,237,.22),rgba(236,72,153,.10) 60%,rgba(255,255,255,.03));border:1px solid var(--line);padding:18px;display:flex;align-items:center;gap:18px;box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.hero img{width:104px;height:104px;border-radius:20px;flex-shrink:0;object-fit:cover}
+.hero-kicker{color:#e9d5ff;font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase}
+.hero-title{font-size:clamp(1.55rem,6vw,2.3rem);font-weight:800;line-height:1.08;margin:3px 0}
+.hero-sub{color:var(--muted);font-weight:500;font-size:.95rem;margin-bottom:13px}
+.play{background:var(--grad);color:#fff;border:none;padding:12px 32px;border-radius:999px;font-size:1.02rem;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(168,85,247,.35)}
+.play:active,.tile:active,.strip:active{transform:scale(.97)}
+.chips{display:flex;flex-wrap:nowrap;gap:8px;margin:0 -16px 16px;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:rgba(255,255,255,.05);color:#d6d6ea;border:1px solid var(--line);padding:8px 17px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.88rem}
+.chip.active{background:var(--grad);border-color:transparent;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;height:100%;border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--card);padding:0;text-align:left;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .15s,border-color .15s;min-width:0}
+.tile:hover{transform:translateY(-3px);border-color:rgba(217,70,239,.55)}
+.thumb{position:relative;display:flex;align-items:center;justify-content:center;height:162px;overflow:hidden;align-items:flex-end;padding-bottom:14px}
+.thumb img{width:108px;height:108px;border-radius:24px;display:block;box-shadow:0 0 28px rgba(168,85,247,.45)}
+.badge{position:absolute;top:10px;left:10px;z-index:2;font-size:.64rem;font-weight:700;letter-spacing:.7px;padding:4px 10px;border-radius:999px;color:#fff;background:rgba(7,8,18,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.badge.focus{color:#f9a8d4}.badge.memory{color:#d8b4fe}.badge.brain{color:#c4b5fd}.badge.math{color:#6ee7b7}.badge.learn{color:#86efac}.badge.reflex{color:#fdba74}.badge.arcade{color:#7dd3fc}
+.tile-body{display:flex;flex-direction:column;flex:1;padding:13px 14px 14px;min-width:0}
+.tile-title{font-size:1.02rem;font-weight:700;line-height:1.2;overflow-wrap:break-word}
+.tile-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:.82rem;font-weight:500;line-height:1.4;min-height:2.8em;margin:5px 0 12px}
+.playpill{display:block;margin-top:auto;text-align:center;background:var(--grad);color:#fff;font-weight:700;font-size:.88rem;padding:10px 14px;border-radius:999px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);font-weight:500;padding:40px 0}
+footer{text-align:center;color:#6d6d8c;font-size:.83rem;font-weight:500;padding:26px 16px 8px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,10,22,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.navitem{flex:1;background:none;border:none;color:#8b8ba9;font-size:.76rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:14px;min-width:0}
+.navitem span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navitem.active{color:#fff;background:var(--grad)}
+.modal{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);padding:16px;align-items:center;justify-content:center}
 .modal.open{display:flex}
-.btn{background:#ff477e;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:900;cursor:pointer}
-.btn.secondary{background:#2c2c52}
-.sheet{background:#15152a;border:1px solid #2c2c52;border-radius:22px;padding:26px 22px;width:100%;max-width:420px;text-align:center}
-.sheet h2{font-size:1.5rem;font-weight:900;margin-bottom:8px}
-.sheet p{color:#b8b8d0;font-weight:700;margin-bottom:16px}
-.sheet input{width:100%;background:#0d0d1c;color:#fff;border:1px solid #33335a;border-radius:14px;padding:13px 16px;font-size:1rem;font-weight:700;outline:none;margin-bottom:14px}
-.myrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d0d1c;border:1px solid #26264a;border-radius:14px;padding:12px 14px;margin-bottom:10px;text-align:left}
-.myrow b{font-weight:900}.myrow span{color:#ffd700;font-weight:800;font-size:.88rem}
-@media(max-width:640px){.hero{padding:20px 16px;gap:14px}.hero img{width:92px;height:92px}.loginbtn{padding:9px 16px}}
+.btn{background:var(--grad);color:#fff;border:none;padding:11px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn.secondary{background:#23233d}
+.sheet{background:#121224;border:1px solid var(--line);border-radius:22px;padding:26px 22px;width:100%;max-width:420px;text-align:center;max-height:86dvh;overflow-y:auto}
+.sheet h2{font-size:1.45rem;font-weight:800;margin-bottom:8px}
+.sheet p{color:var(--muted);font-weight:500;margin-bottom:16px}
+.sheet input{width:100%;background:#0b0b18;color:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:1rem;font-weight:500;outline:none;margin-bottom:14px}
+.myrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0b0b18;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-align:left}
+.myrow b{font-weight:700}.myrow span{color:#e9d5ff;font-weight:600;font-size:.88rem;white-space:nowrap}
+@media(max-width:640px){.hero{padding:15px;gap:14px}.hero img{width:86px;height:86px}.loginbtn{padding:9px 16px}}
 </style>
-<link rel="stylesheet" href="frame.css" />
 </head>
 <body>
 <header>
   <div class="brand">IKRONOX <span>GAMES</span></div>
-  <button class="iconbtn" id="searchToggle" aria-label="Search games">🔍</button>
+  <button class="iconbtn" id="searchToggle" aria-label="Search games"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
   <button class="loginbtn" id="loginBtn">Login</button>
 </header>
 <div class="searchbar" id="searchBar">
   <input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games" />
 </div>
-
 <main>
-  <nav class="banners" aria-label="Game categories">
-    <button class="banner blue" data-cat="Brain">🧠 Train Your Brain<small>Memory &amp; focus games</small></button>
-    <button class="banner pink" data-cat="Focus">👀 Alag Kaun?<small>Odd one out focus</small></button>
-    <button class="banner green" data-cat="Math">➗ Math Blitz<small>Mental math challenge</small></button>
-    <button class="banner purple" data-cat="Arcade">🕹️ Arcade<small>Classic instant fun</small></button>
-  </nav>
-
-  <h2 class="section-title">🔥 Top Game Today</h2>
+  <button class="strip banner" data-cat="Brain"><span><b>Train Your Brain</b><small>11 free games — no download, turant khelo</small></span><span class="go">Play</span></button>
+  <h2 class="section-title">Top Game Today</h2>
   <section class="hero" id="heroCard">
     <img id="heroImg" alt="Target Jodo logo" />
     <div>
       <div class="hero-kicker">Featured</div>
       <div class="hero-title">Target Jodo</div>
-      <div class="hero-sub">Mental Math Challenge</div>
+      <div class="hero-sub">Number tap karo, total target ke barabar ho!</div>
       <button class="play" id="heroPlay">▶ Play</button>
     </div>
   </section>
-
-  <h2 class="section-title" id="allGamesTitle">🎮 All Games</h2>
+  <h2 class="section-title" id="allGamesTitle">All Games</h2>
   <nav class="chips" id="categoryChips" aria-label="Filter games"></nav>
   <div id="gamesGrid" class="grid"><p class="empty">Loading games...</p></div>
   <footer>Ikronox Games — new original brain games added regularly.</footer>
 </main>
-
 <nav class="bottomnav" aria-label="Main navigation">
-  <button class="navitem active" id="navHome"><span class="nic">🏠</span>Home</button>
-  <button class="navitem" id="navSearch"><span class="nic">🔍</span>Search</button>
-  <button class="navitem" id="navMy"><span class="nic">🎮</span>My Games</button>
-  <button class="navitem" id="navLogin"><span class="nic">👤</span><span id="navLoginLabel">Login</span></button>
+  <button class="navitem active" id="navHome"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></svg><span>Home</span></button>
+  <button class="navitem" id="navSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search</span></button>
+  <button class="navitem" id="navMy"><svg viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 5 5c0 2-1.5 3.5-3.2 3.5-1 0-1.8-.5-2.6-1.3H7.8C7 16 6.2 16.5 5.2 16.5 3.5 16.5 2 15 2 13a5 5 0 0 1 5-5Z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18.2" cy="14" r=".6" fill="currentColor"/></svg><span>My Games</span></button>
+  <button class="navitem" id="navLogin"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span id="navLoginLabel">Login</span></button>
 </nav>
-
 <div id="sheetModal" class="modal" role="dialog" aria-modal="true">
   <div class="sheet" id="sheetBox"></div>
 </div>
-
 <script src="sounds.js"></script>
 <script>
 const CATEGORIES=["All","Focus","Memory","Brain","Math","Learn","Arcade"];
@@ -164,11 +149,10 @@ function renderGames(){
   if(!filtered.length){grid.innerHTML='<p class="empty">No games found. Try another search.</p>';return;}
   grid.innerHTML=filtered.map(g=>{
     const b=badgeFor(g);
-    const art=g.thumbnail?`<img src="${esc(g.thumbnail)}" alt="${esc(g.title)} logo">`:`<div class="emoji">${esc(g.icon||"🎮")}</div>`;
-    return `<button class="tile" data-url="${esc(g.url)}" data-title="${esc(g.title)}" style="background:linear-gradient(150deg,${esc(g.accent||"#7a00ff")}33,#15152a 70%)">
-      <span class="badge ${esc(b.cls)}">${esc(b.text)}</span>
-      <span class="art">${art}</span>
-      <span class="overlay"><span class="tile-title">${esc(g.title)}</span><span class="tile-cat">${esc(g.subtitle||g.category||"Game")}${g.plays>0?" • ▶ "+Number(g.plays).toLocaleString()+" plays":""}</span><span class="playpill">▶ Play</span></span>
+    const art=g.thumbnail?`<img src="${esc(g.thumbnail)}" alt="${esc(g.title)} logo">`:"";
+    return `<button class="tile" data-url="${esc(g.url)}" data-title="${esc(g.title)}">
+      <span class="thumb" style="background:linear-gradient(145deg,${esc(g.accent||"#7c3aed")}40,#0d0d1f 78%)"><span class="badge ${esc(b.cls)}">${esc(b.text)}</span>${art}</span>
+      <span class="tile-body"><span class="tile-title">${esc(g.title)}</span><span class="tile-desc">${esc(g.description||g.subtitle||g.category||"")}</span><span class="playpill">▶ Play</span></span>
     </button>`;
   }).join("");
   grid.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{tapSound();openGame(t.dataset.url,t.dataset.title);});
@@ -196,7 +180,7 @@ $("heroPlay").onclick=()=>{
 function playerName(){return localStorage.getItem("ikronoxPlayerName")||"";}
 function refreshLogin(){
   const n=playerName();
-  $("loginBtn").textContent=n?("👤 "+n):"Login";
+  $("loginBtn").textContent=n||"Login";
   $("navLoginLabel").textContent=n||"Login";
 }
 function showSheet(html){$("sheetBox").innerHTML=html;$("sheetModal").classList.add("open");}
@@ -205,7 +189,7 @@ $("sheetModal").addEventListener("click",e=>{if(e.target.id==="sheetModal")close
 function openLogin(){
   tapSound();
   const n=playerName();
-  showSheet(`<h2>${n?"👤 "+esc(n):"👤 Player Login"}</h2>
+  showSheet(`<h2>${n?esc(n):"Player Login"}</h2>
     <p>${n?"You are playing as "+esc(n)+". Your best scores are saved on this device.":"Pick a player name. No password — your name and best scores stay saved on this device."}</p>
     <input id="nameInput" maxlength="16" placeholder="Your player name" value="${esc(n)}" />
     <button class="play" id="saveName" style="width:100%">Save &amp; Play</button>
@@ -224,7 +208,7 @@ function openMyGames(){
     const best=Number(localStorage.getItem(BEST_KEYS[g.id]||"")||0);
     return `<div class="myrow"><b>${esc(g.title)}</b><span>${best>0?"Best: "+best:"Not played yet"}</span></div>`;
   }).join("");
-  showSheet(`<h2>🎮 My Games</h2><p>${playerName()?esc(playerName())+", your":"Your"} best scores on this device:</p>${rows}
+  showSheet(`<h2>My Games</h2><p>${playerName()?esc(playerName())+", your":"Your"} best scores on this device:</p>${rows}
     <button class="play" id="myClose" style="width:100%;margin-top:8px">Keep Playing</button>`);
   $("myClose").onclick=()=>{tapSound();closeSheet();};
 }
@@ -249,6 +233,5 @@ fetch("./games.json",{cache:"no-cache"})
   })
   .catch(()=>{grid.innerHTML='<p class="empty">Could not load games list. Please refresh.</p>';});
 </script>
-<script src="frame.js"></script>
 </body>
 </html>
