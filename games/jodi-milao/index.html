@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Jodi Milao - Baccho Ke Liye Free Online Game | Ikronox Games</title>
-<meta name="description" content="Jodi Milao: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+<title>Match The Pair - Free Online Game for Kids | Ikronox Games</title>
+<meta name="description" content="Match The Pair: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <link rel="canonical" href="https://ikronoxai-web.github.io/Ikronoxgamerz/games/jodi-milao/index.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Jodi Milao - Baccho Ke Liye Free Online Game | Ikronox Games" />
-<meta property="og:description" content="Jodi Milao: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+<meta property="og:title" content="Match The Pair - Free Online Game for Kids | Ikronox Games" />
+<meta property="og:description" content="Match The Pair: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <meta property="og:url" content="https://ikronoxai-web.github.io/Ikronoxgamerz/games/jodi-milao/index.html" />
 <meta name="twitter:card" content="summary" />
 <link rel="manifest" href="../../manifest.json" />
@@ -79,17 +79,17 @@ h1 span{color:#2dd4bf}
 <rect x='110' y='42' width='62' height='84' rx='16' fill='#0b3b3a' stroke='#ffd700' stroke-width='4' transform='rotate(8 141 84)'/>
 <text x='141' y='102' font-size='42'>🍎</text>
 <rect x='58' y='142' width='84' height='30' rx='15' fill='#2dd4bf'/>
-<text x='100' y='164' font-size='19' fill='#04201d'>JODI!</text>
+<text x='100' y='164' font-size='19' fill='#04201d'>MATCH!</text>
 </g></svg>
-  <h1>JODI <span>MILAO</span></h1>
-  <p class="instruction">🃏 Ek jaise do card tap karo!</p>
+  <h1>MATCH <span>THE PAIR</span></h1>
+  <p class="instruction">🃏 Tap two matching cards!</p>
   <div class="hud">
     <div class="pill">Level <span id="level">1</span></div>
-    <div class="pill">Jodi <span id="pairs">0/3</span></div>
+    <div class="pill">Pairs <span id="pairs">0/3</span></div>
     <div class="pill" id="combo"></div>
   </div>
   <div class="timerwrap"><div id="timerbar"></div></div>
-  <div id="status">Play dabao — pehle cards yaad karna!</div>
+  <div id="status">Press Play — first memorize the cards!</div>
   <div class="grid" id="grid"></div>
   <button class="bigbtn" id="playBtn">▶ PLAY</button>
   <section class="panel" id="overPanel">
@@ -99,7 +99,7 @@ h1 span{color:#2dd4bf}
     <p id="nearLine"></p>
     <div class="rank" id="rankLine"></div>
     <p id="xpLine"></p>
-    <button class="bigbtn" id="againBtn">↻ ONE MORE TRY</button>
+    <button class="bigbtn" id="againBtn">↻ PLAY AGAIN</button>
   </section>
 </main>
 <canvas id="fx"></canvas>
@@ -160,14 +160,14 @@ function nextLevel(){
     b.onclick=()=>tapCard(i,b);
     grid.appendChild(b);
   });
-  $("status").textContent="👀 Cards yaad karo...";
+  $("status").textContent="👀 Memorize the cards...";
   renderHud();
   clearTimeout(previewId);
   previewId=setTimeout(()=>{
     if(!playing)return;
     [...grid.children].forEach(c=>{c.classList.remove("open");c.textContent="?";});
     lock=false;
-    $("status").textContent="🃏 Ab jodi milao!";
+    $("status").textContent="🃏 Now match the pairs!";
   },level===1?3000:2500);
 }
 function tapCard(i,el){
@@ -183,7 +183,7 @@ function tapCard(i,el){
     if(score>best&&best>0)newRecord=true;
     deadline+=2000;
     sfx(streak>=3?"combo":"correct");burst(el);
-    $("status").textContent="✅ Jodi mil gayi! +"+gained+" • +2 sec";
+    $("status").textContent="✅ Pair matched! +"+gained+" • +2 sec";
     renderHud();
     if(matched===pairCount){
       lock=true;level++;
@@ -193,7 +193,7 @@ function tapCard(i,el){
   }else{
     lock=true;streak=0;sfx("wrong");
     grid.children[a].classList.add("wrong");el.classList.add("wrong");
-    $("status").textContent="❌ Ye jodi nahi hai, yaad karo!";
+    $("status").textContent="❌ Not a pair — remember the cards!";
     renderHud();
     setTimeout(()=>{
       [a,b].forEach(x=>{const c=grid.children[x];c.classList.remove("open","wrong");c.textContent="?";});
@@ -219,14 +219,14 @@ function gameOver(){
   const gained=Math.max(5,Math.round(score/12));
   xp+=gained;localStorage.setItem("jodiMilaoXP",xp);
   $("recordLine").textContent=newRecord?"🎉 NEW RECORD! 🎉":"";
-  $("finalLine").innerHTML="Score <b>"+score+"</b> • Best <b>"+best+"</b> • "+totalPairs+" jodi mili";
+  $("finalLine").innerHTML="Score <b>"+score+"</b> • Best <b>"+best+"</b> • "+totalPairs+" pairs matched";
   $("nearLine").textContent=(!newRecord&&prevBest>0)
-    ?"You reached "+Math.min(99,Math.round(score/prevBest*100))+"% of your best. Bas ek aur try!"
-    :"Yaadash tez ho gayi. Agli baar aur jodi!";
+    ?"You reached "+Math.min(99,Math.round(score/prevBest*100))+"% of your best. Just one more try!"
+    :"Great memory! More pairs next time!";
   $("rankLine").textContent=rankFor(best);
-  $("xpLine").innerHTML="Daily Brain XP: <b>"+xp+"</b> (+"+gained+" is game se)";
+  $("xpLine").innerHTML="Daily Brain XP: <b>"+xp+"</b> (+"+gained+" from this game)";
   $("overPanel").classList.add("show");
-  $("status").textContent="⏰ Time khatm — "+rankFor(best);
+  $("status").textContent="⏰ Time up — "+rankFor(best);
   renderHud();
   if(newRecord)confetti();
 }
@@ -280,18 +280,18 @@ renderHud();
 .ik-related nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ik-related a{color:#e9d5ff;text-decoration:none;background:rgba(124,58,237,.18);border:1px solid rgba(168,85,247,.45);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
 </style>
-<section class="ik-related"><h2>Aur game khelo</h2><nav><a href="../../games/rang-tap/index.html">Rang Tap Karo</a><a href="../../games/ginti-pakdo/index.html">Ginti Pakdo</a><a href="../../games/teer-kidhar/index.html">Teer Kidhar?</a><a href="../../games/bada-kaun/index.html">Bada Kaun?</a><a href="../../games/alag-kaun/index.html">Alag Kaun?</a><a href="../../games/gayab-kaun/index.html">Gayab Kaun?</a><a href="../../games/echo-ulta/index.html">Echo Ulta</a><a href="../../games/target-jodo/index.html">Target Jodo</a><a href="../../games/hinglish-padho.html">Hinglish Padho</a><a href="../../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
+<section class="ik-related"><h2>More Games</h2><nav><a href="../../games/rang-tap/index.html">Color Tap</a><a href="../../games/ginti-pakdo/index.html">Star Count</a><a href="../../games/teer-kidhar/index.html">Which Direction?</a><a href="../../games/bada-kaun/index.html">Which Is Bigger?</a><a href="../../games/alag-kaun/index.html">Odd One Out</a><a href="../../games/gayab-kaun/index.html">What's Missing?</a><a href="../../games/echo-ulta/index.html">Reverse Echo</a><a href="../../games/target-jodo/index.html">Hit The Target</a><a href="../../games/hinglish-padho.html">Word Rush</a><a href="../../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
 <script id="ik-share-script">
 (function(){
-  var gameName="Jodi Milao";
+  var gameName="Match The Pair";
   function scoreText(){
     var el=document.getElementById('scoreTop')||document.querySelector('[id*="score" i]');
     var m=el?String(el.textContent).match(/\d+/):null;
     return m?m[0]:"0";
   }
-  function msg(){return "Mera score: "+scoreText()+" — "+gameName+" mein tum khel kar dikhao! "+location.href;}
+  function msg(){return "My score: "+scoreText()+" — "+gameName+" — can you beat it? Play now! "+location.href;}
   var box=document.createElement('div');box.className='ik-share';
-  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">WhatsApp par bhejo</a><a class="ik-tg" target="_blank" rel="noopener">Telegram par bhejo</a>';
+  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">Share on WhatsApp</a><a class="ik-tg" target="_blank" rel="noopener">Share on Telegram</a>';
   function refresh(){
     box.children[0].href='https://wa.me/?text='+encodeURIComponent(msg());
     box.children[1].href='https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(msg());

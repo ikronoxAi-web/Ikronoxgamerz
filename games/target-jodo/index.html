@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Target Jodo - Baccho Ke Liye Free Online Game | Ikronox Games</title>
-<meta name="description" content="Target Jodo: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+<title>Hit The Target - Free Online Game for Kids | Ikronox Games</title>
+<meta name="description" content="Hit The Target: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <link rel="canonical" href="https://ikronoxai-web.github.io/Ikronoxgamerz/games/target-jodo/index.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Target Jodo - Baccho Ke Liye Free Online Game | Ikronox Games" />
-<meta property="og:description" content="Target Jodo: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+<meta property="og:title" content="Hit The Target - Free Online Game for Kids | Ikronox Games" />
+<meta property="og:description" content="Hit The Target: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <meta property="og:url" content="https://ikronoxai-web.github.io/Ikronoxgamerz/games/target-jodo/index.html" />
 <meta name="twitter:card" content="summary" />
 <link rel="manifest" href="../../manifest.json" />
@@ -80,7 +80,7 @@ h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-align:center}
 </header>
 
 <main>
-  <svg class="gamelogo" role="img" aria-label="Target Jodo logo" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
+  <svg class="gamelogo" role="img" aria-label="Hit The Target logo" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
 <defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
 <stop offset='0' stop-color='#06382a'/><stop offset='0.6' stop-color='#071a14'/><stop offset='1' stop-color='#0a0a12'/>
 </linearGradient></defs>
@@ -94,7 +94,7 @@ h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-align:center}
 <text x='100' y='176' font-size='21' fill='#fff'>7<tspan fill='#00e5a0'>+</tspan>5<tspan fill='#ffd500'>=</tspan>12</text>
 </g></svg>
   <h1>🎯 Target <span>Jodo</span></h1>
-  <p class="sub">➕ Number tap karo — total <b>target</b> ke barabar ho!</p>
+  <p class="sub">➕ Tap numbers — make the total <b>hit the target!</b></p>
 
   <div class="hud">
     <div class="pill" id="roundPill">Round 1</div>
@@ -114,7 +114,7 @@ h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-align:center}
     <div class="grid" id="grid"></div>
   </div>
 
-  <div class="msg" id="msg">5 second mein seekho: 12 + 8 = 20? Bas wahi karna hai, timer ke against!</div>
+  <div class="msg" id="msg">Learn in 5 seconds: 12 + 8 = 20? Just do that, against the timer!</div>
   <button class="btn" id="startBtn">▶ PLAY</button>
 
   <div class="panel hidden" id="overPanel">
@@ -125,7 +125,7 @@ h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-align:center}
     <button class="btn" id="againBtn">↻ Ek Aur Try!</button>
   </div>
 </main>
-<footer>Keyboard: 1–9 se tiles tap karo · Galat total par selection clear ho jayega, time khatm = ek life gayi</footer>
+<footer>Keyboard: tap tiles with 1–9 · Wrong total clears your selection, time up = lose a life</footer>
 
 <script src="../../sounds.js"></script>
 <script>
@@ -230,7 +230,7 @@ function tap(i,btn){
   else if(s>target){
     lock=true; streak=0; sndBad();
     document.querySelectorAll(".tile.sel").forEach(t=>t.classList.add("bad"));
-    $("msg").textContent="❌ "+s+" target se zyada! Selection clear — phir try karo.";
+    $("msg").textContent="❌ "+s+" is over the target! Selection cleared — try again.";
     timeLeft=Math.max(0.5,timeLeft-1.5);
     setTimeout(()=>{selected.clear();
       document.querySelectorAll(".tile").forEach(t=>t.classList.remove("sel","bad"));
@@ -264,7 +264,7 @@ function timeUp(){
   if(!playing) return;
   lives--; streak=0; sndBad(); refreshHud();
   if(lives<=0) return gameOver();
-  $("msg").textContent="⏰ Time khatm! Ek life gayi — "+lives+" bachi. Agla target!";
+  $("msg").textContent="⏰ Time up! You lost a life — "+lives+" left. Next target!";
   lock=true; setTimeout(()=>{ if(playing){round++; newRound();} },900);
 }
 function gameOver(){
@@ -273,9 +273,9 @@ function gameOver(){
   if(isRecord){best=score;store.set("targetJodoBest",best);burst(innerWidth/2,innerHeight/3,90);}
   $("recordLine").classList.toggle("hidden",!isRecord);
   $("finalScore").textContent=score+" points";
-  $("nearMiss").textContent = isRecord ? "Apna hi record toda hai, Bhai! 🔥"
-    : best>0 ? "You reached "+Math.round(score/best*100)+"% of your best ("+best+"). Bas ek aur try!"
-    : "Pehla score set ho gaya!";
+  $("nearMiss").textContent = isRecord ? "You beat your own record! 🔥"
+    : best>0 ? "You reached "+Math.round(score/best*100)+"% of your best ("+best+"). Just one more try!"
+    : "First score set!";
   $("finalRank").textContent="Rank: "+rankFor(Math.max(score,best))+" · Round "+round+" tak pahunche";
   $("gameArea").classList.add("hidden");
   $("overPanel").classList.remove("hidden");
@@ -322,18 +322,18 @@ document.addEventListener("click",e=>{if(!e.target.closest(".topbar"))$("setting
 .ik-related nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ik-related a{color:#e9d5ff;text-decoration:none;background:rgba(124,58,237,.18);border:1px solid rgba(168,85,247,.45);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
 </style>
-<section class="ik-related"><h2>Aur game khelo</h2><nav><a href="../../games/rang-tap/index.html">Rang Tap Karo</a><a href="../../games/ginti-pakdo/index.html">Ginti Pakdo</a><a href="../../games/teer-kidhar/index.html">Teer Kidhar?</a><a href="../../games/bada-kaun/index.html">Bada Kaun?</a><a href="../../games/jodi-milao/index.html">Jodi Milao</a><a href="../../games/alag-kaun/index.html">Alag Kaun?</a><a href="../../games/gayab-kaun/index.html">Gayab Kaun?</a><a href="../../games/echo-ulta/index.html">Echo Ulta</a><a href="../../games/hinglish-padho.html">Hinglish Padho</a><a href="../../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
+<section class="ik-related"><h2>More Games</h2><nav><a href="../../games/rang-tap/index.html">Color Tap</a><a href="../../games/ginti-pakdo/index.html">Star Count</a><a href="../../games/teer-kidhar/index.html">Which Direction?</a><a href="../../games/bada-kaun/index.html">Which Is Bigger?</a><a href="../../games/jodi-milao/index.html">Match The Pair</a><a href="../../games/alag-kaun/index.html">Odd One Out</a><a href="../../games/gayab-kaun/index.html">What's Missing?</a><a href="../../games/echo-ulta/index.html">Reverse Echo</a><a href="../../games/hinglish-padho.html">Word Rush</a><a href="../../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
 <script id="ik-share-script">
 (function(){
-  var gameName="Target Jodo";
+  var gameName="Hit The Target";
   function scoreText(){
     var el=document.getElementById('scoreTop')||document.querySelector('[id*="score" i]');
     var m=el?String(el.textContent).match(/\d+/):null;
     return m?m[0]:"0";
   }
-  function msg(){return "Mera score: "+scoreText()+" — "+gameName+" mein tum khel kar dikhao! "+location.href;}
+  function msg(){return "My score: "+scoreText()+" — "+gameName+" — can you beat it? Play now! "+location.href;}
   var box=document.createElement('div');box.className='ik-share';
-  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">WhatsApp par bhejo</a><a class="ik-tg" target="_blank" rel="noopener">Telegram par bhejo</a>';
+  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">Share on WhatsApp</a><a class="ik-tg" target="_blank" rel="noopener">Share on Telegram</a>';
   function refresh(){
     box.children[0].href='https://wa.me/?text='+encodeURIComponent(msg());
     box.children[1].href='https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(msg());

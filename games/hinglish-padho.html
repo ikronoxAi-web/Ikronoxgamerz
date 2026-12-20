@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hinglish Padho - Baccho Ke Liye Free Online Game | Ikronox Games</title>
-<meta name="description" content="Hinglish Padho: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+  <title>Word Rush - Free Online Game for Kids | Ikronox Games</title>
+<meta name="description" content="Word Rush: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <link rel="canonical" href="https://ikronoxai-web.github.io/Ikronoxgamerz/games/hinglish-padho.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Hinglish Padho - Baccho Ke Liye Free Online Game | Ikronox Games" />
-<meta property="og:description" content="Hinglish Padho: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+<meta property="og:title" content="Word Rush - Free Online Game for Kids | Ikronox Games" />
+<meta property="og:description" content="Word Rush: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <meta property="og:url" content="https://ikronoxai-web.github.io/Ikronoxgamerz/games/hinglish-padho.html" />
 <meta name="twitter:card" content="summary" />
 <link rel="manifest" href="../manifest.json" />
@@ -72,7 +72,7 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
 <body>
   <div class="top-bar">
     <button class="back-btn" onclick="SoundFX.tap(); location.href='../index.html'">← Home</button>
-    <div class="title-badge">📱 Hinglish Padho</div>
+    <div class="title-badge">📱 Word Rush</div>
     <button class="back-btn" id="gearBtn" aria-label="Settings">⚙️</button>
     <div class="settings" id="settingsMenu">
       <button id="muteBtn">Sound: ON</button>
@@ -94,17 +94,17 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
       <div class="blend-part" id="part3">KA</div>
     </div>
     <div class="blend-actions">
-      <button class="mini-btn" onclick="playBlendSequence()">▶ Jodo &amp; Suno</button>
+      <button class="mini-btn" onclick="playBlendSequence()">▶ Blend &amp; Listen</button>
       <button class="mini-btn dark" onclick="nextBlendExample()">🔄 Naya Jod</button>
     </div>
   </div>
   <div class="prompt-card">
-    <div class="prompt-tag" id="promptTag">SUNO AUR SAHI JAWAB CHUNO</div>
+    <div class="prompt-tag" id="promptTag">LISTEN AND PICK THE RIGHT ANSWER</div>
     <div id="waBubbleWrap"></div>
     <div class="prompt-main" id="promptMain">A</div>
     <div class="prompt-hindi" id="promptHindi">अ (A)</div>
     <div class="speak-row">
-      <button class="speak-btn" onclick="speakCurrent(0.85)">▶ Suno</button>
+      <button class="speak-btn" onclick="speakCurrent(0.85)">▶ Listen</button>
       <button class="speak-btn slow" onclick="speakCurrent(0.55)">🐢 Dheere</button>
       <button class="speak-btn slow" onclick="speakSpelling()">🔤 ABC Spelling</button>
     </div>
@@ -166,7 +166,7 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
       { p1: "KA", p2: "AM", res: "KAAM", soundP1: "का", soundP2: "अम", soundRes: "काम" }
     ];
     const STAGES = [
-      { name: "1. Vowels", tag: "A E I O U KI AAWAZ SUNO", items: [
+      { name: "1. Vowels", tag: "HEAR THE A E I O U SOUNDS", items: [
         { text: "A", hindi: "ए (A - अ)", say: "अ" }, { text: "E", hindi: "ई (E - इ)", say: "इ" },
         { text: "I", hindi: "आई (I - आइ)", say: "आई" }, { text: "O", hindi: "ओ (O - ओ)", say: "ओ" },
         { text: "U", hindi: "यू (U - उ)", say: "उ" } ]},
@@ -193,14 +193,14 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
         { text: "CHAI", hindi: "चाय", say: "चाय" }, { text: "ACHHA", hindi: "अच्छा", say: "अच्छा" },
         { text: "THODA", hindi: "थोड़ा", say: "थोड़ा" }, { text: "PHOTO", hindi: "फोटो", say: "फोटो" },
         { text: "BHAI", hindi: "भाई", say: "भाई" }, { text: "SHAM", hindi: "शाम", say: "शाम" } ]},
-      { name: "6. Jodo Words", tag: "DO SHABD JODKAR PADHO", isBlendQuiz: true, items: [
+      { name: "6. Jodo Words", tag: "BLEND TWO PARTS AND READ", isBlendQuiz: true, items: [
         { text: "PANI", parts: ["PA", "NI"], hindi: "पानी", say: "पानी" },
         { text: "NAHI", parts: ["NA", "HI"], hindi: "नहीं", say: "नहीं" },
         { text: "RAHA", parts: ["RA", "HA"], hindi: "रहा", say: "रहा" },
         { text: "KARA", parts: ["KA", "RA"], hindi: "करा", say: "करा" },
         { text: "MERA", parts: ["ME", "RA"], hindi: "मेरा", say: "मेरा" },
         { text: "TERA", parts: ["TE", "RA"], hindi: "तेरा", say: "तेरा" } ]},
-      { name: "7. WhatsApp", tag: "CHAT PADHO AUR JAWAB DO", isChat: true, items: [
+      { name: "7. WhatsApp", tag: "READ THE CHAT AND REPLY", isChat: true, items: [
         { bubble: "Kya haal hai?", sayBubble: "क्या हाल है?", answer: "Main theek hoon", hindi: "मैं ठीक हूँ", sayAns: "मैं ठीक हूँ" },
         { bubble: "Photo bhej do", sayBubble: "फोटो भेज दो", answer: "Theek hai bhai", hindi: "ठीक है भाई", sayAns: "ठीक है भाई" },
         { bubble: "Call kar lena", sayBubble: "कॉल कर लेना", answer: "Haan bhai", hindi: "हाँ भाई", sayAns: "हाँ भाई" },
@@ -261,7 +261,7 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
       currentItem = itemQueue.shift(); updateProgress();
       if (stage.isChat) {
         currentItem.isChat = true; waBubbleWrapEl.innerHTML = `<div class="wa-bubble">💬 "${currentItem.bubble}"</div>`;
-        promptMainEl.textContent = "Sahi Reply Chuno"; promptHindiEl.textContent = currentItem.hindi;
+        promptMainEl.textContent = "Pick the Right Reply"; promptHindiEl.textContent = currentItem.hindi;
         const pool = stage.items.filter(x => x.answer !== currentItem.answer).map(x => x.answer);
         const opts = shuffle([currentItem.answer, ...shuffle(pool).slice(0, 3)]);
         renderOptions(opts, true); setTimeout(() => speakHindi(currentItem.sayBubble, 0.85), 300);
@@ -296,13 +296,13 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
         if (score > bestScore) { bestScore = score; localStorage.setItem('hinglishPadhoBest', bestScore); }
         scoreValEl.textContent = score; streakValEl.textContent = streak;
         feedbackEl.className = 'feedback good';
-        feedbackEl.textContent = streak >= 3 ? `🔥 Combo x${streak}! Sahi!` : '✅ Bilkul Sahi!';
+        feedbackEl.textContent = streak >= 3 ? `🔥 Combo x${streak}! Correct!` : '✅ Exactly Right!';
         if (streak >= 3) SoundFX.combo(); else SoundFX.correct();
         speakHindi(isChat ? currentItem.sayAns : currentItem.say, 0.85);
         setTimeout(nextRound, 1000);
       } else {
         streak = 0; streakValEl.textContent = streak; tile.classList.add('wrong');
-        feedbackEl.className = 'feedback bad'; feedbackEl.textContent = '❌ Galat! Sahi aawaz suno';
+        feedbackEl.className = 'feedback bad'; feedbackEl.textContent = '❌ Wrong! Listen to the right sound';
         SoundFX.wrong(); speakHindi(isChat ? currentItem.sayBubble : currentItem.say, 0.7);
         setTimeout(() => tile.classList.remove('wrong'), 450);
       }
@@ -335,18 +335,18 @@ body{height:100dvh;overflow-y:auto;padding-bottom:16px}
 .ik-related nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ik-related a{color:#e9d5ff;text-decoration:none;background:rgba(124,58,237,.18);border:1px solid rgba(168,85,247,.45);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
 </style>
-<section class="ik-related"><h2>Aur game khelo</h2><nav><a href="../games/rang-tap/index.html">Rang Tap Karo</a><a href="../games/ginti-pakdo/index.html">Ginti Pakdo</a><a href="../games/teer-kidhar/index.html">Teer Kidhar?</a><a href="../games/bada-kaun/index.html">Bada Kaun?</a><a href="../games/jodi-milao/index.html">Jodi Milao</a><a href="../games/alag-kaun/index.html">Alag Kaun?</a><a href="../games/gayab-kaun/index.html">Gayab Kaun?</a><a href="../games/echo-ulta/index.html">Echo Ulta</a><a href="../games/target-jodo/index.html">Target Jodo</a><a href="../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
+<section class="ik-related"><h2>More Games</h2><nav><a href="../games/rang-tap/index.html">Color Tap</a><a href="../games/ginti-pakdo/index.html">Star Count</a><a href="../games/teer-kidhar/index.html">Which Direction?</a><a href="../games/bada-kaun/index.html">Which Is Bigger?</a><a href="../games/jodi-milao/index.html">Match The Pair</a><a href="../games/alag-kaun/index.html">Odd One Out</a><a href="../games/gayab-kaun/index.html">What's Missing?</a><a href="../games/echo-ulta/index.html">Reverse Echo</a><a href="../games/target-jodo/index.html">Hit The Target</a><a href="../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
 <script id="ik-share-script">
 (function(){
-  var gameName="Hinglish Padho";
+  var gameName="Word Rush";
   function scoreText(){
     var el=document.getElementById('scoreTop')||document.querySelector('[id*="score" i]');
     var m=el?String(el.textContent).match(/\d+/):null;
     return m?m[0]:"0";
   }
-  function msg(){return "Mera score: "+scoreText()+" — "+gameName+" mein tum khel kar dikhao! "+location.href;}
+  function msg(){return "My score: "+scoreText()+" — "+gameName+" — can you beat it? Play now! "+location.href;}
   var box=document.createElement('div');box.className='ik-share';
-  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">WhatsApp par bhejo</a><a class="ik-tg" target="_blank" rel="noopener">Telegram par bhejo</a>';
+  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">Share on WhatsApp</a><a class="ik-tg" target="_blank" rel="noopener">Share on Telegram</a>';
   function refresh(){
     box.children[0].href='https://wa.me/?text='+encodeURIComponent(msg());
     box.children[1].href='https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(msg());

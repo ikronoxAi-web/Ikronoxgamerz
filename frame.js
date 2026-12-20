@@ -9,16 +9,16 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (_) {} }
 
   var GAMES = {
-    "teer-kidhar": { best: "teerKidharBest", how: "Bada teer jis taraf ishara kare, neeche wahi taraf wala button dabao!" },
-    "ginti-pakdo": { best: "gintiPakdoBest", how: "Screen par taare gino aur neeche sahi number tap karo!" },
-    "rang-tap": { best: "rangTapBest", how: "Upar jo rang likha aaye, neeche wahi rang wala gola tap karo!" },
-    "jodi-milao": { best: "jodiMilaoBest", how: "Pehle cards yaad karo, phir ek jaise do card tap karke jodi milao!" },
-    "bada-kaun":   { best: "badaKaunBest",    how: "Do bade number cards dikhenge — bada wala number tap karo. Jitni jaldi sahi, utne zyada points!" },
-    "alag-kaun":   { best: "alagKaunBest",    how: "Sab emojis ek jaise hain, sirf ek alag hai. Alag wale ko tap karo — jitni jaldi, utne zyada points!" },
-    "gayab-kaun":  { best: "gayabKaunBest",   how: "Emojis ko yaad karo, phir sab gayab ho jayenge. Batao poochha gaya emoji kahan tha — sahi jagah tap karo!" },
-    "echo-ulta":   { best: "echoUltaBest",    how: "Rangon ka order dekho, phir wahi pads ULTA order mein tap karo. Round 1 sirf 2 steps se shuru hota hai." },
-    "target-jodo": { best: "targetJodoBest",  how: "Number tiles tap karo jinka total target ke bilkul barabar ho. Galat total par selection clear ho jayega." },
-    "hinglish-padho": { best: "hinglishPadhoBest", how: "Suno, padho aur sahi jawab chuno — A E I O U se shuru karke real WhatsApp replies tak." },
+    "teer-kidhar": { best: "teerKidharBest", how: "Tap the button in the direction the big arrow points!" },
+    "ginti-pakdo": { best: "gintiPakdoBest", how: "Count the stars on screen and tap the right number!" },
+    "rang-tap": { best: "rangTapBest", how: "Tap the circle in the color named at the top!" },
+    "jodi-milao": { best: "jodiMilaoBest", how: "First memorize the cards, then tap two matching cards!" },
+    "bada-kaun":   { best: "badaKaunBest",    how: "Two number cards appear — tap the bigger number. Faster correct taps earn more points!" },
+    "alag-kaun":   { best: "alagKaunBest",    how: "All emojis look the same except one. Tap the odd one — faster means more points!" },
+    "gayab-kaun":  { best: "gayabKaunBest",   how: "Memorize the emojis, then they disappear. Tap where the asked emoji was!" },
+    "echo-ulta":   { best: "echoUltaBest",    how: "Watch the color order, then tap the pads in REVERSE order. Round 1 starts with just 2 steps." },
+    "target-jodo": { best: "targetJodoBest",  how: "Tap number tiles that add up exactly to the target. A wrong total clears your selection." },
+    "hinglish-padho": { best: "hinglishPadhoBest", how: "Listen, read and pick the correct answers — from A E I O U to real chat replies." },
     "neon-dodge":  { best: "neonDodgeBest",   how: "Ungli ghumakar neeche wali bar ko blocks se bachao. Jitni der bache, utna zyada score!" }
   };
   var path = location.pathname;
@@ -99,7 +99,7 @@
   /* ---------- premium settings sheet ---------- */
   var wrap = document.createElement("div");
   wrap.id = "ikSheetWrap";
-  var how = gameId ? GAMES[gameId].how : "Khelo aur dimaag tez karo!";
+  var how = gameId ? GAMES[gameId].how : "Play and sharpen your brain!";
   wrap.innerHTML =
     '<div id="ikSheet" role="dialog" aria-modal="true" aria-label="Settings">' +
     '<h2>⚙️ Settings <button class="ik-x" id="ikClose" aria-label="Close">✕</button></h2>' +

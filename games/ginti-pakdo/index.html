@@ -2,12 +2,12 @@
 <html lang="en"><head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Ginti Pakdo - Baccho Ke Liye Free Online Game | Ikronox Games</title>
-<meta name="description" content="Ginti Pakdo: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+<title>Star Count - Free Online Game for Kids | Ikronox Games</title>
+<meta name="description" content="Star Count: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <link rel="canonical" href="https://ikronoxai-web.github.io/Ikronoxgamerz/games/ginti-pakdo/index.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Ginti Pakdo - Baccho Ke Liye Free Online Game | Ikronox Games" />
-<meta property="og:description" content="Ginti Pakdo: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+<meta property="og:title" content="Star Count - Free Online Game for Kids | Ikronox Games" />
+<meta property="og:description" content="Star Count: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <meta property="og:url" content="https://ikronoxai-web.github.io/Ikronoxgamerz/games/ginti-pakdo/index.html" />
 <meta name="twitter:card" content="summary" />
 <link rel="manifest" href="../../manifest.json" />
@@ -36,7 +36,7 @@ h1{font-size:clamp(1.6rem,7vw,2.3rem);font-weight:900;line-height:1.1;margin-top
 .timerwrap{width:100%;height:11px;background:#17143a;border:1px solid #3730a3;border-radius:999px;overflow:hidden;margin-bottom:10px}
 #timerbar{height:100%;width:100%;background:linear-gradient(90deg,#818cf8,#ec4899,#ffd700);border-radius:999px}
 #status{font-size:1.1rem;font-weight:900;min-height:1.5em;margin-bottom:8px}
-.bigshow{font-size:clamp(2rem,9vw,3rem);font-weight:900;min-height:1.3em;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.bigshow{font-size:clamp(1.9rem,8.5vw,2.9rem);font-weight:900;line-height:1.15;min-height:1.3em;width:100%;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:.28em;overflow-wrap:break-word;transition:transform .2s}
 .bigshow.arrow{font-size:clamp(4.5rem,20vw,6.5rem);color:#22d3ee;line-height:1.1}
 .stars{font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.35;max-width:420px;min-height:2.6em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
 .grid{display:grid;gap:12px;width:min(92vw,400px);margin:6px auto 0}
@@ -64,15 +64,15 @@ h1{font-size:clamp(1.6rem,7vw,2.3rem);font-weight:900;line-height:1.1;margin-top
 <button class="iconbtn" id="gearBtn" aria-label="Settings">⚙️</button>
 <div class="settings" id="settingsMenu"><button id="muteBtn">Sound: ON</button><button id="fsBtn">⛶ Fullscreen</button></div></div>
 <main>
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#451a03'/><stop offset='0.6' stop-color='#2a1503'/><stop offset='1' stop-color='#0a0a12'/></linearGradient></defs><rect x='4' y='4' width='192' height='192' rx='42' fill='url(#bg)' stroke='#f59e0b' stroke-width='4'/><g font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle'><text x='58' y='78' font-size='44'>⭐</text><text x='108' y='78' font-size='44'>⭐</text><text x='83' y='132' font-size='44'>⭐</text><rect x='48' y='146' width='104' height='30' rx='15' fill='#d97706'/><text x='100' y='168' font-size='18' fill='#ffffff'>GINTI!</text></g></svg>
-<h1>GINTI PAKDO</h1>
-<p class="instruction">⭐ Taare gino, sahi number tap karo!</p>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#451a03'/><stop offset='0.6' stop-color='#2a1503'/><stop offset='1' stop-color='#0a0a12'/></linearGradient></defs><rect x='4' y='4' width='192' height='192' rx='42' fill='url(#bg)' stroke='#f59e0b' stroke-width='4'/><g font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle'><text x='58' y='78' font-size='44'>⭐</text><text x='108' y='78' font-size='44'>⭐</text><text x='83' y='132' font-size='44'>⭐</text><rect x='48' y='146' width='104' height='30' rx='15' fill='#d97706'/><text x='100' y='168' font-size='18' fill='#ffffff'>COUNT!</text></g></svg>
+<h1>STAR COUNT</h1>
+<p class="instruction">⭐ Count the stars, tap the right number!</p>
 <div class="hud"><div class="pill">Round <span id="round">1</span></div><div class="pill" id="lives">❤️❤️❤️</div><div class="pill" id="combo"></div></div>
 <div class="timerwrap"><div id="timerbar"></div></div>
-<div id="status">Play dabao — bas ek hi kaam hai!</div>
+<div id="status">Press Play — just one simple task!</div>
 <div class="stars" id="show">⭐⭐⭐</div><div class="grid" id="grid"></div>
 <button class="bigbtn" id="playBtn">▶ PLAY</button>
-<section class="panel" id="overPanel"><h2>Game Over</h2><p class="record" id="recordLine"></p><p id="finalLine"></p><p id="nearLine"></p><div class="rank" id="rankLine"></div><p id="xpLine"></p><button class="bigbtn" id="againBtn">↻ ONE MORE TRY</button></section>
+<section class="panel" id="overPanel"><h2>Game Over</h2><p class="record" id="recordLine"></p><p id="finalLine"></p><p id="nearLine"></p><div class="rank" id="rankLine"></div><p id="xpLine"></p><button class="bigbtn" id="againBtn">↻ PLAY AGAIN</button></section>
 </main>
 <canvas id="fx"></canvas>
 <script src="../../sounds.js"></script>
@@ -102,7 +102,7 @@ function renderHud(){
 function startTimer(ms){cancelAnimationFrame(timerId);phaseMs=ms;deadline=performance.now()+ms;
  const tick=()=>{const left=deadline-performance.now();
   $("timerbar").style.width=Math.max(0,left/phaseMs*100)+"%";
-  if(left<=0){fail("⏰ Time khatm ho gaya!");return;}
+  if(left<=0){fail("⏰ Time is up!");return;}
   timerId=requestAnimationFrame(tick);}; tick();}
 function startGame(){score=0;round=1;lives=3;streak=0;solved=0;playing=true;newRecord=false;
  $("overPanel").classList.remove("show");$("playBtn").style.display="none";
@@ -113,7 +113,7 @@ function correct(base){streak++;solved++;
  const gained=(base+bonus)*mult; score+=gained;
  if(score>best&&best>0)newRecord=true;
  sfx(streak>=4?"combo":"correct");
- $("status").textContent="✅ Sahi jawab! +"+gained+" points";
+ $("status").textContent="✅ Correct! +"+gained+" points";
  renderHud();round++;setTimeout(nextRound,650);}
 function fail(msg){if(!playing||lock)return;lock=true;cancelAnimationFrame(timerId);
  lives--;streak=0;sfx("wrong");$("status").textContent=msg;renderHud();
@@ -128,10 +128,10 @@ function gameOver(){playing=false;sfx("gameOver");$("timerbar").style.width="0%"
  if(localStorage.getItem(BEST_KEY+"XPDate")!==today){xp=0;localStorage.setItem(BEST_KEY+"XPDate",today);}
  const gained=Math.max(5,Math.round(score/12)); xp+=gained;localStorage.setItem(BEST_KEY+"XP",xp);
  $("recordLine").textContent=newRecord?"🎉 NEW RECORD! 🎉":"";
- $("finalLine").innerHTML="Score <b>"+score+"</b> • Best <b>"+best+"</b> • "+solved+" sahi jawab";
- $("nearLine").textContent=(!newRecord&&prevBest>0)?"You reached "+Math.min(99,Math.round(score/prevBest*100))+"% of your best. Bas ek aur try!":"Dimaag tez ho gaya. Agli baar aur jaldi!";
+ $("finalLine").innerHTML="Score <b>"+score+"</b> • Best <b>"+best+"</b> • "+solved+" correct answers";
+ $("nearLine").textContent=(!newRecord&&prevBest>0)?"You reached "+Math.min(99,Math.round(score/prevBest*100))+"% of your best. Just one more try!":"Your brain is warming up. Faster next time!";
  $("rankLine").textContent=rankFor(best);
- $("xpLine").innerHTML="Daily Brain XP: <b>"+xp+"</b> (+"+gained+" is game se)";
+ $("xpLine").innerHTML="Daily Brain XP: <b>"+xp+"</b> (+"+gained+" from this game)";
  $("overPanel").classList.add("show");$("status").textContent="Game over — "+rankFor(best);
  renderHud(); if(newRecord)confetti();}
 $("playBtn").onclick=startGame; $("againBtn").onclick=startGame;
@@ -164,10 +164,10 @@ function nextRound(){ if(!playing)return; lock=false;
  opts=shuffle([...opts]);
  grid.style.gridTemplateColumns='repeat(2,1fr)'; grid.innerHTML='';
  opts.forEach(o=>{const b=document.createElement('button');b.className='cell num';b.textContent=o;b.onclick=()=>tap(o,b);grid.appendChild(b);});
- $("status").textContent='🔢 Kitne taare hain?'; renderHud(); startTimer(Math.max(5000,10000-solved*350)); }
+ $("status").textContent='🔢 How many stars are there?'; renderHud(); startTimer(Math.max(5000,10000-solved*350)); }
 function tap(o,el){ if(!playing||lock)return;
  if(o===answer){lock=true;cancelAnimationFrame(timerId);el.classList.add('correct');burst(el);correct(60);}
- else{el.classList.add('wrong');fail('❌ Sahi jawab '+answer+' taare tha!');} }
+ else{el.classList.add('wrong');fail('❌ The right answer was '+answer+' stars!');} }
 
 </script>
 <script src="../../frame.js"></script>
@@ -180,18 +180,18 @@ function tap(o,el){ if(!playing||lock)return;
 .ik-related nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ik-related a{color:#e9d5ff;text-decoration:none;background:rgba(124,58,237,.18);border:1px solid rgba(168,85,247,.45);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
 </style>
-<section class="ik-related"><h2>Aur game khelo</h2><nav><a href="../../games/rang-tap/index.html">Rang Tap Karo</a><a href="../../games/teer-kidhar/index.html">Teer Kidhar?</a><a href="../../games/bada-kaun/index.html">Bada Kaun?</a><a href="../../games/jodi-milao/index.html">Jodi Milao</a><a href="../../games/alag-kaun/index.html">Alag Kaun?</a><a href="../../games/gayab-kaun/index.html">Gayab Kaun?</a><a href="../../games/echo-ulta/index.html">Echo Ulta</a><a href="../../games/target-jodo/index.html">Target Jodo</a><a href="../../games/hinglish-padho.html">Hinglish Padho</a><a href="../../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
+<section class="ik-related"><h2>More Games</h2><nav><a href="../../games/rang-tap/index.html">Color Tap</a><a href="../../games/teer-kidhar/index.html">Which Direction?</a><a href="../../games/bada-kaun/index.html">Which Is Bigger?</a><a href="../../games/jodi-milao/index.html">Match The Pair</a><a href="../../games/alag-kaun/index.html">Odd One Out</a><a href="../../games/gayab-kaun/index.html">What's Missing?</a><a href="../../games/echo-ulta/index.html">Reverse Echo</a><a href="../../games/target-jodo/index.html">Hit The Target</a><a href="../../games/hinglish-padho.html">Word Rush</a><a href="../../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
 <script id="ik-share-script">
 (function(){
-  var gameName="Ginti Pakdo";
+  var gameName="Star Count";
   function scoreText(){
     var el=document.getElementById('scoreTop')||document.querySelector('[id*="score" i]');
     var m=el?String(el.textContent).match(/\d+/):null;
     return m?m[0]:"0";
   }
-  function msg(){return "Mera score: "+scoreText()+" — "+gameName+" mein tum khel kar dikhao! "+location.href;}
+  function msg(){return "My score: "+scoreText()+" — "+gameName+" — can you beat it? Play now! "+location.href;}
   var box=document.createElement('div');box.className='ik-share';
-  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">WhatsApp par bhejo</a><a class="ik-tg" target="_blank" rel="noopener">Telegram par bhejo</a>';
+  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">Share on WhatsApp</a><a class="ik-tg" target="_blank" rel="noopener">Share on Telegram</a>';
   function refresh(){
     box.children[0].href='https://wa.me/?text='+encodeURIComponent(msg());
     box.children[1].href='https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(msg());

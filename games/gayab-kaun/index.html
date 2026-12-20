@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Gayab Kaun? - Baccho Ke Liye Free Online Game | Ikronox Games</title>
-<meta name="description" content="Gayab Kaun?: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+<title>What's Missing? - Free Online Game for Kids | Ikronox Games</title>
+<meta name="description" content="What's Missing?: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <link rel="canonical" href="https://ikronoxai-web.github.io/Ikronoxgamerz/games/gayab-kaun/index.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Gayab Kaun? - Baccho Ke Liye Free Online Game | Ikronox Games" />
-<meta property="og:description" content="Gayab Kaun?: free online game, bina download khelo. Baccho ke liye best time pass game, mobile par turant shuru karo!" />
+<meta property="og:title" content="What's Missing? - Free Online Game for Kids | Ikronox Games" />
+<meta property="og:description" content="What's Missing?: free online game, play with no download. A fun time-pass game for kids, start instantly on mobile!" />
 <meta property="og:url" content="https://ikronoxai-web.github.io/Ikronoxgamerz/games/gayab-kaun/index.html" />
 <meta name="twitter:card" content="summary" />
 <link rel="manifest" href="../../manifest.json" />
@@ -77,7 +77,7 @@ main{flex:1;min-height:0;overflow:hidden;width:100%}
   </div>
 </div>
 <main>
-  <svg class="gamelogo" role="img" aria-label="Gayab Kaun logo" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
+  <svg class="gamelogo" role="img" aria-label="What's Missing logo" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
 <defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
 <stop offset='0' stop-color='#3b1170'/><stop offset='0.6' stop-color='#1d0a3d'/><stop offset='1' stop-color='#0a0a12'/>
 </linearGradient></defs>
@@ -90,10 +90,10 @@ main{flex:1;min-height:0;overflow:hidden;width:100%}
 <rect x='80' y='80' width='40' height='40' rx='11' fill='#0f0924' stroke='#ffd700' stroke-width='4'/><text x='100' y='112' font-size='30' fill='#ffd700'>?</text>
 <rect x='126' y='80' width='40' height='40' rx='11' fill='#251650' stroke='#45307a' stroke-width='3'/><text x='146' y='109' font-size='24'>🎸</text>
 <rect x='46' y='140' width='108' height='32' rx='16' fill='#a855f7'/>
-<text x='100' y='162' font-size='17' fill='#ffffff'>GAYAB?</text>
+<text x='100' y='162' font-size='17' fill='#ffffff'>WHERE?</text>
 </g></svg>
-  <h1>GAYAB <span>KAUN?</span></h1>
-  <p class="tagline">👀 Emojis yaad karo — phir batao woh <b>kahan tha?</b></p>
+  <h1>WHAT'S <span>MISSING?</span></h1>
+  <p class="tagline">👀 Remember the emojis — then find <b>where it was!</b></p>
 
   <div class="hud">
     <div class="pill">Round <span id="round">1</span></div>
@@ -101,7 +101,7 @@ main{flex:1;min-height:0;overflow:hidden;width:100%}
     <div class="pill" id="combo"></div>
   </div>
   <div class="timerwrap"><div id="timerbar"></div></div>
-  <div id="status">Play dabao, grid yaad karna hai!</div>
+  <div id="status">Press Play and memorize the grid!</div>
   <div class="grid" id="grid"></div>
 
   <button class="bigbtn" id="playBtn">▶ PLAY</button>
@@ -113,9 +113,9 @@ main{flex:1;min-height:0;overflow:hidden;width:100%}
     <p id="nearLine"></p>
     <div class="rank" id="rankLine"></div>
     <p id="xpLine"></p>
-    <button class="bigbtn" id="againBtn">↻ ONE MORE TRY</button>
+    <button class="bigbtn" id="againBtn">↻ PLAY AGAIN</button>
   </section>
-  <p class="hint">Dheere-dheere grid bada hoga aur yaad karne ka time kam!</p>
+  <p class="hint">The grid grows and memorize time shrinks!</p>
 </main>
 <canvas id="fx"></canvas>
 
@@ -179,7 +179,7 @@ function nextRound(){
     b.onclick=()=>tapCell(cells.indexOf(icon),b);
     grid.appendChild(b);
   });
-  $("status").innerHTML="👀 Yaad karo! Level "+lv;
+  $("status").innerHTML="👀 Memorize! Level "+lv;
   renderHud();
   const memorizeMs=Math.max(2000,4000-(lv-1)*350);
   startTimer(memorizeMs,hideGrid);
@@ -191,7 +191,7 @@ function hideGrid(){
     el.textContent="?";el.classList.add("hidden-cell");
     el.onclick=()=>tapCell(i,el);
   });
-  $("status").innerHTML='<span class="target">'+cells[targetIdx]+'</span> '+(NAMES[cells[targetIdx]]||"")+' kahan tha? Tap karo!';
+  $("status").innerHTML='<span class="target">'+cells[targetIdx]+'</span> '+(NAMES[cells[targetIdx]]||"")+' — where was it? Tap it!';
   sfx("tick");
   const answerMs=Math.max(3500,7000-(level()-1)*500);
   startTimer(answerMs,()=>fail(-1));
@@ -211,7 +211,7 @@ function tapCell(i,el){
     score+=gained;
     if(score>best&&best>0)newRecord=true;
     sfx(streak>=4?"combo":"correct");
-    $("status").textContent="✅ Sahi jagah! +"+gained+" points";
+    $("status").textContent="✅ Right spot! +"+gained+" points";
     renderHud();round++;
     setTimeout(nextRound,1100);
   }else{
@@ -226,13 +226,13 @@ function fail(tappedIdx){
   targetEl.textContent=cells[targetIdx];
   targetEl.classList.remove("hidden-cell");targetEl.classList.add("reveal");
   let msg;
-  if(tappedIdx<0){msg="⏰ Time khatm! "+cells[targetIdx]+" yahan tha.";}
+  if(tappedIdx<0){msg="⏰ Time up! "+cells[targetIdx]+" was here.";}
   else{
     const el=grid.children[tappedIdx];
     el.textContent=cells[tappedIdx];el.classList.remove("hidden-cell");el.classList.add("wrong");
     const dx=Math.abs((tappedIdx%cols)-(targetIdx%cols));
     const dy=Math.abs(Math.floor(tappedIdx/cols)-Math.floor(targetIdx/cols));
-    msg=(dx+dy===1)?"😱 Bas ek cell door the!":"❌ Galat jagah! "+cells[targetIdx]+" yahan tha.";
+    msg=(dx+dy===1)?"😱 Just one cell away!":"❌ Wrong spot! "+cells[targetIdx]+" was here.";
   }
   $("status").textContent=msg;
   renderHud();
@@ -256,12 +256,12 @@ function gameOver(){
   const gained=Math.max(5,Math.round(score/12));
   xp+=gained;localStorage.setItem("gayabKaunXP",xp);
   $("recordLine").textContent=newRecord?"🎉 NEW RECORD! 🎉":"";
-  $("finalLine").innerHTML="Score <b>"+score+"</b> • Best <b>"+best+"</b> • "+correctCount+" sahi jawab";
+  $("finalLine").innerHTML="Score <b>"+score+"</b> • Best <b>"+best+"</b> • "+correctCount+" correct answers";
   $("nearLine").textContent=(!newRecord&&prevBest>0)
-    ?"You reached "+Math.min(99,Math.round(score/prevBest*100))+"% of your best. Bas ek aur try!"
-    :"Yaaddaasht garam ho gayi. Agli baar aur tez!";
+    ?"You reached "+Math.min(99,Math.round(score/prevBest*100))+"% of your best. Just one more try!"
+    :"Memory warmed up. Faster next time!";
   $("rankLine").textContent=rankFor(best);
-  $("xpLine").innerHTML="Daily Brain XP: <b>"+xp+"</b> (+"+gained+" is game se)";
+  $("xpLine").innerHTML="Daily Brain XP: <b>"+xp+"</b> (+"+gained+" from this game)";
   $("overPanel").classList.add("show");
   $("status").textContent="Game over — "+rankFor(best);
   renderHud();
@@ -321,18 +321,18 @@ document.addEventListener("click",e=>{if(!e.target.closest(".topbar"))$("setting
 .ik-related nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ik-related a{color:#e9d5ff;text-decoration:none;background:rgba(124,58,237,.18);border:1px solid rgba(168,85,247,.45);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
 </style>
-<section class="ik-related"><h2>Aur game khelo</h2><nav><a href="../../games/rang-tap/index.html">Rang Tap Karo</a><a href="../../games/ginti-pakdo/index.html">Ginti Pakdo</a><a href="../../games/teer-kidhar/index.html">Teer Kidhar?</a><a href="../../games/bada-kaun/index.html">Bada Kaun?</a><a href="../../games/jodi-milao/index.html">Jodi Milao</a><a href="../../games/alag-kaun/index.html">Alag Kaun?</a><a href="../../games/echo-ulta/index.html">Echo Ulta</a><a href="../../games/target-jodo/index.html">Target Jodo</a><a href="../../games/hinglish-padho.html">Hinglish Padho</a><a href="../../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
+<section class="ik-related"><h2>More Games</h2><nav><a href="../../games/rang-tap/index.html">Color Tap</a><a href="../../games/ginti-pakdo/index.html">Star Count</a><a href="../../games/teer-kidhar/index.html">Which Direction?</a><a href="../../games/bada-kaun/index.html">Which Is Bigger?</a><a href="../../games/jodi-milao/index.html">Match The Pair</a><a href="../../games/alag-kaun/index.html">Odd One Out</a><a href="../../games/echo-ulta/index.html">Reverse Echo</a><a href="../../games/target-jodo/index.html">Hit The Target</a><a href="../../games/hinglish-padho.html">Word Rush</a><a href="../../games/neon-dodge/index.html">Neon Dodge</a></nav></section>
 <script id="ik-share-script">
 (function(){
-  var gameName="Gayab Kaun?";
+  var gameName="What's Missing?";
   function scoreText(){
     var el=document.getElementById('scoreTop')||document.querySelector('[id*="score" i]');
     var m=el?String(el.textContent).match(/\d+/):null;
     return m?m[0]:"0";
   }
-  function msg(){return "Mera score: "+scoreText()+" — "+gameName+" mein tum khel kar dikhao! "+location.href;}
+  function msg(){return "My score: "+scoreText()+" — "+gameName+" — can you beat it? Play now! "+location.href;}
   var box=document.createElement('div');box.className='ik-share';
-  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">WhatsApp par bhejo</a><a class="ik-tg" target="_blank" rel="noopener">Telegram par bhejo</a>';
+  box.innerHTML='<a class="ik-wa" target="_blank" rel="noopener">Share on WhatsApp</a><a class="ik-tg" target="_blank" rel="noopener">Share on Telegram</a>';
   function refresh(){
     box.children[0].href='https://wa.me/?text='+encodeURIComponent(msg());
     box.children[1].href='https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(msg());
