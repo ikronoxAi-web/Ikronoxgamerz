@@ -1,0 +1,18 @@
+{
+  "name": "Ikronox Games",
+  "short_name": "Ikronox Games",
+  "description": "Free time pass games, baccho ke liye bina download.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070812",
+  "theme_color": "#070812",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

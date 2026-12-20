@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Ikronox Games — Play Free Instant Online Browser Games (No Download)</title>
-<meta name="description" content="Play free instant browser games on Ikronox Games — simple brain, memory, focus, math and Hinglish learning games on mobile or PC, no download needed." />
-<meta name="theme-color" content="#070812" />
+<title>Ikronox Games - Free Time Pass Games, Baccho Ke Liye Bina Download</title>
+<meta name="description" content="Ikronox Games: free online game, bina download khelo. Baccho ke liye aur safar mein time pass game, mobile par turant shuru!" />
+<link rel="canonical" href="https://ikronoxai-web.github.io/Ikronoxgamerz/" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Ikronox Games" />
-<meta property="og:title" content="Ikronox Games — Free Brain Games, No Download" />
-<meta property="og:description" content="Alag Kaun?, Gayab Kaun?, Echo Ulta, Target Jodo, Hinglish Padho aur Neon Dodge — mobile par turant khelo, download nahi chahiye." />
+<meta property="og:title" content="Ikronox Games - Free Time Pass Games, Baccho Ke Liye Bina Download" />
+<meta property="og:description" content="Ikronox Games: free online game, bina download khelo. Baccho ke liye aur safar mein time pass game, mobile par turant shuru!" />
 <meta property="og:url" content="https://ikronoxai-web.github.io/Ikronoxgamerz/" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Ikronox Games — Free Brain Games, No Download" />
-<meta name="twitter:description" content="Simple brain, memory, focus, math aur Hinglish learning games — mobile par turant khelo, download nahi chahiye." />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#070812" />
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0a12'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='52' font-weight='900' text-anchor='middle' fill='%23ffd700'%3EI%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -111,7 +111,10 @@ footer{text-align:center;color:#6d6d8c;font-size:.83rem;font-weight:500;padding:
   <h2 class="section-title" id="allGamesTitle">All Games</h2>
   <nav class="chips" id="categoryChips" aria-label="Filter games"></nav>
   <div id="gamesGrid" class="grid"><p class="empty">Loading games...</p></div>
-  <footer>Ikronox Games — new original brain games added regularly.</footer>
+  <section id="ik-seo-text" style="max-width:760px;margin:26px auto 6px;color:#a7a7c4;font-size:.95rem;line-height:1.65;text-align:center">
+<p><strong style="color:#fff">Ikronox Games</strong> baccho aur bado sab ke liye free time pass games ki website hai. Yahan har game bina download, seedha mobile ya computer ke browser mein turant khulta hai. Safar mein, bus ya train mein baithe-baithe time pass karne ke liye ye chhote-chhote dimaag wale game best hain. Rang, ginti, yaad aur focus wale 11 asaan game baccho ko khel-khel mein tez banate hain. Koi paisa nahi, koi download nahi — bas game chuno aur khelo!</p>
+</section>
+<footer>Ikronox Games — new original brain games added regularly.</footer>
 </main>
 <nav class="bottomnav" aria-label="Main navigation">
   <button class="navitem active" id="navHome"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></svg><span>Home</span></button>
@@ -233,5 +236,6 @@ fetch("./games.json",{cache:"no-cache"})
   })
   .catch(()=>{grid.innerHTML='<p class="empty">Could not load games list. Please refresh.</p>';});
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}</script>
 </body>
 </html>
