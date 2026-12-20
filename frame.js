@@ -9,6 +9,9 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (_) {} }
 
   var GAMES = {
+    "teer-kidhar": { best: "teerKidharBest", how: "Bada teer jis taraf ishara kare, neeche wahi taraf wala button dabao!" },
+    "ginti-pakdo": { best: "gintiPakdoBest", how: "Screen par taare gino aur neeche sahi number tap karo!" },
+    "rang-tap": { best: "rangTapBest", how: "Upar jo rang likha aaye, neeche wahi rang wala gola tap karo!" },
     "jodi-milao": { best: "jodiMilaoBest", how: "Pehle cards yaad karo, phir ek jaise do card tap karke jodi milao!" },
     "bada-kaun":   { best: "badaKaunBest",    how: "Do bade number cards dikhenge — bada wala number tap karo. Jitni jaldi sahi, utne zyada points!" },
     "alag-kaun":   { best: "alagKaunBest",    how: "Sab emojis ek jaise hain, sirf ek alag hai. Alag wale ko tap karo — jitni jaldi, utne zyada points!" },
