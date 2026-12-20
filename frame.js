@@ -19,7 +19,7 @@
     "echo-ulta":   { best: "echoUltaBest",    how: "Watch the color order, then tap the pads in REVERSE order. Round 1 starts with just 2 steps." },
     "target-jodo": { best: "targetJodoBest",  how: "Tap number tiles that add up exactly to the target. A wrong total clears your selection." },
     "hinglish-padho": { best: "hinglishPadhoBest", how: "Listen, read and pick the correct answers — from A E I O U to real chat replies." },
-    "neon-dodge":  { best: "neonDodgeBest",   how: "Ungli ghumakar neeche wali bar ko blocks se bachao. Jitni der bache, utna zyada score!" }
+    "neon-dodge":  { best: "neonDodgeBest",   how: "Drag to move the bottom bar and dodge the falling blocks. The longer you survive, the higher your score!" }
   };
   var path = location.pathname;
   var gameId = Object.keys(GAMES).find(function (id) { return path.indexOf(id) >= 0; }) || null;
@@ -107,7 +107,7 @@
       '<button class="ik-toggle" id="ikSound" aria-label="Toggle sound"></button></div>' +
     '<div class="ik-row"><div>Volume<small id="ikVolLabel"></small></div>' +
       '<input type="range" id="ikVol" min="0" max="100" step="1" aria-label="Volume"></div>' +
-    '<div class="ik-row"><div>📳 Haptic / Vibration<small>Tap par halki vibration</small></div>' +
+    '<div class="ik-row"><div>📳 Haptic / Vibration<small>Gentle vibration on tap</small></div>' +
       '<button class="ik-toggle" id="ikHaptic" aria-label="Toggle vibration"></button></div>' +
     '<div style="padding:13px 2px;border-top:1px solid rgba(255,255,255,.09)">' +
       '<div style="font-weight:800">📱🖥️ Screen / Frame Mode</div>' +
@@ -123,7 +123,7 @@
         '<button class="ik-swatch" data-v="gold" aria-label="Sunset Gold" style="background:linear-gradient(135deg,#f59e0b,#facc15)"></button>' +
         '<button class="ik-swatch" data-v="pink" aria-label="Royal Pink" style="background:linear-gradient(135deg,#ec4899,#f472b6)"></button>' +
       '</div></div>' +
-    '<div class="ik-row"><div>🌙 Calm Mode<small>Particles aur motion kam</small></div>' +
+    '<div class="ik-row"><div>🌙 Calm Mode<small>Fewer particles and less motion</small></div>' +
       '<button class="ik-toggle" id="ikCalm" aria-label="Toggle calm mode"></button></div>' +
     '<div class="ik-howto"><b>📖 How to Play</b><br>' + how + '</div>' +
     '<button class="ik-reset" id="ikReset">🗑️ Reset Best Score</button>' +

@@ -1,7 +1,7 @@
 {
-  "name": "Ikronox Games",
+  "name": "Ikronox Games – Free Online Brain & Casual Games",
   "short_name": "Ikronox Games",
-  "description": "Free time pass games, baccho ke liye bina download.",
+  "description": "Play 11 free browser-based brain and arcade games with no download.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
