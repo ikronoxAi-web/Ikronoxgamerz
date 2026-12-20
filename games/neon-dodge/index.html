@@ -208,7 +208,7 @@
 .ik-share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .ik-share a{color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:11px 18px;border-radius:999px;font-family:Poppins,system-ui,sans-serif}
 .ik-wa{background:#25d366;color:#041b0c!important}.ik-tg{background:#229ed9}
-.ik-related{max-width:560px;margin:18px auto 8px;padding:14px 16px;text-align:center;font-family:Poppins,system-ui,sans-serif}
+.ik-related{display:none;max-width:560px;margin:18px auto 8px;padding:14px 16px;text-align:center;font-family:Poppins,system-ui,sans-serif}
 .ik-related h2{font-size:1.05rem;color:#fff;margin-bottom:10px}
 .ik-related nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ik-related a{color:#e9d5ff;text-decoration:none;background:rgba(124,58,237,.18);border:1px solid rgba(168,85,247,.45);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
@@ -232,6 +232,11 @@
   refresh();setInterval(refresh,1500);
   var panel=document.getElementById('overPanel');
   if(panel){panel.appendChild(box);}else{var rel=document.querySelector('.ik-related');rel.parentNode.insertBefore(box,rel);}
+  var rel=document.querySelector('.ik-related');
+  if(panel&&rel){var ikRelatedObserver=new MutationObserver(function(){
+    if(panel.classList.contains('show')){rel.style.display='block';document.body.style.overflowY='auto';document.body.style.height='auto';}
+    else{rel.style.display='none';document.body.style.overflowY='';document.body.style.height='';}
+  });ikRelatedObserver.observe(panel,{attributes:true,attributeFilter:['class']});}
 })();
 </script>
 </body>
