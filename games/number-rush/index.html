@@ -171,14 +171,14 @@ renderHud();
 
 let nextNum=1,count=5;
 function nextRound(){ if(!playing)return; lock=false;
- count=Math.min(12,5+Math.floor(solved/2)); nextNum=1;
+ count=Math.min(12,6+Math.floor(solved/2)); nextNum=1;
  const nums=shuffle(Array.from({length:count},(_,i)=>i+1));
  $("show").textContent="Tap 1 first!";
  const cols=count<=6?3:4;
  grid.style.gridTemplateColumns='repeat('+cols+',1fr)'; grid.innerHTML='';
  nums.forEach(n=>{const b=document.createElement('button');b.className='cell num';b.textContent=n;b.setAttribute('aria-label','Number '+n);b.onclick=()=>tap(n,b);grid.appendChild(b);});
  $("status").textContent='👀 Find number 1!'; renderHud();
- startTimer(Math.max(6000,count*2200-solved*300)); }
+ startTimer(Math.max(5000,count*1800-solved*250)); }
 function tap(n,el){ if(!playing||lock||el.disabled)return;
  if(n===nextNum){el.disabled=true;el.classList.add('correct');el.style.opacity='.35';burst(el);sfx("tap");nextNum++;
    if(nextNum>count){lock=true;cancelAnimationFrame(timerId);correct(count*20);}
