@@ -20,7 +20,8 @@
     "target-jodo": { best: "targetJodoBest",  how: "Tap number tiles that add up exactly to the target. A wrong total clears your selection." },
     "hinglish-padho": { best: "hinglishPadhoBest", how: "Listen, read and pick the correct answers — from A E I O U to real chat replies." },
     "neon-dodge":  { best: "neonDodgeBest",   how: "Drag to move the bottom bar and dodge the falling blocks. The longer you survive, the higher your score!" },
-    "number-rush": { best: "numberRushBest", how: "Tap the numbers in order: 1, 2, 3 and so on, before time runs out!" }
+    "number-rush": { best: "numberRushBest", how: "Tap the numbers in order: 1, 2, 3 and so on, before time runs out!" },
+    "shape-match": { best: "shapeMatchBest", how: "Tap the same shape as the one shown at the top — watch the shape, not the color!" }
   };
   var path = location.pathname;
   var gameId = Object.keys(GAMES).find(function (id) { return path.indexOf(id) >= 0; }) || null;
