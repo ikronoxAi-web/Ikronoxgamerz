@@ -177,8 +177,8 @@ function nextRound(){ if(!playing)return; lock=false;
  inkIdx=picks[rnd(n)];
  do{wordIdx=rnd(COLORS.length);}while(wordIdx===inkIdx);
  $("show").innerHTML='<span style="color:'+COLORS[inkIdx][1]+'">'+COLORS[wordIdx][0].toUpperCase()+'</span>';
- grid.style.gridTemplateColumns='repeat('+(n===4?2:3)+',1fr)'; grid.innerHTML='';
- picks.forEach(i=>{const b=document.createElement('button');b.className='cell circle';b.style.background=COLORS[i][1];b.setAttribute('aria-label',COLORS[i][0]);b.onclick=()=>tap(i,b);grid.appendChild(b);});
+ grid.style.gridTemplateColumns='repeat(2,1fr)'; grid.innerHTML='';
+ picks.forEach(i=>{const b=document.createElement('button');b.className='cell';b.textContent=COLORS[i][0].toUpperCase();b.style.cssText='aspect-ratio:auto;min-height:64px;padding:16px 8px;font-size:1.25rem;font-weight:900;letter-spacing:.06em;border-radius:16px;background:linear-gradient(160deg,#221d55,#120e2e)';b.setAttribute('aria-label',COLORS[i][0]);b.onclick=()=>tap(i,b);grid.appendChild(b);});
  $("status").textContent='👀 What color is the ink?'; renderHud();
  startTimer(Math.max(2600,4800-solved*160)); }
 function tap(i,el){ if(!playing||lock)return;
