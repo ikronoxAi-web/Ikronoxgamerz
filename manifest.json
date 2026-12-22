@@ -1,7 +1,7 @@
 {
   "name": "Ikronox Games – Free Online Brain & Arcade Games",
   "short_name": "Ikronox Games",
-  "description": "Play 13 free browser-based brain training, memory, focus and arcade games for all ages. No download, instant play in Chrome.",
+  "description": "Play 14 free browser-based brain training, memory, focus and arcade games for all ages. No download, instant play in Chrome.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
