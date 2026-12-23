@@ -22,7 +22,8 @@
     "neon-dodge":  { best: "neonDodgeBest",   how: "Drag to move the bottom bar and dodge the falling blocks. The longer you survive, the higher your score!" },
     "number-rush": { best: "numberRushBest", how: "Tap the numbers in order: 1, 2, 3 and so on, before time runs out!" },
     "shape-match": { best: "shapeMatchBest", how: "Tap the same shape as the one shown at the top — watch the shape, not the color!" },
-    "color-word": { best: "colorWordBest", how: "Tap the ink color, not the word! The word RED may be written in green ink." }
+    "color-word": { best: "colorWordBest", how: "Tap the ink color, not the word! The word RED may be written in green ink." },
+    "true-or-false": { best: "trueOrFalseBest", how: "Is the answer correct? Tap TRUE if it is right, FALSE if it is wrong!" }
   };
   var path = location.pathname;
   var gameId = Object.keys(GAMES).find(function (id) { return path.indexOf(id) >= 0; }) || null;
