@@ -181,6 +181,7 @@ function ensureCanvas(){ if(cv)return;
  cv.addEventListener('pointerdown',jump);
  addEventListener('keydown',e=>{if(e.code==='Space'&&playing){e.preventDefault();doJump();}});
 }
+function hopMsg(t){$('status').textContent=t;}
 let AC=null;function tone(f0,f1,dur,type,vol){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+dur);g.gain.setValueAtTime(vol||0.08,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur);}catch(_){}}
 function doJump(){ if(!playing||dead)return;
  if(jumps<2){vy=jumps===0?-17.5:-15;jumps++;tone(jumps===1?380:520,jumps===1?760:980,0.16,'sine',0.06);
@@ -205,14 +206,14 @@ function loop(t){ if(!playing||dead)return;
  obs.forEach(o=>o.x-=speed*dt*1.6); coinArr.forEach(c=>c.x-=speed*dt*1.6); starArr.forEach(c=>c.x-=speed*dt*1.6);
  dust.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=0.12*dt;q.l-=dt;}); dust=dust.filter(q=>q.l>0);
  trail.push({x:130,y:groundY-30+py,l:14}); if(trail.length>16)trail.shift(); trail.forEach(q=>{q.x-=speed*dt*1.2;q.l-=dt;});
- if(dist>mile+250){mile+=250;msg('🔥 '+mile+' m! Speed up!');tone(660,990,0.22,'triangle',0.07);}
+ if(dist>mile+250){mile+=250;hopMsg('🔥 '+mile+' m! Speed up!');tone(660,990,0.22,'triangle',0.07);}
  obs=obs.filter(o=>o.x>-90); coinArr=coinArr.filter(c=>c.x>-40&&!c.got); starArr=starArr.filter(c=>c.x>-40);
  for(const q of trail){cx.beginPath();cx.arc(q.x,q.y,Math.max(2,q.l),0,7);cx.fillStyle='rgba(236,72,153,.20)';cx.fill();}
  for(const st of starArr){cx.font='44px Arial';cx.textAlign='center';cx.shadowColor='#22d3ee';cx.shadowBlur=20;cx.fillText('🛡️',st.x,st.y+Math.sin(t/200)*6);cx.shadowBlur=0;}
- for(const c of coinArr){ if(Math.abs(c.x-px)<46&&Math.abs(c.y-pyy)<52){c.got=true;coinsGot++;combo++;tone(880+Math.min(combo,8)*60,1320+Math.min(combo,8)*60,0.14,'sine',0.06);msg('🪙 +25');for(let i=0;i<10;i++)dust.push({x:c.x,y:c.y,vx:Math.random()*6-3,vy:Math.random()*6-3,l:24,c:'#facc15'});} }
- for(const st of starArr){ if(Math.abs(st.x-px)<50&&Math.abs(st.y-pyy)<56){shield=true;starArr=[];msg('🛡️ Shield! One free hit');tone(523,1046,0.3,'triangle',0.08);} }
+ for(const c of coinArr){ if(Math.abs(c.x-px)<46&&Math.abs(c.y-pyy)<52){c.got=true;coinsGot++;combo++;tone(880+Math.min(combo,8)*60,1320+Math.min(combo,8)*60,0.14,'sine',0.06);hopMsg('🪙 +25');for(let i=0;i<10;i++)dust.push({x:c.x,y:c.y,vx:Math.random()*6-3,vy:Math.random()*6-3,l:24,c:'#facc15'});} }
+ for(const st of starArr){ if(Math.abs(st.x-px)<50&&Math.abs(st.y-pyy)<56){shield=true;starArr=[];hopMsg('🛡️ Shield! One free hit');tone(523,1046,0.3,'triangle',0.08);} }
  for(const o of obs){ if(px+pr-8>o.x&&px-pr+8<o.x+o.w&&pyy+pr-6>groundY-o.h){
-   if(shield){shield=false;obs=obs.filter(q=>q!==o);msg('🛡️ Shield saved you!');tone(300,120,0.25,'triangle',0.09);
+   if(shield){shield=false;obs=obs.filter(q=>q!==o);hopMsg('🛡️ Shield saved you!');tone(300,120,0.25,'triangle',0.09);
     for(let i=0;i<16;i++)dust.push({x:px,y:pyy,vx:Math.random()*8-4,vy:Math.random()*8-4,l:30,c:'#22d3ee'});break;}
    die(); return; } }
  draw(px,pyy,pr,t);
