@@ -187,7 +187,7 @@ function gameOver(){state='over';SFX.hit();shake=16;const sc=Math.floor(score);
  setTimeout(()=>$('overOv').classList.remove('hidden'),650);}
 /* ---------- update ---------- */
 function update(dt){if(state!=='run')return;
- speed=Math.min(15.5,7+dist/420);dist+=speed*dt*.55;score+=speed*dt*(boostT>0?2.2:1.1);
+ speed=Math.min(15.5,7+dist/420);dist+=speed*dt*.021;score+=speed*dt*(boostT>0?.09:.045)*10;
  const nb=Math.floor(dist/550)%6;if(nb!==biomeIdx){prevBiome=biomeIdx;biomeIdx=nb;biomeFade=1;}
  if(biomeFade>0)biomeFade=Math.max(0,biomeFade-dt*.012);
  laneX+=((lane-1)-laneX)*Math.min(1,dt*.16);tilt*=.88;
