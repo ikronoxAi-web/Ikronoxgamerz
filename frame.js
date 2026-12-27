@@ -9,6 +9,7 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (_) {} }
 
   var GAMES = {
+    "perfect-stop": { best: "perfectStopBest", how: "Tap STOP when the moving marker is inside the green zone. Center hits earn a PERFECT bonus!" },
     "teer-kidhar": { best: "teerKidharBest", how: "Tap the button in the direction the big arrow points!" },
     "ginti-pakdo": { best: "gintiPakdoBest", how: "Count the stars on screen and tap the right number!" },
     "rang-tap": { best: "rangTapBest", how: "Tap the circle in the color named at the top!" },
